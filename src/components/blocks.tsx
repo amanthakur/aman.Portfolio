@@ -79,7 +79,7 @@ const PIN: Record<Part, number> = { source: 1, confidence: 2, approve: 3, prompt
 function MockPart({ part, on, children }: { part: Part; on: Part | null; children: ReactNode }) {
   return (
     <div className={`part${on === part ? " lit" : on ? " dim" : ""}`} data-part={part}>
-      <span className="pin">{PIN[part]}</span>{children}
+      <span className="pin">{PIN[part]}</span><div className="part-body">{children}</div>
     </div>
   );
 }
@@ -94,29 +94,29 @@ function AiAnatomy() {
         <div className="mock-head"><span className="mock-mark"><Icon name="spark" /></span><b>Contract assistant</b><span className="mock-tag">AI draft</span></div>
         <p className="mock-q">When can we leave the Northwind contract?</p>
         <div className="mock-a">
-          <p>It renews on <b>12 March</b><sup>1</sup>. To leave, send notice 60 days before<sup>2</sup>, so by <b>11 January</b>.</p>
+          <p className="mock-answer">It renews on <b>12&nbsp;March</b><sup>1</sup>. To leave, send notice 60&nbsp;days before<sup>2</sup>, so by <b>11&nbsp;January</b>.</p>
           <MockPart part="source" on={on}>
             <ul className="srcs"><li><sup>1</sup>Clause 9.2, Renewal</li><li><sup>2</sup>Clause 14.1, Termination</li></ul>
           </MockPart>
           <MockPart part="confidence" on={on}>
-            <div className="conf"><span>Medium confidence</span><i><b /></i><span className="flag">Check clause 14.1</span></div>
+            <div className="conf"><span>Medium confidence</span><i><b /></i><span className="flag">Check 14.1</span></div>
           </MockPart>
           <MockPart part="approve" on={on}>
-            <div className="ask-row"><span>Draft the notice letter for you?</span><span className="mbtns"><span className="mbtn">Not now</span><span className="mbtn on">Review draft</span></span></div>
+            <div className="ask-row"><span>Draft the notice?</span><span className="mbtns"><span className="mbtn">Not now</span><span className="mbtn on">Review draft</span></span></div>
           </MockPart>
           <MockPart part="prompts" on={on}>
-            <div className="mchips"><span>Summarise the contract</span><span>What else renews this quarter?</span></div>
+            <div className="mchips"><span>Summarise it</span><span>What else renews?</span></div>
           </MockPart>
         </div>
       </div>
       <ol className="rule-list" onMouseLeave={() => setHover(null)}>
-        {AI_RULES.map(([i, t, d, part]) => (
+        {AI_RULES.map(([, t, d, part]) => (
           <li key={t}>
             <button type="button" aria-pressed={pinned === part}
               onClick={() => setPinned(p => (p === part ? null : part as Part))}
               onMouseEnter={() => setHover(part as Part)} onFocus={() => setHover(part as Part)} onBlur={() => setHover(null)}>
               <span className="pin" aria-hidden="true">{PIN[part as Part]}</span>
-              <span className="rule-txt"><b><Icon name={i} />{t}</b><span>{d}</span></span>
+              <span className="rule-txt"><b>{t}</b><span>{d}</span></span>
             </button>
           </li>
         ))}

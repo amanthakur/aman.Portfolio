@@ -219,51 +219,56 @@ details[open]>summary::after{transform:rotate(225deg)}
 .mini .stats b,.stairs .bar,.col-bar b,.levels b,.callout .num,.ia .head{font-variant-numeric:tabular-nums}
 
 /* ---------- About: anatomy of a trustworthy AI answer ---------- */
+/* An 8px grid throughout. The card, its rows and the list share one rhythm so their edges line up. */
 .sub-head{display:flex;flex-direction:column;gap:.35rem;margin-top:2.75rem}
 .sub-head .sub{margin:0}
-.anatomy{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.5rem,4cqi,3rem);align-items:center}
-.mock{background:var(--surface);border-radius:28px;padding:1.25rem;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(17,21,42,.05),0 24px 48px -28px rgba(17,21,42,.35);display:flex;flex-direction:column;gap:.9rem;font-size:.875rem;line-height:1.5}
-.mock-head{display:flex;align-items:center;gap:.55rem;font-size:.8125rem}
-.mock-mark{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:9px;background:var(--fill);color:var(--fill-ink)}
-.mock-mark .i{width:1rem;height:1rem}
-.mock-tag{margin-left:auto;font:600 .6875rem var(--mono);color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:.2rem .55rem}
-.mock-q{align-self:flex-end;max-width:85%;background:var(--fill);color:var(--fill-ink);border-radius:16px 16px 4px 16px;padding:.55rem .85rem}
-.mock-a{display:flex;flex-direction:column;gap:.55rem}
-.mock-a>p{padding:0 .15rem}
-.mock sup{display:inline-grid;place-items:center;min-width:1.05rem;height:1.05rem;margin:0 .1rem 0 .15rem;border-radius:5px;background:var(--accent-soft);color:var(--accent);font:700 .625rem var(--mono);vertical-align:.25em}
-/* Each annotated part: a quiet well with its number pinned to the corner. Concentric: 28 = 16 + 12. */
-.part{position:relative;border-radius:16px;background:var(--surface-2);padding:.65rem .75rem;transition:opacity .2s var(--ease),box-shadow .2s var(--ease)}
-.part>.pin{position:absolute;top:-.45rem;right:-.45rem}
-.part.dim{opacity:.4}
-.part.lit{box-shadow:0 0 0 2px var(--accent);opacity:1}
-.part.lit>.pin{background:var(--accent);color:var(--bg);border-color:var(--accent)}
-.pin{display:grid;place-items:center;flex:none;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--surface);border:1.5px solid var(--accent);color:var(--accent);font:700 .6875rem var(--mono);font-variant-numeric:tabular-nums;transition:background-color .2s var(--ease),color .2s var(--ease)}
-.srcs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.8125rem;color:var(--ink-2)}
-.srcs li{margin:0}
-.conf{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.8125rem}
-.conf i{flex:1 1 4rem;height:.4rem;border-radius:4px;background:var(--line);overflow:hidden}
-.conf i b{display:block;width:55%;height:100%;border-radius:4px;background:#c27c0e}
-.conf .flag{font-weight:600;color:#8a5300;background:#fff1d6;border-radius:999px;padding:.1rem .55rem}
-.ask-row{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;font-size:.8125rem}
-.ask-row>span:first-child{flex:1 1 10rem}
-.mbtns{display:flex;gap:.4rem;flex:none}
-.mbtn{border-radius:999px;padding:.25rem .7rem;font-weight:600;box-shadow:0 0 0 1px var(--control-line)}
+.anatomy{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:clamp(1.5rem,4cqi,3rem);align-items:start;margin-top:1.5rem}
+.mock{background:var(--surface);border-radius:24px;padding:20px;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(17,21,42,.04),0 20px 40px -24px rgba(17,21,42,.28);display:flex;flex-direction:column;gap:16px;font-size:.875rem;line-height:1.5}
+.mock-head{display:flex;align-items:center;gap:10px;font-size:.8125rem;height:28px}
+.mock-mark{display:grid;place-items:center;width:28px;height:28px;border-radius:8px;background:var(--fill);color:var(--fill-ink)}
+.mock-mark .i{width:15px;height:15px}
+.mock-tag{margin-left:auto;font:600 .6875rem/1 var(--mono);color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:6px 10px}
+.mock-q{align-self:flex-end;max-width:85%;background:var(--fill);color:var(--fill-ink);border-radius:16px 16px 4px 16px;padding:8px 14px}
+.mock-a{display:flex;flex-direction:column;gap:8px}
+.mock-answer{margin:0 0 4px;padding:0 2px;font-size:.9375rem;line-height:1.6;text-wrap:pretty}
+.mock sup{display:inline-grid;place-items:center;min-width:16px;height:16px;margin:0 1px 0 2px;padding:0 4px;border-radius:5px;background:var(--accent-soft);color:var(--accent);font:700 .625rem/1 var(--mono);vertical-align:2px}
+/* Each annotated row: number in a fixed gutter, content beside it. Concentric: card 24 = row 14 + 10. */
+.part{display:grid;grid-template-columns:24px minmax(0,1fr);align-items:center;column-gap:12px;min-height:48px;padding:10px 12px;border-radius:14px;background:color-mix(in srgb,var(--surface-2) 70%,var(--surface));box-shadow:inset 0 0 0 1px transparent;
+  transition:opacity .2s var(--ease),box-shadow .2s var(--ease),background-color .2s var(--ease)}
+.part.dim{opacity:.38}
+.part.lit{background:color-mix(in srgb,var(--accent-soft) 70%,var(--surface));box-shadow:inset 0 0 0 1.5px var(--accent)}
+.part-body{min-width:0}
+.pin{display:grid;place-items:center;flex:none;width:24px;height:24px;border-radius:50%;background:var(--surface);box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--accent) 55%,transparent);color:var(--accent);font:700 .6875rem/1 var(--mono);font-variant-numeric:tabular-nums;
+  transition:background-color .2s var(--ease),color .2s var(--ease),box-shadow .2s var(--ease)}
+.part.lit .pin{background:var(--accent);color:var(--bg);box-shadow:none}
+.srcs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 16px;font-size:.8125rem;color:var(--ink-2)}
+.srcs li{margin:0;display:inline-flex;align-items:center;gap:6px}
+.srcs sup{vertical-align:0;margin:0}
+.conf{display:flex;align-items:center;gap:10px;font-size:.8125rem;white-space:nowrap}
+.conf i{flex:1 1 40px;min-width:32px;height:6px;border-radius:3px;background:var(--line);overflow:hidden}
+.conf i b{display:block;width:55%;height:100%;border-radius:3px;background:#c27c0e}
+.conf .flag{font-weight:600;line-height:1;color:#8a5300;background:#fff1d6;border-radius:999px;padding:6px 10px}
+.ask-row{display:flex;align-items:center;justify-content:space-between;gap:12px;font-size:.8125rem}
+.ask-row>span:first-child{min-width:0}
+.mbtns{display:flex;gap:6px;flex:none}
+.mbtn{display:inline-flex;align-items:center;height:28px;border-radius:999px;padding:0 12px;font-weight:600;line-height:1;box-shadow:inset 0 0 0 1px var(--control-line)}
 .mbtn.on{background:var(--fill);color:var(--fill-ink);box-shadow:none}
-.mchips{display:flex;flex-wrap:wrap;gap:.35rem}
-.mchips span{border-radius:999px;padding:.25rem .7rem;font-size:.8125rem;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
-.rule-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
-.rule-list li{margin:0;border-top:1px solid var(--line)}
-.rule-list li:last-child{border-bottom:1px solid var(--line)}
-.rule-list button{display:flex;gap:.9rem;align-items:flex-start;width:100%;min-height:44px;padding:1rem .75rem;border:0;border-radius:16px;background:none;text-align:left;color:var(--ink);transition:background-color .2s var(--ease)}
-.rule-list button:hover,.rule-list button:focus-visible{background:var(--surface-2)}
-.rule-list button .pin{margin-top:.1rem}
-.rule-list button[aria-pressed="true"] .pin,.rule-list button:hover .pin,.rule-list button:focus-visible .pin{background:var(--accent);color:var(--bg)}
-.rule-txt{display:flex;flex-direction:column;gap:.25rem;min-width:0}
-.rule-txt b{display:flex;align-items:center;gap:.5rem;font:700 1.0625rem/1.3 var(--mono);letter-spacing:-.03em}
-.rule-txt b .i{width:1.1rem;height:1.1rem;stroke-width:2;color:var(--accent)}
-.rule-txt>span{font-size:.875rem;color:var(--ink-2);text-wrap:pretty}
-@container (max-width:46rem){.anatomy{grid-template-columns:minmax(0,1fr)}}
-@media (prefers-color-scheme:dark){.conf .flag{color:#ffd38a;background:#3d2c0a}.conf i b{background:#f0a83a}.mock{box-shadow:0 0 0 1px var(--line),0 24px 48px -28px rgba(0,0,0,.7)}}
+.mchips{display:flex;gap:6px;flex-wrap:wrap}
+.mchips span{display:inline-flex;align-items:center;height:28px;border-radius:999px;padding:0 12px;font-size:.8125rem;line-height:1;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
+/* The rules: one number each, the same 24px marker as the drawing. */
+.rule-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.rule-list li{margin:0}
+.rule-list button{display:grid;grid-template-columns:24px minmax(0,1fr);column-gap:16px;align-items:start;width:100%;min-height:44px;padding:16px;border:0;border-radius:16px;background:none;text-align:left;color:var(--ink);
+  transition:background-color .2s var(--ease),box-shadow .2s var(--ease)}
+.rule-list button:hover{background:var(--surface-2)}
+.rule-list button[aria-pressed="true"],.rule-list button:focus-visible{background:var(--surface);box-shadow:0 0 0 1px var(--line),0 8px 20px -14px rgba(17,21,42,.3)}
+.rule-list button .pin{margin-top:1px}
+.rule-list button[aria-pressed="true"] .pin,.rule-list button:hover .pin,.rule-list button:focus-visible .pin{background:var(--accent);color:var(--bg);box-shadow:none}
+.rule-txt{display:flex;flex-direction:column;gap:6px;min-width:0}
+.rule-txt b{font:700 1rem/1.5 var(--mono);letter-spacing:-.02em}
+.rule-txt>span{font-size:.875rem;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+@container (max-width:46rem){.anatomy{grid-template-columns:minmax(0,1fr)}.rule-list button{padding:14px 12px}}
+@media (prefers-color-scheme:dark){.conf .flag{color:#ffd38a;background:#3d2c0a}.conf i b{background:#f0a83a}.mock{box-shadow:0 0 0 1px var(--line),0 20px 40px -24px rgba(0,0,0,.7)}}
 
 /* ---------- About: two lanes, what I do and where AI helps ---------- */
 .lanes{--stagger:170ms;list-style:none;margin:1.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:1.75rem}
