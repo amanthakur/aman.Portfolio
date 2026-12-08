@@ -71,12 +71,72 @@ export const WhatIDo = () => (
 );
 
 /* ---------- About ---------- */
-const DEMOS: Record<string, ReactNode> = {
-  source: <p className="d-text">Renewal is due on 12 March<sup>1</sup> with a 60-day notice period<sup>2</sup>.</p>,
-  approve: <><div className="d-row"><span className="d-sug">Rewrite clause 4 in plain language</span></div><div className="d-row end"><span className="d-btn">Undo</span><span className="d-btn on">Accept</span></div></>,
-  confidence: <div className="d-conf"><span>Confidence</span><i><b style={{ width: "55%" }} /></i><span className="d-flag">Review</span></div>,
-  prompts: <div className="d-chips"><span>Summarise this document</span><span>Find key dates</span><span>What changed?</span></div>
-};
+/* One AI answer, drawn as an interface. Each principle is pinned to the part of the answer it shapes.
+   The drawing is decorative; the list beside it carries the words for screen readers. */
+type Part = "source" | "approve" | "confidence" | "prompts";
+const PIN: Record<Part, number> = { source: 1, confidence: 2, approve: 3, prompts: 4 };
+
+function MockPart({ part, on, children }: { part: Part; on: Part | null; children: ReactNode }) {
+  return (
+    <div className={`part${on === part ? " lit" : on ? " dim" : ""}`} data-part={part}>
+      <span className="pin">{PIN[part]}</span>{children}
+    </div>
+  );
+}
+
+function AiAnatomy() {
+  const [pinned, setPinned] = useState<Part | null>(null);
+  const [hover, setHover] = useState<Part | null>(null);
+  const on = hover ?? pinned;
+  return (
+    <div className="anatomy">
+      <div className="mock" aria-hidden="true">
+        <div className="mock-head"><span className="mock-mark"><Icon name="spark" /></span><b>Contract assistant</b><span className="mock-tag">AI draft</span></div>
+        <p className="mock-q">When can we leave the Northwind contract?</p>
+        <div className="mock-a">
+          <p>It renews on <b>12 March</b><sup>1</sup>. To leave, send notice 60 days before<sup>2</sup>, so by <b>11 January</b>.</p>
+          <MockPart part="source" on={on}>
+            <ul className="srcs"><li><sup>1</sup>Clause 9.2, Renewal</li><li><sup>2</sup>Clause 14.1, Termination</li></ul>
+          </MockPart>
+          <MockPart part="confidence" on={on}>
+            <div className="conf"><span>Medium confidence</span><i><b /></i><span className="flag">Check clause 14.1</span></div>
+          </MockPart>
+          <MockPart part="approve" on={on}>
+            <div className="ask-row"><span>Draft the notice letter for you?</span><span className="mbtns"><span className="mbtn">Not now</span><span className="mbtn on">Review draft</span></span></div>
+          </MockPart>
+          <MockPart part="prompts" on={on}>
+            <div className="mchips"><span>Summarise the contract</span><span>What else renews this quarter?</span></div>
+          </MockPart>
+        </div>
+      </div>
+      <ol className="rule-list" onMouseLeave={() => setHover(null)}>
+        {AI_RULES.map(([i, t, d, part]) => (
+          <li key={t}>
+            <button type="button" aria-pressed={pinned === part}
+              onClick={() => setPinned(p => (p === part ? null : part as Part))}
+              onMouseEnter={() => setHover(part as Part)} onFocus={() => setHover(part as Part)} onBlur={() => setHover(null)}>
+              <span className="pin" aria-hidden="true">{PIN[part as Part]}</span>
+              <span className="rule-txt"><b><Icon name={i} />{t}</b><span>{d}</span></span>
+            </button>
+          </li>
+        ))}
+      </ol>
+    </div>
+  );
+}
+
+/* Two lanes: what I do at each step, and where AI helps. */
+const ProcessLanes = () => (
+  <ol className="lanes">
+    {HOW_I_WORK.map(([i, t, d, ai], n) => (
+      <li key={t}>
+        <div className="lane-head"><span className="dot">{n + 1}</span><Icon name={i} /><b>{t}</b></div>
+        <p className="lane-me">{d}</p>
+        <p className="lane-ai"><span className="tag"><Icon name="spark" />With AI</span>{ai}</p>
+      </li>
+    ))}
+  </ol>
+);
 
 export function About() {
   return (
@@ -93,14 +153,10 @@ export function About() {
           <blockquote>Good AI design shows its work.</blockquote>
         </div>
       </div>
-      <h3 className="sub">How I design with AI</h3>
-      <div className="ai-rules">{AI_RULES.map(([i, t, d, demo]) => (
-        <div className="rule" key={t}><div className="demo" aria-hidden="true">{DEMOS[demo]}</div><h4><Icon name={i} />{t}</h4><p className="small muted">{d}</p></div>
-      ))}</div>
-      <h3 className="sub">From question to shipped</h3>
-      <ol className="loop-steps">{HOW_I_WORK.map(([i, t, d, ai], n) => (
-        <li key={t}><span className="badge"><Icon name={i} /></span><h4><span className="n">{n + 1}</span>{t}</h4><p className="small">{d}</p><p className="ai-line small"><Icon name="spark" /><span>{ai}</span></p></li>
-      ))}</ol>
+      <div className="sub-head"><h3 className="sub">How I design with AI</h3><p className="muted small">Four rules, and where each one shows up in an answer.</p></div>
+      <AiAnatomy />
+      <div className="sub-head"><h3 className="sub">From question to shipped</h3><p className="muted small">What I do at each step, and where AI speeds it up.</p></div>
+      <ProcessLanes />
     </>
   );
 }

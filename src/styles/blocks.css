@@ -110,33 +110,6 @@
 .opener{font:700 clamp(1.4rem,3.6cqi,2.1rem)/1.25 var(--mono);letter-spacing:-.04em;text-wrap:balance}
 .about{align-items:start}
 @container (min-width:36.01rem){.about .portrait{position:sticky;top:5rem}}
-.ai-rules{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
-.rule{border:1px solid var(--line);border-radius:28px;padding:.5rem .5rem 1.4rem;background:var(--surface);display:flex;flex-direction:column;gap:.6rem}
-.rule h4{display:flex;align-items:center;gap:.55rem;font-size:1.05rem;margin-top:.6rem;padding:0 .9rem}
-.rule h4 .i{width:1.25rem;height:1.25rem;color:var(--accent)}
-.rule p{padding:0 .9rem}
-.demo{min-height:7.5rem;border-radius:20px;background:var(--accent-soft);padding:.75rem;display:flex;flex-direction:column;justify-content:center;gap:.6rem;font-size:.8125rem;color:var(--ink)}
-.d-text{line-height:1.6;background:var(--surface);border-radius:8px;padding:.7rem .85rem}
-.d-text sup{display:inline-grid;place-items:center;min-width:1.15rem;height:1.15rem;margin:0 .1rem;border-radius:6px;background:var(--fill);color:var(--fill-ink);font:700 .625rem var(--mono);vertical-align:.3em}
-.d-row{display:flex;gap:.4rem}.d-row.end{justify-content:flex-end}
-.d-sug{flex:1;background:var(--surface);border-radius:8px;padding:.65rem .85rem;border-left:3px solid var(--accent)}
-.d-btn{padding:.35rem .8rem;border-radius:999px;border:1px solid var(--control-line);background:var(--surface);font-weight:600}
-.d-btn.on{background:var(--fill);border-color:var(--fill);color:var(--fill-ink)}
-.d-conf{display:flex;align-items:center;gap:.6rem;background:var(--surface);border-radius:8px;padding:.75rem .85rem}
-.d-conf i{flex:1;height:.45rem;border-radius:4px;background:var(--line);overflow:hidden}
-.d-conf b{display:block;height:100%;background:#c27c0e;border-radius:4px}
-.d-flag{font-weight:700;color:#8a5300;background:#fff1d6;border-radius:999px;padding:.15rem .6rem}
-.d-chips{display:flex;flex-wrap:wrap;gap:.4rem}
-.d-chips span{background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:.35rem .75rem}
-.loop-steps{list-style:none;padding:0;margin:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem;counter-reset:s}
-.loop-steps li{margin:0;display:flex;flex-direction:column;gap:.6rem;position:relative;padding-top:.25rem}
-.loop-steps li:not(:last-child)::after{content:"";position:absolute;top:1.75rem;left:3.75rem;right:-.5rem;height:2px;background:linear-gradient(90deg,var(--accent),transparent)}
-.loop-steps h4{display:flex;align-items:baseline;gap:.45rem;font-size:1.05rem}
-.loop-steps .n{font:700 .8125rem var(--mono);color:var(--accent)}
-.ai-line{display:flex;gap:.5rem;align-items:flex-start;color:var(--ink-2);border-top:1px dashed var(--line);padding-top:.6rem;margin-top:auto}
-.ai-line .i{flex:none;width:1rem;height:1rem;margin-top:.15rem;color:var(--accent)}
-@container (max-width:44rem){.ai-rules{grid-template-columns:minmax(0,1fr)}.loop-steps{grid-template-columns:repeat(2,minmax(0,1fr))}.loop-steps li::after{display:none}}
-@container (max-width:28rem){.loop-steps{grid-template-columns:minmax(0,1fr)}}
 @media (prefers-reduced-motion:reduce){.now-card .dot{animation:none}}
 .about .stack{display:flex;flex-direction:column;gap:1rem}
 blockquote{margin:0;font:600 clamp(1.15rem,3cqi,1.55rem)/1.5 var(--mono);letter-spacing:-.03em;position:relative;padding-top:2.25rem}
@@ -244,4 +217,75 @@ details[open]>summary::after{transform:rotate(225deg)}
 .page-foot{margin-top:3rem;color:var(--ink-2);font-size:.8125rem;text-align:center}
 
 .mini .stats b,.stairs .bar,.col-bar b,.levels b,.callout .num,.ia .head{font-variant-numeric:tabular-nums}
-@media (prefers-color-scheme:dark){.d-flag{color:#ffd38a;background:#3d2c0a}.d-conf b{background:#f0a83a}}
+
+/* ---------- About: anatomy of a trustworthy AI answer ---------- */
+.sub-head{display:flex;flex-direction:column;gap:.3rem;margin-top:1.5rem}
+.sub-head .sub{margin:0}
+.anatomy{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.5rem,4cqi,3rem);align-items:center}
+.mock{background:var(--surface);border-radius:28px;padding:1.25rem;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(17,21,42,.05),0 24px 48px -28px rgba(17,21,42,.35);display:flex;flex-direction:column;gap:.9rem;font-size:.875rem;line-height:1.5}
+.mock-head{display:flex;align-items:center;gap:.55rem;font-size:.8125rem}
+.mock-mark{display:grid;place-items:center;width:1.75rem;height:1.75rem;border-radius:9px;background:var(--fill);color:var(--fill-ink)}
+.mock-mark .i{width:1rem;height:1rem}
+.mock-tag{margin-left:auto;font:600 .6875rem var(--mono);color:var(--accent);background:var(--accent-soft);border-radius:999px;padding:.2rem .55rem}
+.mock-q{align-self:flex-end;max-width:85%;background:var(--fill);color:var(--fill-ink);border-radius:16px 16px 4px 16px;padding:.55rem .85rem}
+.mock-a{display:flex;flex-direction:column;gap:.55rem}
+.mock-a>p{padding:0 .15rem}
+.mock sup{display:inline-grid;place-items:center;min-width:1.05rem;height:1.05rem;margin:0 .1rem 0 .15rem;border-radius:5px;background:var(--accent-soft);color:var(--accent);font:700 .625rem var(--mono);vertical-align:.25em}
+/* Each annotated part: a quiet well with its number pinned to the corner. Concentric: 28 = 16 + 12. */
+.part{position:relative;border-radius:16px;background:var(--surface-2);padding:.65rem .75rem;transition:opacity .2s var(--ease),box-shadow .2s var(--ease)}
+.part>.pin{position:absolute;top:-.45rem;right:-.45rem}
+.part.dim{opacity:.4}
+.part.lit{box-shadow:0 0 0 2px var(--accent);opacity:1}
+.part.lit>.pin{background:var(--accent);color:#fff;border-color:var(--accent)}
+.pin{display:grid;place-items:center;flex:none;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--surface);border:1.5px solid var(--accent);color:var(--accent);font:700 .6875rem var(--mono);font-variant-numeric:tabular-nums;transition:background-color .2s var(--ease),color .2s var(--ease)}
+.srcs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.8125rem;color:var(--ink-2)}
+.srcs li{margin:0}
+.conf{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.8125rem}
+.conf i{flex:1 1 4rem;height:.4rem;border-radius:4px;background:var(--line);overflow:hidden}
+.conf i b{display:block;width:55%;height:100%;border-radius:4px;background:#c27c0e}
+.conf .flag{font-weight:600;color:#8a5300;background:#fff1d6;border-radius:999px;padding:.1rem .55rem}
+.ask-row{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;font-size:.8125rem}
+.ask-row>span:first-child{flex:1 1 10rem}
+.mbtns{display:flex;gap:.4rem;flex:none}
+.mbtn{border-radius:999px;padding:.25rem .7rem;font-weight:600;box-shadow:0 0 0 1px var(--control-line)}
+.mbtn.on{background:var(--fill);color:var(--fill-ink);box-shadow:none}
+.mchips{display:flex;flex-wrap:wrap;gap:.35rem}
+.mchips span{border-radius:999px;padding:.25rem .7rem;font-size:.8125rem;background:var(--surface);box-shadow:0 0 0 1px var(--line)}
+.rule-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column}
+.rule-list li{margin:0;border-top:1px solid var(--line)}
+.rule-list li:last-child{border-bottom:1px solid var(--line)}
+.rule-list button{display:flex;gap:.9rem;align-items:flex-start;width:100%;min-height:44px;padding:1rem .75rem;border:0;border-radius:16px;background:none;text-align:left;color:var(--ink);transition:background-color .2s var(--ease)}
+.rule-list button:hover,.rule-list button:focus-visible{background:var(--surface-2)}
+.rule-list button .pin{margin-top:.1rem}
+.rule-list button[aria-pressed="true"] .pin,.rule-list button:hover .pin,.rule-list button:focus-visible .pin{background:var(--accent);color:#fff}
+.rule-txt{display:flex;flex-direction:column;gap:.25rem;min-width:0}
+.rule-txt b{display:flex;align-items:center;gap:.5rem;font:700 1.0625rem/1.3 var(--mono);letter-spacing:-.03em}
+.rule-txt b .i{width:1.1rem;height:1.1rem;stroke-width:2;color:var(--accent)}
+.rule-txt>span{font-size:.875rem;color:var(--ink-2);text-wrap:pretty}
+@container (max-width:46rem){.anatomy{grid-template-columns:minmax(0,1fr)}}
+@media (prefers-color-scheme:dark){.conf .flag{color:#ffd38a;background:#3d2c0a}.conf i b{background:#f0a83a}.mock{box-shadow:0 0 0 1px var(--line),0 24px 48px -28px rgba(0,0,0,.7)}}
+
+/* ---------- About: two lanes, what I do and where AI helps ---------- */
+.lanes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto auto;column-gap:1rem}
+.lanes li{margin:0;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:.75rem;position:relative}
+.lane-head{display:flex;align-items:center;gap:.55rem;position:relative}
+.lane-head b{font:700 1.0625rem var(--mono);letter-spacing:-.03em}
+.lane-head .i{width:1.15rem;height:1.15rem;stroke-width:2;color:var(--ink-2)}
+.lanes .dot{display:grid;place-items:center;flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--fill);color:var(--fill-ink);font:700 .8125rem var(--mono);font-variant-numeric:tabular-nums;position:relative;z-index:1}
+/* The line that joins one step to the next runs behind the dots. */
+.lanes li:not(:last-child) .lane-head::after{content:"";position:absolute;left:2rem;right:-1rem;top:50%;height:1.5px;background:var(--control-line);z-index:0}
+.lanes li:not(:last-child) .lane-head>b,.lanes li:not(:last-child) .lane-head>.i{background:var(--bg);position:relative;z-index:1}
+.lanes li:not(:last-child) .lane-head>.i{padding-left:.4rem;box-sizing:content-box;margin-left:-.4rem}
+.lanes li:not(:last-child) .lane-head>b{padding-right:.6rem}
+.lane-me{font-size:.9375rem;text-wrap:pretty}
+.lane-ai{border-radius:16px;padding:.8rem .9rem;background:var(--accent-soft);font-size:.875rem;color:var(--ink);text-wrap:pretty;display:flex;flex-direction:column;gap:.35rem}
+.lane-ai .tag{display:inline-flex;align-items:center;gap:.35rem;font:600 .75rem var(--mono);color:var(--accent)}
+.lane-ai .tag .i{width:.95rem;height:.95rem;stroke-width:2}
+@container (max-width:46rem){
+  .lanes{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:1.5rem}
+  .lanes li{grid-row:auto;grid-template-rows:none;padding-left:2.75rem}
+  .lane-head{margin-left:-2.75rem}
+  .lanes li:not(:last-child) .lane-head::after{display:none}
+  .lanes li:not(:last-child)::before{content:"";position:absolute;left:1rem;top:2rem;bottom:-1.5rem;width:1.5px;background:var(--control-line)}
+}
+@media (prefers-reduced-motion:reduce){.part,.pin,.rule-list button{transition:none}}

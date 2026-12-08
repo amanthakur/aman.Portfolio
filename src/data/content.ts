@@ -68,8 +68,8 @@ export const TOOLS = [
 /* About: principles for designing with AI. The last item names the small drawn example. */
 export const AI_RULES = [
   ["link", "Show the source", "Every answer points to where it came from, so people can check it in one click.", "source"],
-  ["user", "Keep people in charge", "AI suggests and people decide. Anything that matters waits for approval, and every change can be undone.", "approve"],
   ["alert", "Design for being wrong", "Confidence is visible, weak answers are flagged, and there is always a manual path.", "confidence"],
+  ["user", "Keep people in charge", "AI suggests and people decide. Anything that matters waits for approval, and every change can be undone.", "approve"],
   ["chat", "Teach by example", "Suggested prompts and clear limits, so nobody has to guess what to type.", "prompts"]
 ] as const;
 export const HOW_I_WORK = [
