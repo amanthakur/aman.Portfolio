@@ -14,7 +14,9 @@ import { calm, installRipple, morph, smooth } from "./lib/motion";
 import { AppContext, type AppActions, type TopicOpts, type Turn, type View } from "./state";
 
 const QUIET = ["unknown", "direct", "hello", "bot", "thanks"];
-const setHash = (hash: string) => { try { history.replaceState(null, "", hash ? "#" + hash : location.pathname + location.search); } catch { /* sandboxed */ } };
+/* The last hash this page wrote itself. Coming back to it (with Back, say) is not a new link to follow. */
+let ownHash = "";
+const setHash = (hash: string) => { ownHash = hash; try { history.replaceState(null, "", hash ? "#" + hash : location.pathname + location.search); } catch { /* sandboxed */ } };
 const store = {
   get: (k: string, s: Storage = localStorage) => { try { return s.getItem(k); } catch { return null; } },
   set: (k: string, v: string, s: Storage = localStorage) => { try { s.setItem(k, v); } catch { /* private mode */ } }
@@ -57,7 +59,7 @@ export default function App() {
     if (viewRef.current === "chat") chatTop.current = scroller.current?.scrollTop ?? 0;
     viewRef.current = next;
     setViewState(next);
-    if (next === "page") setPageBuilt(true);
+    if (next === "page") { setPageBuilt(true); setHash(""); }
   }, []);
 
   useLayoutEffect(() => {
@@ -239,13 +241,21 @@ export default function App() {
     return () => ro.disconnect();
   }, []);
 
-  /* Shareable links such as #work or #case-watchout, with no server rules needed. */
+  /* Shareable links such as #work or #case-watchout, with no server rules needed.
+     They work on arrival and when the address changes on an open page. */
+  const follow = useRef<(hash: string) => void>(() => {});
+  follow.current = (hash: string) => {
+    if (hash.startsWith("case-") && CASES[hash.slice(5)]) { setHash(""); openCase(hash.slice(5)); }
+    else if (Object.hasOwn(TOPICS, hash) && TOPICS[hash].q) go(hash);
+  };
   useEffect(() => {
-    const start = location.hash.slice(1);
-    if (start.startsWith("case-") && CASES[start.slice(5)]) { setHash(""); openCase(start.slice(5)); }
-    else if (Object.hasOwn(TOPICS, start) && TOPICS[start].q) ask(start);
-    // Once, on arrival.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
+    follow.current(location.hash.slice(1));
+    const onHash = () => {
+      const hash = location.hash.slice(1);
+      if (hash !== ownHash) follow.current(hash);
+    };
+    addEventListener("hashchange", onHash);
+    return () => removeEventListener("hashchange", onHash);
   }, []);
 
   const endSplash = useCallback(() => {
