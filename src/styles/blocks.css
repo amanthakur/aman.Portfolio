@@ -219,7 +219,7 @@ details[open]>summary::after{transform:rotate(225deg)}
 .mini .stats b,.stairs .bar,.col-bar b,.levels b,.callout .num,.ia .head{font-variant-numeric:tabular-nums}
 
 /* ---------- About: anatomy of a trustworthy AI answer ---------- */
-.sub-head{display:flex;flex-direction:column;gap:.3rem;margin-top:1.5rem}
+.sub-head{display:flex;flex-direction:column;gap:.35rem;margin-top:2.75rem}
 .sub-head .sub{margin:0}
 .anatomy{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(1.5rem,4cqi,3rem);align-items:center}
 .mock{background:var(--surface);border-radius:28px;padding:1.25rem;box-shadow:0 0 0 1px var(--line),0 1px 2px rgba(17,21,42,.05),0 24px 48px -28px rgba(17,21,42,.35);display:flex;flex-direction:column;gap:.9rem;font-size:.875rem;line-height:1.5}
@@ -236,7 +236,7 @@ details[open]>summary::after{transform:rotate(225deg)}
 .part>.pin{position:absolute;top:-.45rem;right:-.45rem}
 .part.dim{opacity:.4}
 .part.lit{box-shadow:0 0 0 2px var(--accent);opacity:1}
-.part.lit>.pin{background:var(--accent);color:#fff;border-color:var(--accent)}
+.part.lit>.pin{background:var(--accent);color:var(--bg);border-color:var(--accent)}
 .pin{display:grid;place-items:center;flex:none;width:1.4rem;height:1.4rem;border-radius:50%;background:var(--surface);border:1.5px solid var(--accent);color:var(--accent);font:700 .6875rem var(--mono);font-variant-numeric:tabular-nums;transition:background-color .2s var(--ease),color .2s var(--ease)}
 .srcs{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:.35rem .9rem;font-size:.8125rem;color:var(--ink-2)}
 .srcs li{margin:0}
@@ -257,7 +257,7 @@ details[open]>summary::after{transform:rotate(225deg)}
 .rule-list button{display:flex;gap:.9rem;align-items:flex-start;width:100%;min-height:44px;padding:1rem .75rem;border:0;border-radius:16px;background:none;text-align:left;color:var(--ink);transition:background-color .2s var(--ease)}
 .rule-list button:hover,.rule-list button:focus-visible{background:var(--surface-2)}
 .rule-list button .pin{margin-top:.1rem}
-.rule-list button[aria-pressed="true"] .pin,.rule-list button:hover .pin,.rule-list button:focus-visible .pin{background:var(--accent);color:#fff}
+.rule-list button[aria-pressed="true"] .pin,.rule-list button:hover .pin,.rule-list button:focus-visible .pin{background:var(--accent);color:var(--bg)}
 .rule-txt{display:flex;flex-direction:column;gap:.25rem;min-width:0}
 .rule-txt b{display:flex;align-items:center;gap:.5rem;font:700 1.0625rem/1.3 var(--mono);letter-spacing:-.03em}
 .rule-txt b .i{width:1.1rem;height:1.1rem;stroke-width:2;color:var(--accent)}
@@ -266,26 +266,55 @@ details[open]>summary::after{transform:rotate(225deg)}
 @media (prefers-color-scheme:dark){.conf .flag{color:#ffd38a;background:#3d2c0a}.conf i b{background:#f0a83a}.mock{box-shadow:0 0 0 1px var(--line),0 24px 48px -28px rgba(0,0,0,.7)}}
 
 /* ---------- About: two lanes, what I do and where AI helps ---------- */
-.lanes{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:auto auto auto;column-gap:1rem}
-.lanes li{margin:0;display:grid;grid-row:span 3;grid-template-rows:subgrid;row-gap:.75rem;position:relative}
-.lane-head{display:flex;align-items:center;gap:.55rem;position:relative}
-.lane-head b{font:700 1.0625rem var(--mono);letter-spacing:-.03em}
-.lane-head .i{width:1.15rem;height:1.15rem;stroke-width:2;color:var(--ink-2)}
-.lanes .dot{display:grid;place-items:center;flex:none;width:2rem;height:2rem;border-radius:50%;background:var(--fill);color:var(--fill-ink);font:700 .8125rem var(--mono);font-variant-numeric:tabular-nums;position:relative;z-index:1}
-/* The line that joins one step to the next runs behind the dots. */
-.lanes li:not(:last-child) .lane-head::after{content:"";position:absolute;left:2rem;right:-1rem;top:50%;height:1.5px;background:var(--control-line);z-index:0}
-.lanes li:not(:last-child) .lane-head>b,.lanes li:not(:last-child) .lane-head>.i{background:var(--bg);position:relative;z-index:1}
-.lanes li:not(:last-child) .lane-head>.i{padding-left:.4rem;box-sizing:content-box;margin-left:-.4rem}
-.lanes li:not(:last-child) .lane-head>b{padding-right:.6rem}
-.lane-me{font-size:.9375rem;text-wrap:pretty}
-.lane-ai{border-radius:16px;padding:.8rem .9rem;background:var(--accent-soft);font-size:.875rem;color:var(--ink);text-wrap:pretty;display:flex;flex-direction:column;gap:.35rem}
+.lanes{--stagger:170ms;list-style:none;margin:1.25rem 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));grid-template-rows:repeat(4,auto);column-gap:1.75rem}
+.lanes li{margin:0;display:grid;grid-row:span 4;grid-template-rows:subgrid;row-gap:1rem;position:relative}
+/* Row 1: the track. A number, then a line that reaches to the next number. */
+.lane-track{position:relative;height:2.5rem;display:flex;align-items:center}
+.lanes .dot{display:grid;place-items:center;flex:none;width:2.5rem;height:2.5rem;border-radius:50%;background:var(--fill);color:var(--fill-ink);font:700 .875rem var(--mono);font-variant-numeric:tabular-nums;position:relative;z-index:1;
+  transition:transform .55s cubic-bezier(.34,1.56,.64,1) calc(var(--n) * var(--stagger)),opacity .3s linear calc(var(--n) * var(--stagger)),background-color .25s var(--ease),box-shadow .25s var(--ease)}
+.rail{position:absolute;left:3.25rem;right:-1.25rem;top:50%;height:2px;margin-top:-1px;border-radius:2px;background:var(--line)}
+.rail .fill{position:absolute;inset:0;border-radius:inherit;background:linear-gradient(90deg,var(--accent),color-mix(in srgb,var(--accent) 35%,transparent));transform:scaleX(0);transform-origin:left;
+  transition:transform .8s var(--ease) calc(var(--n) * var(--stagger) + 220ms)}
+.rail .pulse{position:absolute;top:50%;left:0;width:.5rem;height:.5rem;margin-top:-.25rem;border-radius:50%;background:var(--accent);box-shadow:0 0 0 .3rem color-mix(in srgb,var(--accent) 22%,transparent);opacity:0}
+/* Rows 2 to 4: title, what I do, where AI helps. */
+.lane-title{display:flex;align-items:center;gap:.75rem;padding-top:.25rem}
+.lane-icon{display:grid;place-items:center;flex:none;width:2.25rem;height:2.25rem;border-radius:12px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 4px 10px -6px rgba(17,21,42,.25);color:var(--ink);transition:color .25s var(--ease),transform .25s var(--ease)}
+.lane-icon .i{width:1.1rem;height:1.1rem;stroke-width:2}
+.lane-title b{font:700 1.125rem var(--mono);letter-spacing:-.03em}
+.lane-me{font-size:.9375rem;line-height:1.6;text-wrap:pretty;color:var(--ink)}
+.lane-ai{border-radius:18px;padding:.9rem 1rem;background:var(--accent-soft);font-size:.875rem;line-height:1.55;color:var(--ink);text-wrap:pretty;display:flex;flex-direction:column;gap:.4rem;
+  transition:transform .3s var(--ease),box-shadow .3s var(--ease)}
 .lane-ai .tag{display:inline-flex;align-items:center;gap:.35rem;font:600 .75rem var(--mono);color:var(--accent)}
 .lane-ai .tag .i{width:.95rem;height:.95rem;stroke-width:2}
+/* The arrival: hidden until the list scrolls into view, then each column in order. */
+.lanes:not(.in) .dot{transform:scale(.4);opacity:0}
+.lane-title,.lane-me,.lane-ai{opacity:0;transform:translateY(10px)}
+.lane-title,.lane-me{transition:opacity .5s var(--ease),transform .6s var(--ease);transition-delay:calc(var(--n) * var(--stagger) + 140ms)}
+.lane-ai{transition:opacity .5s var(--ease),transform .6s var(--ease),box-shadow .3s var(--ease);transition-delay:calc(var(--n) * var(--stagger) + 240ms)}
+.lanes.in .lane-title,.lanes.in .lane-me,.lanes.in .lane-ai{opacity:1;transform:none}
+.lanes.in .rail .fill{transform:scaleX(1)}
+.lanes.in .rail .pulse{animation:lane-pulse 1.1s var(--ease) calc(var(--n) * var(--stagger) + 260ms) both}
+@keyframes lane-pulse{0%{left:0;opacity:0}15%{opacity:1}85%{opacity:1}100%{left:calc(100% - .5rem);opacity:0}}
+/* Once settled, hover answers at once: the step's number lights and its AI note lifts. */
+.lanes.settled .lane-title,.lanes.settled .lane-me,.lanes.settled .lane-ai,.lanes.settled .dot{transition-delay:0s}
+.lanes li:hover .dot{background:var(--accent);color:var(--bg);box-shadow:0 0 0 .4rem var(--accent-soft)}
+.lanes li:hover .lane-icon{color:var(--accent);transform:translateY(-2px)}
+.lanes.settled li:hover .lane-ai{transform:translateY(-2px);box-shadow:0 12px 24px -16px color-mix(in srgb,var(--accent) 70%,transparent)}
+/* Narrow: a vertical timeline, the line drawing downwards. */
 @container (max-width:46rem){
-  .lanes{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:1.5rem}
-  .lanes li{grid-row:auto;grid-template-rows:none;padding-left:2.75rem}
-  .lane-head{margin-left:-2.75rem}
-  .lanes li:not(:last-child) .lane-head::after{display:none}
-  .lanes li:not(:last-child)::before{content:"";position:absolute;left:1rem;top:2rem;bottom:-1.5rem;width:1.5px;background:var(--control-line)}
+  .lanes{grid-template-columns:minmax(0,1fr);grid-template-rows:none;row-gap:2rem}
+  .lanes li{grid-row:auto;grid-template-rows:none;grid-template-columns:2.5rem minmax(0,1fr);column-gap:1rem;row-gap:.75rem}
+  .lane-track{grid-column:1;grid-row:1 / span 3;height:auto;align-items:flex-start}
+  .lane-title,.lane-me,.lane-ai{grid-column:2}
+  .lane-title{padding-top:.15rem}
+  .rail{left:50%;right:auto;top:3.25rem;bottom:-2rem;width:2px;height:auto;margin:0 0 0 -1px}
+  .rail .fill{background:linear-gradient(180deg,var(--accent),color-mix(in srgb,var(--accent) 35%,transparent));transform:scaleY(0);transform-origin:top}
+  .lanes.in .rail .fill{transform:scaleY(1)}
+  .rail .pulse{display:none}
+}
+@media (prefers-reduced-motion:reduce){
+  .lanes .dot,.lane-title,.lane-me,.lane-ai,.rail .fill{transition:none!important;opacity:1!important;transform:none!important}
+  .rail .fill{transform:none!important}
+  .rail .pulse{display:none}
 }
 @media (prefers-reduced-motion:reduce){.part,.pin,.rule-list button{transition:none}}

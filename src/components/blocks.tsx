@@ -1,5 +1,5 @@
 /* The building blocks shared by chat answers and the full page. */
-import { useId, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import {
   AI_RULES, CONFIG, EDUCATION, HOW_I_WORK, INDUSTRIES, PROJECTS, ROLES, SKILLS, STEPS, TOOLS, WHAT_I_DO, WORKSHOP_GAINS
 } from "../data/content";
@@ -125,18 +125,40 @@ function AiAnatomy() {
   );
 }
 
-/* Two lanes: what I do at each step, and where AI helps. */
-const ProcessLanes = () => (
-  <ol className="lanes">
-    {HOW_I_WORK.map(([i, t, d, ai], n) => (
-      <li key={t}>
-        <div className="lane-head"><span className="dot">{n + 1}</span><Icon name={i} /><b>{t}</b></div>
-        <p className="lane-me">{d}</p>
-        <p className="lane-ai"><span className="tag"><Icon name="spark" />With AI</span>{ai}</p>
-      </li>
-    ))}
-  </ol>
-);
+/* Two lanes: what I do at each step, and where AI helps. When the list scrolls into view the line
+   draws from step to step, the numbers arrive in order and a pulse runs along the line, once. */
+function ProcessLanes() {
+  const ref = useRef<HTMLOListElement>(null);
+  const [stage, setStage] = useState<"" | "in" | "in settled">("");
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    let timer = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      setStage("in");
+      timer = window.setTimeout(() => setStage("in settled"), 1800);
+    }, { threshold: .35 });
+    io.observe(el);
+    return () => { io.disconnect(); clearTimeout(timer); };
+  }, []);
+  return (
+    <ol className={`lanes ${stage}`} ref={ref}>
+      {HOW_I_WORK.map(([i, t, d, ai], n) => (
+        <li key={t} style={{ "--n": n } as CSSProperties}>
+          <div className="lane-track" aria-hidden="true">
+            <span className="dot">{n + 1}</span>
+            {n < HOW_I_WORK.length - 1 && <span className="rail"><i className="fill" /><i className="pulse" /></span>}
+          </div>
+          <div className="lane-title"><span className="lane-icon"><Icon name={i} /></span><b>{t}</b></div>
+          <p className="lane-me">{d}</p>
+          <p className="lane-ai"><span className="tag"><Icon name="spark" />With AI</span>{ai}</p>
+        </li>
+      ))}
+    </ol>
+  );
+}
 
 export function About() {
   return (
