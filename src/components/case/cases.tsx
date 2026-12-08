@@ -1,0 +1,166 @@
+/* =========================================================
+   The three case studies. Words and data live in data/content.ts;
+   this file arranges them into sections.
+   ========================================================= */
+import type { CSSProperties, ReactNode } from "react";
+import { QC, TM, WO } from "../../data/content";
+import { Icon } from "../../lib/icons";
+import { Pic } from "../ui";
+import {
+  CaseHero, ChallengeExplorer, ChipsLine, Ending, Features, Film, Lead, Outcomes, ProblemMap, Sec, Showcase, SignupStepper, Tldr, Tour, type Chapter
+} from "./parts";
+
+export type CaseDef = { chapters: Chapter[]; render: () => ReactNode };
+
+const Float = ({ k, cls, depth }: { k: string; cls: string; depth: number }) => (
+  <div className={`float ${cls}`} data-depth={depth} aria-hidden="true"><Pic k={k} /></div>
+);
+
+/* ---------- Watch Out ---------- */
+const watchout = () => (
+  <>
+    <CaseHero theme="t-wo" kind={["shield", "Cybersecurity web portal"]} title="Watch Out"
+      sum="An enterprise portal that surfaces the highest-risk issues first, so security teams can respond without drowning in alerts."
+      field="gauge" fieldLabel="Dots gather into a risk gauge." meta={WO.meta}>
+      <div className="wrap stage stage-wo">
+        <div className="win"><Pic k="wo_dash" alt="Watch Out dashboard with a current risk level, threat counters and overdue actions." /></div>
+        <Float k="wo_risk" cls="a" depth={-.16} /><Float k="wo_stat2" cls="b" depth={-.26} /><Float k="wo_stat3" cls="c" depth={-.1} />
+      </div>
+    </CaseHero>
+    <Sec id="overview"><Lead title="The 30-second version" /><Tldr items={WO.tldr} /></Sec>
+    <Sec id="problem">
+      <Lead title="Too many alerts, too many tools" text="Security operations teams pivoted across SIEM, EDR, threat feeds and ticketing, with inconsistent data and no clear handoff path." />
+      <ProblemMap />
+      <ul className="pains">{WO.pains.map(([i, t]) => <li key={t}><Icon name={i} />{t}</li>)}</ul>
+      <div className="goal"><span><Icon name="target" />Design goal</span><p>A unified, learnable portal that surfaces the highest-risk issues first, supports deep investigation without context switching, and produces audit-ready evidence.</p></div>
+    </Sec>
+    <Sec id="team">
+      <Lead title="Who was in the room" text="I led the design end to end, working between the people who run security and the people who build it." />
+      <div className="team">
+        <div className="side-list from"><h4>Stakeholders</h4>{WO.stakeholders.map(([i, t]) => <div className="person" key={t}><Icon name={i} />{t}</div>)}</div>
+        <div className="core"><div className="face"><Pic k="avatar" /></div><div><strong>Me</strong><br /><span className="small muted">Lead product designer</span></div></div>
+        <div className="side-list with"><h4>Built with</h4>{WO.builders.map(([i, t]) => <div className="person" key={t}><Icon name={i} />{t}</div>)}</div>
+      </div>
+      <ChipsLine items={WO.tools} />
+    </Sec>
+    <Sec id="process">
+      <Lead title="Four phases, end to end" />
+      <div className="js-draw"><ol className="phases">{WO.phases.map(([i, t, a]) => (
+        <li key={t}><span className="badge"><Icon name={i} /></span><h3>{t}</h3><ul>{a.map(x => <li key={x}>{x}</li>)}</ul></li>
+      ))}</ol></div>
+      <div className="loopbox js-draw">
+        <div className="loop" role="img" aria-label="A loop: alert, investigate, resolve, report.">
+          <div className="orbit" /><div className="loop-core">The analyst<br />loop</div>
+          {([["bell", "Alert", 50, 11], ["search", "Investigate", 89, 50], ["check", "Resolve", 50, 89], ["doc", "Report", 11, 50]] as const).map(([i, t, x, y]) => (
+            <div className="stop" key={t} style={{ left: `${x}%`, top: `${y}%` }}><Icon name={i} />{t}</div>
+          ))}
+        </div>
+        <div className="stack"><h3>Built around the analyst’s path</h3><p className="muted">I mapped the path from alert to report and wrote Jobs-to-be-Done statements for each analyst level.</p>
+          <ul className="levels"><li><b>L1</b><span>Triage the queue</span></li><li><b>L2</b><span>Investigate incidents</span></li><li><b>L3</b><span>Hunt for threats</span></li></ul></div>
+      </div>
+      <h3>Information architecture</h3>
+      <ul className="ia">{WO.ia.map(([i, t, a]) => <li key={t}><div className="head"><Icon name={i} />{t}</div>{a.map(x => <div className="leaf" key={x}>{x}</div>)}</li>)}</ul>
+      <h3>North-star flow</h3>
+      <ol className="flow">
+        <li><Icon name="rows" /><h4>Triage board</h4><p className="small muted">A high-signal worklist with bulk actions and SLA badges.</p></li><li className="arrow" aria-hidden="true"><Icon name="right" /></li>
+        <li><Icon name="search" /><h4>Incident workspace</h4><p className="small muted">Entities, evidence, timeline and actions together.</p></li><li className="arrow" aria-hidden="true"><Icon name="right" /></li>
+        <li><Icon name="doc" /><h4>Case management</h4><p className="small muted">An audit trail, attachments and approval gates.</p></li>
+      </ol>
+    </Sec>
+    <Sec id="challenges"><Lead title="Five hard problems" text="Pick one to see the challenge and how we answered it." /><ChallengeExplorer /></Sec>
+    <Sec id="solution">
+      <Lead title="The product" text="Select a number on the screen to see why it is there." />
+      <Showcase set="wo" label="Screen" />
+      <Features items={WO.features} />
+    </Sec>
+    <Sec id="outcome"><Lead title="What it gives the team" /><Outcomes items={WO.outcomes} /><Ending name="Watch Out" nextId="qclear" /></Sec>
+  </>
+);
+
+/* ---------- Q-Clear ---------- */
+const qclear = () => (
+  <>
+    <CaseHero theme="t-qc" kind={["qr", "Health passport app"]} title="Q-Clear"
+      sum="Your personal health passport: contactless QR check-ins that keep health data private and in your control."
+      field="code" fieldLabel="Dots gather into a check-in code pattern." meta={QC.meta}>
+      <div className="wrap stage stage-qc">
+        {([["qc_create", "Create account screen", .06], ["qc_home", "Dashboard screen with a personal QR code", -.1], ["qc_verify", "Verification screen", .12]] as const).map(([k, alt, d]) => (
+          <div className="phone" data-depth={d} key={k}><Pic k={k} alt={alt} /></div>
+        ))}
+      </div>
+    </CaseHero>
+    <Sec id="overview"><Lead title="The 30-second version" /><Tldr items={QC.tldr} /></Sec>
+    <Sec id="problem">
+      <Lead title="Safe entry, without giving up privacy" text="Covid-19 made health status part of walking through a door. The system had to work for both sides of that door." />
+      <div className="bridge js-draw">
+        <div className="card"><Icon name="user" /><h3>People</h3><p className="muted">Need a reliable way to verify their health status when entering public spaces.</p></div>
+        <div className="beacon" aria-hidden="true"><Icon name="qr" /></div>
+        <div className="card"><Icon name="building" /><h3>Businesses</h3><p className="muted">Need to manage customer entry safely without compromising privacy.</p></div>
+      </div>
+      <div className="goal"><span><Icon name="compass" />Design approach</span><p>A clean, minimal interface with a consistent palette. Each screen guides one key task, from registration to daily check-ins.</p></div>
+    </Sec>
+    <Sec id="flow"><Lead title="From first open to protected" text="A short, guided sign-up that explains itself as it goes." /><Film /></Sec>
+    <Sec id="home"><Lead title="Everything important on one screen" text="Scroll the phone, or jump to a part of the dashboard." /><Tour /></Sec>
+    <Sec id="privacy">
+      <Lead title="Privacy people can see" text="Handling health information meant the app had to feel secure and transparent." />
+      <div className="pair">
+        <figure><figcaption><h3>Sharing is asked for, not assumed</h3><p className="muted small">The digital diary is shared only after an alert or a contact tracer’s call.</p></figcaption><div className="phone"><Pic k="qc_diary" alt="Share my diary screen explaining when to complete it." /></div></figure>
+        <figure><figcaption><h3>Alerts you control</h3><p className="muted small">Each kind of notification has its own switch.</p></figcaption><div className="phone"><Pic k="qc_settings" alt="Notification settings with separate switches." /></div></figure>
+      </div>
+      <div className="duo">
+        <div className="card stack"><span className="badge"><Icon name="lock" /></span><h3>Challenge: trust</h3><p className="small muted">Sensitive personal and health information, handled in a way that assures people their data is protected.</p></div>
+        <div className="card stack"><span className="badge"><Icon name="users" /></span><h3>Challenge: everyone</h3><p className="small muted">Understandable for a wide audience, including people who aren’t tech-savvy, with no training.</p></div>
+      </div>
+    </Sec>
+    <Sec id="solution"><Lead title="What’s in the app" /><Features items={QC.features} /></Sec>
+    <Sec id="outcome">
+      <Lead title="What it could change" text="The result is a detailed, fully prototyped app design, with the potential to deliver:" />
+      <Outcomes items={[["building", "Safer operations", "Businesses can manage entry with more confidence."], ["pulse", "Peace of mind", "People can see and show their own status."], ["path", "Simpler tracing", "Verification and contact tracing take fewer steps."]]} />
+      <Ending name="Q-Clear" nextId="tmlite" />
+    </Sec>
+  </>
+);
+
+/* ---------- TM-Lite ---------- */
+const tmlite = () => (
+  <>
+    <CaseHero theme="t-tm" kind={["pulse", "Organ transplant web portal"]} title="TM-Lite"
+      sum="One portal that takes doctors and patients through the transplant process, step by step, on a single patient record."
+      field="beat" fieldLabel="Dots gather into a heartbeat line." meta={TM.meta}>
+      <div className="wrap stage stage-tm">
+        <div className="win"><Pic k="tm_dash" alt="TMS Lite doctor dashboard with counters, upcoming appointments, recent patients, quick actions and referred patients." /></div>
+        <Float k="tm_quick" cls="a" depth={-.16} /><Float k="tm_stats" cls="b" depth={-.24} /><Float k="tm_recent" cls="c" depth={-.1} />
+      </div>
+    </CaseHero>
+    <Sec id="overview"><Lead title="The 30-second version" /><Tldr items={TM.tldr} /></Sec>
+    <Sec id="problem">
+      <Lead title="A long process, passed between many hands" text="A transplant runs for months. Every step adds to what the next person needs to know." />
+      <ol className="journey js-draw" aria-label="The patient’s path">{TM.journey.map(([i, t], n) => (
+        <li key={t} style={{ "--d": n } as CSSProperties}><span className="badge"><Icon name={i} /></span>{t}</li>
+      ))}</ol>
+      <div className="people">{TM.people.map(([i, t, d]) => <div className="card stack" key={t}><span className="badge"><Icon name={i} /></span><h3>{t}</h3><p className="small muted">{d}</p></div>)}</div>
+      <div className="goal"><span><Icon name="target" />Design goal</span><p>One record that follows the patient through every step, with each person shown only the part of it they act on.</p></div>
+    </Sec>
+    <Sec id="signup">
+      <Lead title="Trust before the first patient" text="Doctors sign in, or sign up and are verified in four steps. The steps below are redrawn from the Figma frames." />
+      <div className="signup">
+        <figure className="login"><div className="win"><Pic k="tm_login" alt="TMS Lite sign-in page: a teal panel with an illustration of a doctor and a patient, and an email and password form with a Login button." /></div><figcaption className="small muted">Sign in. The tagline tells a new doctor what the portal is for.</figcaption></figure>
+        <SignupStepper />
+      </div>
+    </Sec>
+    <Sec id="dashboard"><Lead title="The day on one screen" text="Select a number on the screen to see why it is there." /><Showcase set="tmd" label="Dashboard screen" /></Sec>
+    <Sec id="record"><Lead title="One patient, one record" text="Every tab shares the same patient banner, so nobody loses their place." /><Showcase set="tmr" label="Patient record tab" /></Sec>
+    <Sec id="solution"><Lead title="What’s in the portal" /><Features items={TM.features} /></Sec>
+    <Sec id="outcome">
+      <Lead title="What it gives the team" /><Outcomes items={TM.outcomes} />
+      <h3 className="next-h">What I would change next</h3><Outcomes items={TM.next} quiet />
+      <Ending name="TM-Lite" nextId="watchout" />
+    </Sec>
+  </>
+);
+
+export const CASES: Record<string, CaseDef> = {
+  watchout: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["team", "Team"], ["process", "Process"], ["challenges", "Challenges"], ["solution", "Solution"], ["outcome", "Outcome"]], render: watchout },
+  qclear: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["flow", "Sign up"], ["home", "Dashboard"], ["privacy", "Privacy"], ["solution", "Solution"], ["outcome", "Outcome"]], render: qclear },
+  tmlite: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["signup", "Sign up"], ["dashboard", "Dashboard"], ["record", "Patient record"], ["solution", "Solution"], ["outcome", "Outcome"]], render: tmlite }
+};
