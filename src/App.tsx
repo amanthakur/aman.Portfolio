@@ -34,7 +34,8 @@ export default function App() {
   const [focusKey, setFocusKey] = useState(-1);
   const [session, setSession] = useState(0);
   const [current, setCurrent] = useState("");
-  const [rail, setRail] = useState(() => store.get("aman-rail") === "1");
+  /* The menu starts as a rail of icons and opens on hover, unless the visitor chose to keep it open. */
+  const [rail, setRail] = useState(() => store.get("aman-rail") !== "0");
   const [drawer, setDrawer] = useState(false);
   const [compact, setCompact] = useState(() => matchMedia("(max-width:900px)").matches);
   const [caseId, setCaseId] = useState<string | null>(null);

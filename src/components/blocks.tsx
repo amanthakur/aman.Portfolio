@@ -149,7 +149,7 @@ function ProcessLanes() {
         <li key={t} style={{ "--n": n } as CSSProperties}>
           <div className="lane-track" aria-hidden="true">
             <span className="dot">{n + 1}</span>
-            {n < HOW_I_WORK.length - 1 && <span className="rail"><i className="fill" /><i className="pulse" /></span>}
+            {n < HOW_I_WORK.length - 1 && <span className="lane-rail"><i className="fill" /><i className="pulse" /></span>}
           </div>
           <div className="lane-title"><span className="lane-icon"><Icon name={i} /></span><b>{t}</b></div>
           <p className="lane-me">{d}</p>
