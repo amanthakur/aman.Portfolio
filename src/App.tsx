@@ -116,10 +116,13 @@ export default function App() {
     else setHash("");
   }, []);
 
-  const openCase = useCallback((id: string, from?: HTMLElement | null) => {
+  /* inPlace: the address already names this case (a link followed on an open page), so keep it as it is. */
+  const openCase = useCallback((id: string, from?: HTMLElement | null, inPlace?: boolean) => {
     if (!CASES[id]) return;
     const already = caseOpen.current;
-    if (!already) {
+    if (inPlace) {
+      pushed.current = false;
+    } else if (!already) {
       opener.current = from ?? null;
       try { history.pushState({ case: id }, "", "#case-" + id); pushed.current = true; } catch { /* ignore */ }
     } else {
@@ -244,13 +247,17 @@ export default function App() {
 
   /* Shareable links such as #work or #case-watchout, with no server rules needed.
      They work on arrival and when the address changes on an open page. */
-  const follow = useRef<(hash: string) => void>(() => {});
-  follow.current = (hash: string) => {
-    if (hash.startsWith("case-") && CASES[hash.slice(5)]) { setHash(""); openCase(hash.slice(5)); }
+  const follow = useRef<(hash: string, onArrival?: boolean) => void>(() => {});
+  follow.current = (hash: string, onArrival = false) => {
+    if (hash.startsWith("case-") && CASES[hash.slice(5)]) {
+      /* On arrival, the case gets its own history entry so Back closes it rather than leaving the site. */
+      if (onArrival) { setHash(""); openCase(hash.slice(5)); }
+      else { ownHash = hash; openCase(hash.slice(5), null, true); }
+    }
     else if (Object.hasOwn(TOPICS, hash) && TOPICS[hash].q) go(hash);
   };
   useEffect(() => {
-    follow.current(location.hash.slice(1));
+    follow.current(location.hash.slice(1), true);
     const onHash = () => {
       const hash = location.hash.slice(1);
       if (hash !== ownHash) follow.current(hash);
