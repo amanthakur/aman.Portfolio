@@ -45,7 +45,7 @@ export const TOPICS: Record<string, Topic> = {
         <li><strong>{ROLES.length} companies</strong><span className="small muted">from start-ups to enterprise security</span></li>
         <li><strong>300+ projects</strong><span className="small muted">on web and mobile</span></li>
       </ul>
-      <div className="row"><AskBtn id="experience" text="Show every role" icon="path" primary /><ResumeBtn /></div></> },
+      <div className="row"><AskBtn id="experience" text="Show every role" icon="path" primary /></div></> },
   lead: { q: "Have you led design teams?", next: ["approach", "experience", "why"],
     render: () => <><h2>Yes, since 2016</h2>
       <p>I’ve led design since 2016, and I still design and build myself.</p>
@@ -54,7 +54,7 @@ export const TOPICS: Record<string, Topic> = {
       <p>I hire and mentor designers, run design reviews, and build design systems so the team can ship faster.</p>
       <div className="row"><AskBtn id="approach" text="How I lead" icon="target" /></div></> },
   experience: { q: "Walk me through your experience", next: ["years", "lead", "education", "resume"],
-    render: () => <><h2>From UI developer to principal UX engineer</h2><JourneyCard /><Stairs /><Timeline /><div className="row"><ResumeBtn primary /></div></> },
+    render: () => <><h2>From UI developer to principal UX engineer</h2><JourneyCard /><Stairs /><Timeline /></> },
   education: { q: "Where did you study?", next: ["experience", "skills"],
     render: () => <><h2>Education and certificates</h2><Education /></> },
   skills: { q: "What are your skills and tools?", next: ["work", "experience", "workshop"],
@@ -64,7 +64,7 @@ export const TOPICS: Record<string, Topic> = {
   why: { q: "Why should we consider you?", next: ["shaped", "experience", "contact"],
     render: () => <><h2>Why consider me?</h2><p>I’ve designed products for over a decade, from my first UI developer job in 2013 to leading design teams and now AI products at OneCounsel.</p>
       <p>I can design a flow, build the component and sit with engineers until it ships. I also mentor designers, run workshops and build design systems so teams ship faster.</p>
-      <h3>Industries I’ve designed for</h3><Industries /><div className="row"><ResumeBtn primary /><AskBtn id="work" text="See the work" icon="work" /></div></> },
+      <h3>Industries I’ve designed for</h3><Industries /><div className="row"><AskBtn id="work" text="See the work" icon="work" primary /></div></> },
   shaped: { q: "What shaped you?", next: ["why", "work", "contact"],
     render: () => <><h2>Two defining experiences</h2><Shaped /></> },
   approach: { q: "How do you approach design?", next: ["work", "workshop", "skills"],
@@ -105,7 +105,7 @@ function RoleAnswer({ org }: { org: string }) {
     <p>{text}</p>
     {o && o[2].length > 0 && <ul className="tags">{o[2].map(t => <li key={t}>{t}</li>)}</ul>}
     {o?.[3] ? <><h3>The case study from this role</h3><Tiles only={o[3]} /></> : null}
-    <div className="row"><AskBtn id="experience" text="Show every role" icon="path" primary={!o?.[3]} /><ResumeBtn /></div>
+    <div className="row"><AskBtn id="experience" text="Show every role" icon="path" primary={!o?.[3]} /></div>
   </>;
 }
 

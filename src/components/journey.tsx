@@ -4,7 +4,7 @@
    and one set of dots re-forms into each chapter's year.
    ========================================================= */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
-import { CONFIG, JOURNEY, PROJECTS } from "../data/content";
+import { JOURNEY, PROJECTS } from "../data/content";
 import { palette } from "../lib/field";
 import { Icon } from "../lib/icons";
 import { calm } from "../lib/motion";
@@ -261,7 +261,6 @@ export function JourneyOverlay({ open, at = 0 }: { open: boolean; at?: number })
                   <p className="j-text">If you’re building AI products that people need to trust, I’d like to hear about it.</p>
                   <div className="row">
                     <button type="button" className="btn primary" onClick={() => contact("Hello from your portfolio")}><Icon name="mail" />Write to me</button>
-                    <a className="btn" href={CONFIG.resume} target="_blank" rel="noopener"><Icon name="download" />Download resume</a>
                   </div>
                 </div>
               </section>
