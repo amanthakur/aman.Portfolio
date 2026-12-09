@@ -71,57 +71,69 @@ export const WhatIDo = () => (
 );
 
 /* ---------- About ---------- */
-/* One AI answer, drawn as an interface. Each principle is pinned to the part of the answer it shapes.
-   The drawing is decorative; the list beside it carries the words for screen readers. */
-type Part = "source" | "approve" | "confidence" | "prompts";
-const PIN: Record<Part, number> = { source: 1, confidence: 2, approve: 3, prompts: 4 };
-
-function MockPart({ part, on, children }: { part: Part; on: Part | null; children: ReactNode }) {
-  return (
-    <div className={`part${on === part ? " lit" : on ? " dim" : ""}`} data-part={part}>
-      <span className="pin">{PIN[part]}</span><div className="part-body">{children}</div>
-    </div>
-  );
-}
-
-function AiAnatomy() {
-  const [pinned, setPinned] = useState<Part | null>(null);
-  const [hover, setHover] = useState<Part | null>(null);
-  const on = hover ?? pinned;
-  return (
-    <div className="anatomy">
-      <div className="mock" aria-hidden="true">
-        <div className="mock-head"><span className="mock-mark"><Icon name="spark" /></span><b>Contract assistant</b><span className="mock-tag">AI draft</span></div>
-        <p className="mock-q">When can we leave the Northwind contract?</p>
-        <div className="mock-a">
-          <p className="mock-answer">It renews on <b>12&nbsp;March</b><sup>1</sup>. To leave, send notice 60&nbsp;days before<sup>2</sup>, so by <b>11&nbsp;January</b>.</p>
-          <MockPart part="source" on={on}>
-            <ul className="srcs"><li><sup>1</sup>Clause 9.2, Renewal</li><li><sup>2</sup>Clause 14.1, Termination</li></ul>
-          </MockPart>
-          <MockPart part="confidence" on={on}>
-            <div className="conf"><span>Medium confidence</span><i><b /></i><span className="flag">Check 14.1</span></div>
-          </MockPart>
-          <MockPart part="approve" on={on}>
-            <div className="ask-row"><span>Draft the notice?</span><span className="mbtns"><span className="mbtn">Not now</span><span className="mbtn on">Review draft</span></span></div>
-          </MockPart>
-          <MockPart part="prompts" on={on}>
-            <div className="mchips"><span>Summarise it</span><span>What else renews?</span></div>
-          </MockPart>
-        </div>
+/* How I design with AI: one panel per rule. Each panel shows the rule as a small piece of interface.
+   The drawings are decorative; the heading and sentence in each panel carry the words. */
+const MOCKS: Record<string, ReactNode> = {
+  source: (
+    <div className="ai-win">
+      <div className="ai-win-bar"><span className="ai-win-mark"><Icon name="spark" /></span><b>Contract assistant</b><span className="ai-win-meta">Northwind MSA</span></div>
+      <p className="ai-win-ans">It renews on <b>12&nbsp;March</b><sup>1</sup>. Send notice by <b>11&nbsp;January</b><sup>2</sup>.</p>
+      <div className="ai-cite">
+        <div className="ai-cite-head"><Icon name="doc" /><b>Clause 9.2, Renewal</b><span className="ai-win-meta">Page 14</span></div>
+        <p>“This agreement <mark>renews automatically on 12 March</mark> each year unless either party…”</p>
       </div>
-      <ol className="rule-list" onMouseLeave={() => setHover(null)}>
-        {AI_RULES.map(([, t, d, part]) => (
-          <li key={t}>
-            <button type="button" aria-pressed={pinned === part}
-              onClick={() => setPinned(p => (p === part ? null : part as Part))}
-              onMouseEnter={() => setHover(part as Part)} onFocus={() => setHover(part as Part)} onBlur={() => setHover(null)}>
-              <span className="pin" aria-hidden="true">{PIN[part as Part]}</span>
-              <span className="rule-txt"><b>{t}</b><span>{d}</span></span>
-            </button>
-          </li>
-        ))}
-      </ol>
+      <div className="ai-win-foot"><span className="ai-chip-sm">2 sources</span><span className="ai-link-sm">Open document</span></div>
     </div>
+  ),
+  confidence: (
+    <div className="ai-win">
+      <div className="ai-win-bar"><span className="ai-win-mark"><Icon name="check" /></span><b>Answer check</b><span className="ai-pill-amber">Medium confidence</span></div>
+      <div className="ai-meter"><i className="on" /><i className="on" /><i /></div>
+      <p className="ai-win-meta ai-meter-note">2 of 3 checks passed</p>
+      <div className="ai-warn"><Icon name="alert" /><span>Clause 14.1 can be read two ways. Worth a look before you act.</span></div>
+      <div className="ai-mseg"><span>Use the answer</span><span className="on">Check it myself</span></div>
+    </div>
+  ),
+  approve: (
+    <div className="ai-win">
+      <div className="ai-win-bar"><span className="ai-win-mark"><Icon name="pen" /></span><b>Termination notice</b><span className="ai-win-meta">Draft</span></div>
+      <div className="ai-togs">
+        <div className="ai-tog-row"><span>Ask me before sending</span><i className="ai-tog on" /></div>
+        <div className="ai-tog-row"><span>Keep a version to undo</span><i className="ai-tog on" /></div>
+        <div className="ai-tog-row"><span>Send without review</span><i className="ai-tog" /></div>
+      </div>
+      <div className="ai-win-foot"><span className="ai-win-meta">Undo for 30 days</span><span className="ai-wbtns"><span className="ai-wbtn">Not now</span><span className="ai-wbtn on">Review draft</span></span></div>
+    </div>
+  ),
+  prompts: (
+    <ul className="ai-glass">
+      <li><span className="ai-gl-ic"><Icon name="doc" /></span>Summarise this contract<Icon name="right" /></li>
+      <li><span className="ai-gl-ic"><Icon name="clock" /></span>What else renews this quarter?<Icon name="right" /></li>
+      <li><span className="ai-gl-ic"><Icon name="layers" /></span>Compare with last year’s terms<Icon name="right" /></li>
+      <li className="ai-limit"><span className="ai-gl-ic"><Icon name="lock" /></span>Can’t give legal advice</li>
+    </ul>
+  )
+};
+
+function AiShowcase() {
+  const ref = useRef<HTMLUListElement>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: .2 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
+  return (
+    <ul className={seen ? "ai-show in" : "ai-show"} ref={ref}>
+      {AI_RULES.map(([, t, d, part], n) => (
+        <li key={t} className={`ai-stage ai-s-${part}`} style={{ "--n": n } as CSSProperties}>
+          <div className="ai-stage-copy"><h4>{t}</h4><p>{d}</p></div>
+          <div className="ai-stage-art" aria-hidden="true">{MOCKS[part]}</div>
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -175,8 +187,8 @@ export function About() {
           <blockquote>Good AI design shows its work.</blockquote>
         </div>
       </div>
-      <div className="sub-head"><h3 className="sub">How I design with AI</h3><p className="muted small">Four rules, and where each one shows up in an answer.</p></div>
-      <AiAnatomy />
+      <div className="sub-head"><h3 className="sub">How I design with AI</h3><p className="muted small">Four rules I hold every AI feature to, and what each one looks like on screen.</p></div>
+      <AiShowcase />
       <div className="sub-head"><h3 className="sub">From question to shipped</h3><p className="muted small">What I do at each step, and where AI speeds it up.</p></div>
       <ProcessLanes />
     </>
