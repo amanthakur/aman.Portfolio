@@ -19,7 +19,7 @@ export function Hero({ level = 1 }: { level?: 1 | 2 }) {
           <span className="sr-only">I design clarity into AI-native products.</span>
           <Decode text="I design clarity into|AI-native products." run={ready} />
         </H>
-        <p className="lede">AI-native product designer. I shape products where people and AI work side by side, built on 11 years of turning dense security, health care and enterprise workflows into products people can learn and trust.</p>
+        <p className="lede">AI-native product designer. I shape products where people and AI work side by side, built on more than 11 years of turning dense security, health care and enterprise workflows into products people can learn and trust.</p>
         <div className="row">
           <button type="button" className="btn primary" data-ask="work" onClick={() => go("work")}><Icon name="work" />See my work</button>
           <button type="button" className="btn ghost" onClick={() => contact("Hello from your portfolio")}><Icon name="mail" />Write to me</button>
@@ -170,7 +170,7 @@ export function About() {
         <div className="stack">
           <p className="opener">I design the part of AI that people actually touch.</p>
           <p>I’m a principal UX engineer at OneCounsel, where I design AI-driven product experiences and build the design system and components they run on. I work between design and code, so what we decide in Figma is what ships.</p>
-          <p>For 11 years before this, I designed for places where a confusing screen has a cost: security teams chasing threats, doctors registering transplant patients, businesses running payments and supply chains. AI raises those stakes. A model can sound sure and still be wrong, so the interface has to show what it did, why it did it, and how to undo it.</p>
+          <p>For more than 11 years before this, I designed for places where a confusing screen has a cost: security teams chasing threats, doctors registering transplant patients, businesses running payments and supply chains. AI raises those stakes. A model can sound sure and still be wrong, so the interface has to show what it did, why it did it, and how to undo it.</p>
           <p>I’ve led design teams of five and seven, taught, run my own business, and worked alongside sales, marketing, HR and finance. I care about what the business needs as much as what the screen needs.</p>
           <blockquote>Good AI design shows its work.</blockquote>
         </div>

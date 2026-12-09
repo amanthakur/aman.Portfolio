@@ -14,7 +14,7 @@ import { ChatView, PageView } from "./components/views";
 import { calm, installRipple, morph, smooth } from "./lib/motion";
 import { AppContext, type AppActions, type TopicOpts, type Turn, type View } from "./state";
 
-const QUIET = ["unknown", "direct", "hello", "bot", "thanks"];
+const QUIET = ["unknown", "direct", "hello", "bot", "thanks", "role", "industry", "tool"];
 /* The last hash this page wrote itself. Coming back to it (with Back, say) is not a new link to follow. */
 let ownHash = "";
 const setHash = (hash: string) => { ownHash = hash; try { history.replaceState(null, "", hash ? "#" + hash : location.pathname + location.search); } catch { /* sandboxed */ } };

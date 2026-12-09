@@ -5,7 +5,8 @@ import { IMG } from "../data/images";
 import { Icon } from "../lib/icons";
 import { calm, decode } from "../lib/motion";
 import { useApp, type View } from "../state";
-import { CHIP, TOPICS, matchTopic } from "./topics";
+import { CHIP, matchQuestion } from "./topics";
+import type { Match } from "../lib/answer";
 import { DotField } from "./ui";
 
 /* A pill that slides to whichever item in the group is selected. */
@@ -130,7 +131,7 @@ export function TopBar({ view, drawer, onMenu, menuRef, topRef }: { view: View; 
 
 /* ---------- Composer ---------- */
 /* The placeholder cycles through real questions, so people see what they can ask. */
-const PLACEHOLDERS = ["Ask about my work", "Try: Tell me about Watch Out", "Try: What tools do you use?", "Try: How did your career start?", "Try: Can I get your resume?"];
+const PLACEHOLDERS = ["Ask about my work", "Try: Tell me about Watch Out", "Try: What tools do you use?", "Try: Have you worked in health care?", "Try: Do you use React?", "Try: What did you do at Castellum?", "Try: Can I get your resume?"];
 
 export function Composer({ chips, promptRef, chipsRef, hidden }: {
   chips: string[]; hidden: boolean;
@@ -138,7 +139,7 @@ export function Composer({ chips, promptRef, chipsRef, hidden }: {
 }) {
   const { ask, go } = useApp();
   const [text, setText] = useState("");
-  const [hintFor, setHintFor] = useState("");
+  const [hint, setHint] = useState<Match | null>(null);
   const [ph, setPh] = useState(0);
   const form = useRef<HTMLFormElement>(null);
 
@@ -152,7 +153,7 @@ export function Composer({ chips, promptRef, chipsRef, hidden }: {
 
   /* While someone types, say which written answer Enter will show, so nothing feels like a guess. */
   useEffect(() => {
-    const t = setTimeout(() => setHintFor(text.trim() ? matchTopic(text) : ""), text.trim() ? 250 : 0);
+    const t = setTimeout(() => setHint(text.trim() ? matchQuestion(text) : null), text.trim() ? 250 : 0);
     return () => clearTimeout(t);
   }, [text]);
 
@@ -171,8 +172,9 @@ export function Composer({ chips, promptRef, chipsRef, hidden }: {
     const q = text.trim();
     if (!q) return;
     setText("");
-    setHintFor("");
-    ask(matchTopic(q), q);
+    setHint(null);
+    const m = matchQuestion(q);
+    ask(m.id, q, m.key ? { key: m.key } : undefined);
   };
 
   return (
@@ -184,8 +186,8 @@ export function Composer({ chips, promptRef, chipsRef, hidden }: {
             value={text} onChange={e => setText(e.target.value)}
             onKeyDown={e => { if (e.key === "Enter" && !e.shiftKey && !e.nativeEvent.isComposing) { e.preventDefault(); submit(); } }} />
           <p className="hint" id="hint" aria-live="polite">
-            {hintFor === "unknown" && <><Icon name="alert" /><span>No written answer matches yet. Send it and you can email the question to me.</span></>}
-            {hintFor && hintFor !== "unknown" && <><Icon name="check" /><span>Enter shows <b>{TOPICS[hintFor].q || CHIP[hintFor]?.[1] || "an answer"}</b></span></>}
+            {hint?.id === "unknown" && <><Icon name="alert" /><span>No written answer matches yet. Send it and you can email the question to me.</span></>}
+            {hint && hint.id !== "unknown" && <><Icon name="check" /><span>Enter shows <b>{hint.label || CHIP[hint.id]?.[1] || "an answer"}</b></span></>}
           </p>
           <div className="bar">
             <div className="chips" id="chips" role="group" aria-label="Suggested questions" ref={chipsRef}>

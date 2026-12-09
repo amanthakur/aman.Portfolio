@@ -3,7 +3,8 @@
    questions are matched to an answer.
    ========================================================= */
 import type { ReactNode } from "react";
-import { CONFIG } from "../data/content";
+import { CONFIG, FACTS, ORGS, PROJECTS, ROLES, SKILLS } from "../data/content";
+import { orgsIn, toolByName } from "../lib/answer";
 import { Icon } from "../lib/icons";
 import type { TopicOpts } from "../state";
 import {
@@ -22,7 +23,7 @@ export const TOPICS: Record<string, Topic> = {
     render: () => <><h2>AI-native product designer</h2><About /><Shaped /></> },
   whatido: { q: "What do you do?", next: ["work", "approach", "skills"],
     render: () => <><h2>Three things, end to end</h2><p>I decide what to build with the team, design it with users, and help ship it. Today most of that work is on AI features.</p><WhatIDo /></> },
-  work: { q: "Show me your work", next: ["experience", "whatido", "contact"],
+  work: { q: "Show me your work", next: ["watchout", "qclear", "tmlite", "experience", "contact"],
     render: () => <><h2>Security and health care products</h2><Tiles /></> },
   watchout: { q: "Tell me about Watch Out", next: ["qclear", "work", "contact"],
     render: () => <><h2>Watch Out, a cybersecurity portal</h2><Tiles only="watchout" /></> },
@@ -30,7 +31,29 @@ export const TOPICS: Record<string, Topic> = {
     render: () => <><h2>Q-Clear, a personal health passport</h2><Tiles only="qclear" /></> },
   tmlite: { q: "Tell me about TM-Lite", next: ["watchout", "qclear", "work"],
     render: () => <><h2>TM-Lite, an organ transplant system</h2><Tiles only="tmlite" /></> },
-  experience: { q: "Walk me through your experience", next: ["education", "why", "resume"],
+  role: { q: "", next: ["experience", "work", "contact"],
+    render: ({ opts }) => <RoleAnswer org={opts?.key ?? ""} /> },
+  industry: { q: "", next: ["work", "experience", "contact"],
+    render: ({ opts }) => <IndustryAnswer industry={opts?.key ?? ""} /> },
+  tool: { q: "", next: ["skills", "work", "experience"],
+    render: ({ opts }) => <ToolAnswer name={opts?.key ?? ""} /> },
+  years: { q: "How much experience do you have?", next: ["experience", "work", "lead"],
+    render: () => <><h2>Over a decade of product design</h2>
+      <p>My first design job started in {FACTS.firstJob}. Since then I’ve worked on {FACTS.projects}, across {ROLES.length} companies, from UI developer to principal UX engineer.</p>
+      <ul className="facts">
+        <li><strong>11+ years</strong><span className="small muted">designing and building products</span></li>
+        <li><strong>{ROLES.length} companies</strong><span className="small muted">from start-ups to enterprise security</span></li>
+        <li><strong>300+ projects</strong><span className="small muted">on web and mobile</span></li>
+      </ul>
+      <div className="row"><AskBtn id="experience" text="Show every role" icon="path" primary /><ResumeBtn /></div></> },
+  lead: { q: "Have you led design teams?", next: ["approach", "experience", "why"],
+    render: () => <><h2>Yes, since 2016</h2>
+      <p>I’ve led design since 2016, and I still design and build myself.</p>
+      <ul className="facts">{FACTS.teams.map(([org, what]) => { const r = ROLES.find(x => x[1] === org); return (
+        <li key={org}><strong>{org}</strong><span className="small muted">Led {what}{r ? `, ${r[2]}` : ""}</span></li>); })}</ul>
+      <p>I hire and mentor designers, run design reviews, and build design systems so the team can ship faster.</p>
+      <div className="row"><AskBtn id="approach" text="How I lead" icon="target" /></div></> },
+  experience: { q: "Walk me through your experience", next: ["years", "lead", "education", "resume"],
     render: () => <><h2>From UI developer to principal UX engineer</h2><JourneyCard /><Stairs /><Timeline /><div className="row"><ResumeBtn primary /></div></> },
   education: { q: "Where did you study?", next: ["experience", "skills"],
     render: () => <><h2>Education and certificates</h2><Education /></> },
@@ -64,45 +87,71 @@ export const TOPICS: Record<string, Topic> = {
   thanks: { q: "Thank you", next: ["contact", "work", "resume"],
     render: () => <><h2>Thank you for visiting</h2><p>If something here is useful for your team, I’d like to hear from you.</p><div className="row"><ContactBtn subject="Hello from your portfolio" text="Write to Aman" primary /></div></> },
   unknown: { q: "", next: ["about", "work", "experience", "skills", "workshop", "contact"],
-    render: ({ userText }) => <><h2>I don’t have that one yet</h2><p>I can answer about my work, career, skills and workshop. Pick a suggestion below, or send your question to me.</p><div className="row"><ContactBtn subject="A question from your portfolio" text="Email this question" message={userText} primary /></div></> }
+    render: ({ userText }) => <><h2>I don’t have that one yet</h2><p>Try a company I worked for, a project like Watch Out, a tool like Figma or an industry like health care. Or send the question to me.</p><div className="row"><ContactBtn subject="A question from your portfolio" text="Email this question" message={userText} primary /></div></> }
 };
+
+/* ---------- Answers built from the data ---------- */
+const caseName = (id: string) => PROJECTS.find(p => p.id === id)?.name ?? "";
+
+function RoleAnswer({ org }: { org: string }) {
+  const r = ROLES.find(x => x[1] === org);
+  const o = ORGS.find(x => x[0] === org);
+  if (!r) return <><h2>I don’t have that role written up</h2><div className="row"><AskBtn id="experience" text="Show every role" icon="path" primary /></div></>;
+  const [role, name, when, where, text] = r;
+  const current = r === ROLES[0];
+  return <>
+    <h2>{role} at {name.replace(" (freelance)", "")}</h2>
+    <p className="small muted">{[current ? "My current role" : "", when, where, name.includes("freelance") ? "Freelance" : ""].filter(Boolean).join(", ")}</p>
+    <p>{text}</p>
+    {o && o[2].length > 0 && <ul className="tags">{o[2].map(t => <li key={t}>{t}</li>)}</ul>}
+    {o?.[3] ? <><h3>The case study from this role</h3><Tiles only={o[3]} /></> : null}
+    <div className="row"><AskBtn id="experience" text="Show every role" icon="path" primary={!o?.[3]} /><ResumeBtn /></div>
+  </>;
+}
+
+function IndustryAnswer({ industry }: { industry: string }) {
+  const orgs = orgsIn(industry);
+  const cases = [...new Set(orgs.map(o => o[3]).filter(Boolean))];
+  if (!orgs.length) return <><h2>Not yet in {industry.toLowerCase()}</h2><p>These are the industries I’ve designed for.</p><Industries /></>;
+  return <>
+    <h2>Yes, {industry === "FinTech" || industry === "AdTech" ? industry : industry.toLowerCase()}</h2>
+    <p>{orgs.length === 1 ? "One role" : `${orgs.length} roles`} in this space:</p>
+    <ul className="facts">{orgs.map(([org]) => { const r = ROLES.find(x => x[1] === org)!; return (
+      <li key={org}><strong>{org.replace(" (freelance)", "")}</strong><span className="small muted">{r[0]}, {r[2]}. {r[4]}</span></li>); })}</ul>
+    {cases.length > 0 && <><h3>{cases.length === 1 ? `Case study: ${caseName(cases[0])}` : "Case studies"}</h3>{cases.map(c => <Tiles key={c} only={c} />)}</>}
+  </>;
+}
+
+function ToolAnswer({ name }: { name: string }) {
+  if (name.startsWith("?")) {
+    const thing = name.slice(1);
+    return <><h2>{thing.charAt(0).toUpperCase() + thing.slice(1)} isn’t in my portfolio</h2>
+      <p>I may still have used it, so ask me directly. These are the skills and tools I list.</p><Skills />
+      <div className="row"><ContactBtn subject={`A question about ${thing}`} text="Ask me about it" message={`Do you have experience with ${thing}?`} primary /></div></>;
+  }
+  const t = toolByName(name);
+  const group = SKILLS.find(([, g]) => g === t?.group);
+  return <>
+    <h2>Yes, {name}</h2>
+    <p>{t?.group === "Tools" ? `${name} is one of the tools I use every week.` : `${name} is part of my ${t?.group.toLowerCase()} work.`}</p>
+    {group && <div className="kit"><div className="card"><h3><span className="badge"><Icon name={group[0]} /></span>{group[1]}</h3><ul className="tags">{group[2].map(x => <li key={x} className={x === name ? "hit" : undefined}>{x}</li>)}</ul></div></div>}
+    <div className="row"><AskBtn id="skills" text="All skills and tools" icon="sliders" /><AskBtn id="work" text="See it in the work" icon="work" /></div>
+  </>;
+}
 
 export const CHIP: Record<string, [string, string]> = {
   about: ["user", "About you"], whatido: ["compass", "What you do"], work: ["work", "Selected work"], watchout: ["shield", "Watch Out"], qclear: ["qr", "Q-Clear"],
   experience: ["path", "Experience"], education: ["cap", "Education"], skills: ["sliders", "Skills and tools"], workshop: ["board", "Workshop"],
+  tmlite: ["pulse", "TM-Lite"], lead: ["users", "Leading teams"], years: ["clock", "Years of experience"], location: ["pin", "Where you’re based"], social: ["link", "Profiles"],
   why: ["check", "Why you?"], shaped: ["flag", "What shaped you?"], approach: ["target", "Your approach"], contact: ["mail", "Contact"], resume: ["download", "Resume"]
 };
 
 export const START_CHIPS = ["work", "experience", "skills", "workshop", "contact"];
 
-/* First match wins, so specific topics come first. */
-const INTENTS: [string, RegExp][] = [
-  ["watchout", /watch(\s*-?out)?\b|cyber|security|\bsoc\b|threat/],
-  ["qclear", /q[\s-]?clear|covid|passport|\bqr\b/],
-  ["tmlite", /tm[\s-]?lite|transplant|\borgans?\b/],
-  ["bot", /\b(are you|is this)\b.*\b(ai|bot|human|real|person)\b|chat ?bot|chatgpt/],
-  ["direct", /salary|\bctc\b|\brate\b|notice period|available|availability|relocat|compensation/],
-  ["location", /where (are|do) you (based|live|located)|location|which city|hyderabad/],
-  ["thanks", /^(thanks|thank you|great|awesome|bye|goodbye)\b/],
-  ["workshop", /workshop|training|storytell|teach|speak/],
-  ["resume", /resume|résumé|\bcv\b|download|\bpdf\b/],
-  ["social", /linked ?in|github|behance|medium|social|blog|article|find you|elsewhere|profiles?\b/],
-  ["contact", /contact|reach|e-?mail|\bmail\b|hire|hiring|ping|message|connect|get in touch/],
-  ["why", /why (should|consider|you|hire)|strength|stand out/],
-  ["shaped", /shaped|inspir|motivat|values/],
-  ["education", /educat|study|studied|degree|college|universit|certif/],
-  ["skills", /skill|tool|figma|react|html|css|javascript|\bcode\b|stack|weapon/],
-  ["experience", /experience|career|job|company|companies|role|history|journey|where.*work(ed)?|castellum|goldcube|years|organi[sz]ation|employer|worked (at|for|with)/],
-  ["approach", /approach|process|method|leadership|lead|information design|strategy|how do you/],
-  ["whatido", /what.*(you do|i do)|services|offer|ux|research|prototype/],
-  ["work", /work|project|case|portfolio|design/],
-  ["about", /about|who|yourself|\baman\b|background|introduce/],
-  ["hello", /^(hi+|hey+|hello|namaste|namaskar|yo|good (morning|afternoon|evening))\b/]
-];
-
-export const matchTopic = (text: string) => (INTENTS.find(([, re]) => re.test(text.toLowerCase().trim())) ?? ["unknown"])[0];
+/* Typed questions are matched in lib/answer.ts, from the data in content.ts. */
+export { matchQuestion } from "../lib/answer";
 
 /* Topics that map onto a menu item. */
 export const NAV_OF: Record<string, string> = {
-  watchout: "work", qclear: "work", tmlite: "work", education: "experience", why: "about", shaped: "about", approach: "about", whatido: "about"
+  watchout: "work", qclear: "work", tmlite: "work", education: "experience", role: "experience", industry: "experience", years: "experience", tool: "skills", lead: "about", why: "about", shaped: "about", approach: "about", whatido: "about"
 };

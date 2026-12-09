@@ -33,13 +33,34 @@ export const INDUSTRIES = [
 ] as const;
 export const ROLES = [
   ["Principal UX engineer", "OneCounsel Inc", "May 2026 – present", "", "I lead design and front-end work on AI-driven product experiences: UX engineering, the design system and component library, design-to-code workflows and accessibility. I work with product, engineering and design to keep the experience consistent and turn complex requirements into products people can use."],
-  ["Manager, UI/UX", "Castellum Labs", "Jul 2022 – Apr 2026", "Hyderabad, India", "Driving UX for cybersecurity solutions offered to banking, institutional and enterprise clients. Managing design for digital footprint, marketing campaigns and group company projects."],
+  ["Manager, UI/UX and lead product designer", "Acrannolife Genomics (freelance)", "May 2024 – Jan 2026", "", "Designed and delivered an end-to-end organ transplant management system for a Shark Tank–funded health care company. Worked with the founders and engineers as design lead, with hands-on front-end work in React, and digital and marketing design."],
+  ["Manager, UI/UX", "Castellum Labs", "Jul 2022 – Mar 2024", "Hyderabad, India", "Driving UX for cybersecurity solutions offered to banking, institutional and enterprise clients. Managing design for digital footprint, marketing campaigns and group company projects."],
   ["Design head, UI/UX", "QR Clear Inc", "Sep 2020 – Jun 2022", "Remote", "Led a 5-person digital team designing software for patient usability, Covid-19 tracking apps and dashboard solutions."],
   ["Design head, UI/UX", "The GoldCube Inc", "Feb 2020 – Aug 2020", "Remote", "Led a 7-member digital team on a FinTech product with IT, DevOps, network and cybersecurity teams. Launched dashboards and panels across iOS, Android and web."],
   ["Product design lead, UI/UX", "AE Dimensions Pvt Ltd", "Oct 2016 – Jan 2020", "Delhi, India", "Managed UI design and UX development of AddLauncher.com, an AdTech marketplace for advertisers and publishers, plus other group products."],
   ["Senior product designer and UI developer", "Direct Dispatch Inc", "Jan 2016 – Sep 2016", "Remote", "Experience design lead for the Direct Dispatch brand evolution with a cross-functional, cross-cultural team. Managed digital footprint and B2B supply chain branding."],
-  ["UI/UX designer and UI developer", "Tri Network Ltd", "Apr 2013 – Sep 2015", "Chandigarh, India", "Managed UI design and UX development of Trideal.com, a marketplace connecting subscribers with local merchants through deals and coupons."]
+  ["UI/UX designer and UI developer", "Tri Network Ltd", "Apr 2013 – Sep 2015", "Chandigarh, India", "Managed UI design and UX development of Trideal.com, a marketplace connecting subscribers with local merchants through deals and coupons."],
+  ["UI/UX designer and developer, internship", "Ayushmaan Technology", "2013", "", "Worked with the product team, engineers and founders on iOS, Android and web apps for international clients. Wireframes and high-fidelity prototypes on more than 10 projects."]
 ] as const;
+/* What the chat knows about each employer. [organisation as in ROLES, other names people type, industries, case study id or ""] */
+export const ORGS = [
+  ["OneCounsel Inc", ["onecounsel", "one counsel"], ["Legal software", "AI"], ""],
+  ["Acrannolife Genomics (freelance)", ["acrannolife", "acranno", "acrannolife genomics", "shark tank"], ["Health care"], "tmlite"],
+  ["Castellum Labs", ["castellum"], ["Cybersecurity", "Banking"], "watchout"],
+  ["QR Clear Inc", ["qr clear inc", "qrclear inc"], ["Health care"], "qclear"],
+  ["The GoldCube Inc", ["goldcube", "gold cube"], ["FinTech"], ""],
+  ["AE Dimensions Pvt Ltd", ["ae dimensions", "aedimensions", "addlauncher", "add launcher", "ad launcher"], ["AdTech", "Marketplaces"], ""],
+  ["Direct Dispatch Inc", ["direct dispatch", "directdispatch"], ["Supply chain", "Transportation"], ""],
+  ["Tri Network Ltd", ["tri network", "trinetwork", "trideal"], ["Marketplaces"], ""],
+  ["Ayushmaan Technology", ["ayushmaan", "ayushman", "internship", "intern"], ["Mobile apps"], ""]
+] as const;
+/* Short facts the chat can answer directly. */
+export const FACTS = {
+  firstJob: "April 2013",
+  years: "more than 11 years",
+  projects: "more than 300 web and mobile projects",
+  teams: [["Castellum Labs", "design for the group, as UI/UX manager"], ["QR Clear Inc", "a 5-person digital team"], ["The GoldCube Inc", "a 7-person digital team"], ["AE Dimensions Pvt Ltd", "product design for AddLauncher and the group’s products"]],
+} as const;
 /* The short version of the career, oldest first: label, year, height, width on phones */
 export const STEPS = [
   ["Designer and developer", "2013", "3.25rem", "42%"],
@@ -50,20 +71,21 @@ export const STEPS = [
   ["Principal UX engineer", "2026", "10.75rem", "100%"]
 ] as const;
 export const EDUCATION = [
-  ["Google UX Design Professional Certificate", "Google, 2024"],
+  ["Google UX Design Professional Certificate", "Google, on Coursera"],
+  ["Digital Skills: User Experience", "Accenture, on FutureLearn"],
   ["Certification diploma in UI/UX designing", "Arena Animation, 2013"],
   ["B.Sc. (IT)", "Punjab Technical University, 2010 – 2013"]
 ] as const;
 export const SKILLS = [
   ["pen", "Design", ["AI-native product design", "Product design", "Interaction design", "Prototyping", "Wireframing", "Design systems", "Design tokens", "Gamification"]],
-  ["search", "Research and structure", ["User research", "Usability testing", "Information architecture", "UX metrics map"]],
+  ["search", "Research and structure", ["User interviews", "Surveys", "Contextual inquiry", "Competitive analysis", "Usability testing", "Affinity mapping", "Information architecture", "UX metrics map"]],
   ["code", "Code", ["HTML5", "CSS3", "JavaScript", "React"]],
-  ["users", "Working together", ["Miro", "Notion", "Slack", "Jira", "GitHub", "Google Sheets"]]
+  ["users", "Working together", ["Agile", "Waterfall", "Rapid prototyping", "Miro", "Notion", "Slack", "Jira", "GitHub"]]
 ] as const;
 export const TOOLS = [
-  ["pen", "Figma"], ["layers", "Photoshop"], ["play", "After Effects"], ["compass", "Illustrator"], ["work", "Miro"],
+  ["pen", "Figma"], ["spark", "Figma AI"], ["board", "FigJam"], ["pen", "Sketch"], ["layers", "Adobe XD"], ["layers", "Photoshop"], ["play", "After Effects"], ["compass", "Illustrator"], ["work", "Miro"],
   ["eye", "User Testing"], ["chart", "Google Sheets"], ["code", "GitHub"], ["type", "Sublime Text"], ["code", "VS Code"],
-  ["doc", "Notion"], ["chat", "Slack"], ["rows", "Jira"]
+  ["eye", "Hotjar"], ["doc", "Notion"], ["chat", "Slack"], ["rows", "Jira"]
 ] as const;
 /* About: principles for designing with AI. The last item names the small drawn example. */
 export const AI_RULES = [
@@ -234,11 +256,13 @@ export const TM = {
 /* ---------- Work journey: one chapter per job, oldest first. Work only, no education. ----------
    [year shown in dots, chapter name, role, organisation, place, dates, what happened, highlights, case study id or ""] */
 export const JOURNEY = [
+  ["2013", "First projects", "UI/UX designer and developer, internship", "Ayushmaan Technology", "", "2013", "Wireframes and high-fidelity prototypes for iOS, Android and web apps, built with the founders and engineers for international clients.", ["10+ projects", "iOS, Android and web"], ""],
   ["2013", "First interfaces", "UI/UX designer and UI developer", "Tri Network Ltd", "Chandigarh, India", "Apr 2013 – Sep 2015", "Designed and built Trideal.com, a marketplace connecting subscribers with local merchants through deals and coupons.", ["Marketplace", "Design and front-end code"], ""],
   ["2016", "Working across borders", "Senior product designer and UI developer", "Direct Dispatch Inc", "Remote", "Jan 2016 – Sep 2016", "Led experience design for the Direct Dispatch brand evolution with a cross-functional, cross-cultural team.", ["Brand evolution", "B2B supply chain"], ""],
   ["2016", "Leading product design", "Product design lead, UI/UX", "AE Dimensions Pvt Ltd", "Delhi, India", "Oct 2016 – Jan 2020", "Managed UI design and UX development of AddLauncher.com, an AdTech marketplace for advertisers and publishers, plus other group products.", ["AdTech marketplace", "Three years, several products"], ""],
   ["2020", "Running a team", "Design head, UI/UX", "The GoldCube Inc", "Remote", "Feb 2020 – Aug 2020", "Led a 7-member digital team on a FinTech product, working with IT, DevOps, network and cybersecurity teams.", ["Team of 7", "iOS, Android and web"], ""],
   ["2020", "Design for a pandemic", "Design head, UI/UX", "QR Clear Inc", "Remote", "Sep 2020 – Jun 2022", "Led a 5-person team designing for patient usability, Covid-19 tracking apps and dashboards.", ["Team of 5", "Health care"], "qclear"],
-  ["2022", "Security at scale", "Manager, UI/UX", "Castellum Labs", "Hyderabad, India", "Jul 2022 – Apr 2026", "Drove UX for cybersecurity products used by banking, institutional and enterprise clients.", ["Cybersecurity", "Banking and enterprise"], "watchout"],
+  ["2022", "Security at scale", "Manager, UI/UX", "Castellum Labs", "Hyderabad, India", "Jul 2022 – Mar 2024", "Drove UX for cybersecurity products used by banking, institutional and enterprise clients.", ["Cybersecurity", "Banking and enterprise"], "watchout"],
+  ["2024", "Health care, end to end", "Manager, UI/UX and lead product designer", "Acrannolife Genomics", "Freelance", "May 2024 – Jan 2026", "Designed and delivered an organ transplant management system for a Shark Tank–funded health care company, from doctor sign-up to the patient record.", ["Health care", "Design and React front end"], "tmlite"],
   ["2026", "Designing for AI", "Principal UX engineer", "OneCounsel Inc", "", "May 2026 – present", "Leading design and front-end work on AI-driven products: the design system, design to code and accessibility.", ["AI-native products", "Design system", "Design to code"], ""]
 ] as const;

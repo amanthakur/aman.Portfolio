@@ -5,7 +5,7 @@
 import { createContext, useContext } from "react";
 
 export type View = "chat" | "page";
-export type TopicOpts = { subject?: string; message?: string };
+export type TopicOpts = { subject?: string; message?: string; key?: string };
 export type Turn = { key: number; id: string; text: string; opts?: TopicOpts };
 
 export type AppActions = {
