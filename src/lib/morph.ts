@@ -4,7 +4,8 @@
 type P = { x: number; y: number; tx: number; ty: number; d: number; c: string; s: number };
 export type MorphApi = { show(label: string): void; stop(): void };
 
-export function dotMorph(canvas: HTMLCanvasElement, labels: string[], palette: string[], calm: boolean): MorphApi {
+/* rows: how many dots fit in the canvas height. Fewer rows, bigger dots. */
+export function dotMorph(canvas: HTMLCanvasElement, labels: string[], palette: string[], calm: boolean, rows = 34): MorphApi {
   const ctx = canvas.getContext("2d")!;
   const off = document.createElement("canvas");
   const oc = off.getContext("2d", { willReadFrequently: true })!;
@@ -41,7 +42,7 @@ export function dotMorph(canvas: HTMLCanvasElement, labels: string[], palette: s
     dpr = Math.min(2, devicePixelRatio || 1);
     W = Math.max(1, Math.round(r.width)); H = Math.max(1, Math.round(r.height));
     canvas.width = W * dpr; canvas.height = H * dpr;
-    const step = Math.max(5, Math.round(H / 34));
+    const step = Math.max(5, Math.round(H / rows));
     targets = {};
     labels.forEach(l => { if (l) targets[l] = sample(l, step); });
     const n = Math.max(80, ...Object.values(targets).map(t => t.length));

@@ -160,6 +160,8 @@ export function palette(name: string): string[] {
   const dark = matchMedia("(prefers-color-scheme:dark)").matches;
   const palettes: Record<string, string[]> = {
     brand: dark ? ["#f5f5f5", "#b6abff", "#d3cbff", "#f3a6cc"] : ["#242424", "#5b4bd6", "#8e7cf2", "#e27ab0"],
+    /* For dots on the inverted fill: a dark card in light mode, a light card in dark mode. */
+    inverse: dark ? ["#141414", "#5b4bd6", "#8e7cf2", "#e27ab0"] : ["#ffffff", "#b6abff", "#8e7cf2", "#f3a6cc"],
     wo: ["#ff7a5c", "#ff8f66", "#ffc46b", "#ffffff"],
     qc: ["#ffd86b", "#ffffff", "#ffd86b", "#aebcff"],
     tm: ["#7fe3c3", "#c8fff0", "#ffffff", "#7fe3c3"],

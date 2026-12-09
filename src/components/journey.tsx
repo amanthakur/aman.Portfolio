@@ -3,7 +3,7 @@
    Scrolling down carries the chapters sideways, a ruler tracks the year,
    and one set of dots re-forms into each chapter's year.
    ========================================================= */
-import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
 import { CONFIG, JOURNEY, PROJECTS } from "../data/content";
 import { palette } from "../lib/field";
 import { Icon } from "../lib/icons";
@@ -14,28 +14,125 @@ import { useApp } from "../state";
 const COUNT = JOURNEY.length + 2; // the opening, every chapter, the close
 const labelAt = (i: number) => (i <= 0 ? "" : i >= COUNT - 1 ? "next" : JOURNEY[i - 1][0]);
 
-/* The way in: a card in the Experience answer and on the full page. */
+/* The way in: a live preview of the journey.
+   Move along the timeline to preview a chapter; press a stop to open the journey there.
+   The first time the card comes into view it runs once from 2013 to today, then waits. */
+const YEARS = [...new Set(JOURNEY.map(j => j[0]))];
+const LAST = JOURNEY.length - 1;
+
 export function JourneyCard() {
   const { openJourney } = useApp();
-  const years = [...new Set(JOURNEY.map(j => j[0]))];
+  const box = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null);
+  const stops = useRef<(HTMLButtonElement | null)[]>([]);
+  const morph = useRef<MorphApi | null>(null);
+  const touched = useRef(false);
+  const [i, setI] = useState(calm() ? LAST : 0);
+  const [year, chapter, role, org, , dates] = JOURNEY[i];
+
+  /* The dots: they form the year of the chapter in view. */
+  useEffect(() => {
+    const c = canvas.current;
+    if (!c) return;
+    let gone = false;
+    const start = () => {
+      if (gone) return;
+      morph.current = dotMorph(c, YEARS, palette("inverse"), calm(), 24);
+      morph.current.show(JOURNEY[iRef.current][0]);
+    };
+    if (document.fonts) document.fonts.load('800 100px "Geist Mono"').then(start, start);
+    else start();
+    return () => { gone = true; morph.current?.stop(); morph.current = null; };
+  }, []);
+  const iRef = useRef(i);
+  iRef.current = i;
+  useEffect(() => { morph.current?.show(year); }, [year]);
+
+  /* One run-through, 2013 to today, the first time the card is on screen. Any touch stops it. */
+  useEffect(() => {
+    const el = box.current;
+    if (!el || calm()) return;
+    let timer = 0;
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) return;
+      io.disconnect();
+      let k = 0;
+      const step = () => {
+        if (touched.current || k >= LAST) return;
+        k += 1; setI(k);
+        timer = window.setTimeout(step, 460);
+      };
+      timer = window.setTimeout(step, 700);
+    }, { threshold: .6 });
+    io.observe(el);
+    return () => { io.disconnect(); clearTimeout(timer); };
+  }, []);
+
+  const pick = (k: number, focus = false) => {
+    touched.current = true;
+    const n = Math.max(0, Math.min(LAST, k));
+    setI(n);
+    if (focus) stops.current[n]?.focus();
+  };
+  /* Dragging across the timeline previews each chapter under the pointer. */
+  const scrub = (e: PointerEvent<HTMLOListElement>) => {
+    if (e.pointerType === "touch" && e.buttons === 0) return;
+    const r = e.currentTarget.getBoundingClientRect();
+    pick(Math.round((e.clientX - r.left) / r.width * LAST));
+  };
+  const onKey = (e: KeyboardEvent<HTMLOListElement>) => {
+    const d = ({ ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 } as Record<string, number>)[e.key];
+    if (d) { e.preventDefault(); pick(i + d, true); }
+    else if (e.key === "Home") { e.preventDefault(); pick(0, true); }
+    else if (e.key === "End") { e.preventDefault(); pick(LAST, true); }
+  };
+
   return (
-    <div className="j-card">
-      <div className="j-card-txt">
-        <h3>My work journey</h3>
-        <p>From my first design job in 2013 to designing AI products in 2026, one role at a time.</p>
+    <div className="j-card" ref={box} style={{ "--at": i / LAST } as CSSProperties} onPointerEnter={() => { touched.current = true; }}>
+      <div className="j-card-head">
+        <div>
+          <h3>My work journey</h3>
+          <p>{JOURNEY.length} roles, 2013 to today. Pick a year to start there.</p>
+        </div>
         <button type="button" className="btn primary" data-journey onClick={e => openJourney(e.currentTarget)}><Icon name="play" />Play the journey</button>
       </div>
-      <ol className="j-card-ruler" aria-hidden="true">{years.map(y => <li key={y}><i />{y}</li>)}</ol>
+
+      <div className="j-card-stage" aria-hidden="true">
+        <canvas ref={canvas} className="j-card-dots" />
+        <div className="j-card-now" key={i}>
+          <span className="j-card-count">{String(i + 1).padStart(2, "0")} / {String(JOURNEY.length).padStart(2, "0")}</span>
+          <strong>{chapter}</strong>
+          <span>{role}</span>
+          <span className="j-card-org">{org}, {dates}</span>
+        </div>
+      </div>
+
+      <ol className="j-card-line" aria-label="Chapters" onPointerMove={scrub} onPointerDown={scrub} onKeyDown={onKey}>
+        {JOURNEY.map((j, k) => {
+          const first = k === 0 || JOURNEY[k - 1][0] !== j[0];
+          return (
+            <li key={k} style={{ "--k": k / LAST } as CSSProperties}>
+              <button type="button" ref={el => { stops.current[k] = el; }} tabIndex={k === i ? 0 : -1}
+                aria-current={k === i ? "step" : undefined} className={k <= i ? "past" : undefined}
+                aria-label={`${j[0]}, ${j[1]}: ${j[2]} at ${j[3]}. Open the journey here.`}
+                onFocus={() => pick(k)} onClick={e => openJourney(e.currentTarget, false, k + 1)}>
+                <i />{first && <span>{j[0]}</span>}
+              </button>
+            </li>
+          );
+        })}
+      </ol>
     </div>
   );
 }
 
-export function JourneyOverlay({ open }: { open: boolean }) {
+/* at: the slide to open on. 0 is the opening; chapter n is slide n + 1. */
+export function JourneyOverlay({ open, at = 0 }: { open: boolean; at?: number }) {
   const { closeJourney, openCase, contact, announce } = useApp();
   const box = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null), fill = useRef<HTMLSpanElement>(null);
   const morph = useRef<MorphApi | null>(null);
   const [active, setActive] = useState(0);
+  const shown = useRef(0);
 
   /* The dots: one canvas for the whole journey. */
   useEffect(() => {
@@ -45,7 +142,7 @@ export function JourneyOverlay({ open }: { open: boolean }) {
     const start = () => {
       if (gone) return;
       morph.current = dotMorph(c, [...new Set(JOURNEY.map(j => j[0])), "next"], palette("brand"), calm());
-      morph.current.show(labelAt(0));
+      morph.current.show(labelAt(shown.current));
     };
     if (document.fonts) document.fonts.load('800 100px "Geist Mono"').then(start, start);
     else start();
@@ -66,7 +163,7 @@ export function JourneyOverlay({ open }: { open: boolean }) {
       t.style.transform = `translate3d(${-pos * 100}%,0,0)`;
       if (fill.current) fill.current.style.transform = `scaleX(${pos / (COUNT - 1)})`;
       const now = Math.round(pos);
-      if (now !== last) { last = now; setActive(now); morph.current?.show(labelAt(now)); }
+      if (now !== last) { last = now; shown.current = now; setActive(now); morph.current?.show(labelAt(now)); }
       if (pos !== target) raf = requestAnimationFrame(place);
     };
     const onScroll = () => {
@@ -75,9 +172,11 @@ export function JourneyOverlay({ open }: { open: boolean }) {
       if (!raf) raf = requestAnimationFrame(place);
     };
     el.addEventListener("scroll", onScroll, { passive: true });
-    onScroll();
+    /* Opening on a chapter: jump straight there, no ride through the chapters before it. */
+    if (at > 0) { el.scrollTop = at / (COUNT - 1) * (el.scrollHeight - el.clientHeight); onScroll(); pos = target; }
+    else onScroll();
     return () => { el.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
-  }, [open]);
+  }, [open, at]);
 
   useEffect(() => {
     if (!open) return;

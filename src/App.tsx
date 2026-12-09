@@ -41,6 +41,7 @@ export default function App() {
   const [compact, setCompact] = useState(() => matchMedia("(max-width:900px)").matches);
   const [caseId, setCaseId] = useState<string | null>(null);
   const [journey, setJourney] = useState(false);
+  const [journeyAt, setJourneyAt] = useState(0);
   const [arrive, setArrive] = useState(false);
   const [pageSubject, setPageSubject] = useState("Hello from your portfolio");
   const [toastText, setToastText] = useState("");
@@ -132,9 +133,10 @@ export default function App() {
     if (journeyPushed.current && !swap) { journeyPushed.current = false; try { history.back(); } catch { /* ignore */ } }
     else { journeyPushed.current = false; setHash(""); }
   }, []);
-  const openJourney = useCallback((from?: HTMLElement | null, inPlace?: boolean) => {
+  const openJourney = useCallback((from?: HTMLElement | null, inPlace?: boolean, at = 0) => {
     if (journeyOpen.current) return;
     journeyOpen.current = true;
+    setJourneyAt(at);
     journeyOpener.current = from ?? null;
     if (inPlace) journeyPushed.current = false;
     else { try { history.pushState({ journey: 1 }, "", "#journey"); journeyPushed.current = true; } catch { /* ignore */ } }
@@ -328,7 +330,7 @@ export default function App() {
         </div>
       </div>
       <CaseOverlay ref={caseRef} id={caseId} arrive={arrive} />
-      <JourneyOverlay open={journey} />
+      <JourneyOverlay open={journey} at={journeyAt} />
       <div className="scrim" hidden={!drawerOpen} onClick={() => closeDrawer(true)} />
       <div className="sr-only" role="status">{status}</div>
       <div className="toast" aria-hidden="true">{toastText}</div>
