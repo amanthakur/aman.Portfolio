@@ -22,7 +22,7 @@ export function JourneyCard() {
     <div className="j-card">
       <div className="j-card-txt">
         <h3>My work journey</h3>
-        <p>From a degree in 2010 to designing AI products in 2026, one chapter at a time.</p>
+        <p>From my first design job in 2013 to designing AI products in 2026, one role at a time.</p>
         <button type="button" className="btn primary" data-journey onClick={e => openJourney(e.currentTarget)}><Icon name="play" />Play the journey</button>
       </div>
       <ol className="j-card-ruler" aria-hidden="true">{years.map(y => <li key={y}><i />{y}</li>)}</ol>
@@ -131,7 +131,7 @@ export function JourneyOverlay({ open }: { open: boolean }) {
               <section className="j-slide j-intro" inert={active !== 0}>
                 <div className="j-copy">
                   <h1 id="jTitle" tabIndex={-1}>My work journey</h1>
-                  <p className="j-lede">From a degree in information technology in 2010 to designing AI products in 2026, one chapter at a time.</p>
+                  <p className="j-lede">From my first design job in 2013 to designing AI products in 2026, one role at a time.</p>
                   <p className="j-hint"><span className="j-mouse" aria-hidden="true"><i /></span>Scroll, or use the arrow keys</p>
                 </div>
               </section>
