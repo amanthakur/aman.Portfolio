@@ -1,5 +1,5 @@
 /* The building blocks shared by chat answers and the full page. */
-import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode, type SyntheticEvent } from "react";
 import {
   AI_RULES, CONFIG, EDUCATION, HOW_I_WORK, INDUSTRIES, ORGS, PROJECTS, ROLES, SKILLS, STEPS, TOOLS, WHAT_I_DO, WORKSHOP_GAINS
 } from "../data/content";
@@ -237,6 +237,13 @@ function tenure(when: string) {
 
 export function Timeline() {
   const { openCase } = useApp();
+  /* One role open at a time. The shared name does it in current browsers; onToggle covers older ones. */
+  const group = useId();
+  const onToggle = (e: SyntheticEvent<HTMLDetailsElement>) => {
+    const d = e.currentTarget;
+    if (!d.open) return;
+    d.closest(".roles")?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(x => { if (x !== d) x.open = false; });
+  };
   return (
     <ol className="roles">{ROLES.map(([role, org, when, where, text], i) => {
       const o = ORGS.find(x => x[0] === org);
@@ -244,7 +251,7 @@ export function Timeline() {
       const t = tenure(when);
       return (
         <li className={i === 0 ? "now" : undefined} key={org + when} data-org={org}>
-          <details open={i === 0}>
+          <details open={i === 0} name={group} onToggle={onToggle}>
             <summary>
               <span className="r-main">
                 <span className="r-role"><strong>{role}</strong>{i === 0 && <span className="r-now">Now</span>}</span>
