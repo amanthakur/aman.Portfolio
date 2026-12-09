@@ -329,11 +329,10 @@ export function ContactForm({ subject = "Hello from your portfolio", message = "
         <div className="stack">
           <span className="badge"><Icon name="mail" /></span>
           <p>Hiring, a project or a workshop? Write to me.</p>
-          <ul className="emails">{CONFIG.emails.map((e, i) => (
+          <ul className="emails">{CONFIG.emails.map(e => (
             <li key={e}>
               <a className="email" href={`mailto:${e}`}>{e.split("@")[0]}@<wbr />{e.split("@")[1]}</a>
               <button type="button" className="icon-btn" onClick={() => copy(e)} aria-label={`Copy ${e}`} title="Copy"><Icon name="copy" /></button>
-              <span className="small muted">{i === 0 ? "Work" : "Personal"}</span>
             </li>))}
           </ul>
         </div>
