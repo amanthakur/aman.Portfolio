@@ -6,6 +6,7 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { flushSync } from "react-dom";
 import { CaseOverlay } from "./components/case/CaseOverlay";
+import { JourneyOverlay } from "./components/journey";
 import { CASES } from "./components/case/cases";
 import { Composer, Sidebar, Splash, TopBar } from "./components/shell";
 import { NAV_OF, START_CHIPS, TOPICS } from "./components/topics";
@@ -39,6 +40,7 @@ export default function App() {
   const [drawer, setDrawer] = useState(false);
   const [compact, setCompact] = useState(() => matchMedia("(max-width:900px)").matches);
   const [caseId, setCaseId] = useState<string | null>(null);
+  const [journey, setJourney] = useState(false);
   const [arrive, setArrive] = useState(false);
   const [pageSubject, setPageSubject] = useState("Hello from your portfolio");
   const [toastText, setToastText] = useState("");
@@ -48,6 +50,7 @@ export default function App() {
   const menuBtn = useRef<HTMLButtonElement>(null), caseRef = useRef<HTMLDivElement>(null), top = useRef<HTMLElement>(null);
   const chatTop = useRef(0), lastTopic = useRef(""), opener = useRef<HTMLElement | null>(null), pushed = useRef(false), turnKey = useRef(0);
   const viewRef = useRef(view), caseOpen = useRef(false), toastTimer = useRef(0);
+  const journeyOpen = useRef(false), journeyPushed = useRef(false), journeyOpener = useRef<HTMLElement | null>(null);
   viewRef.current = view;
   caseOpen.current = !!caseId;
 
@@ -116,6 +119,28 @@ export default function App() {
     else setHash("");
   }, []);
 
+  /* ---------- Work journey ---------- */
+  /* swap: leaving for another view, so replace the address instead of stepping back in history. */
+  const closeJourney = useCallback((restore?: boolean, swap?: boolean) => {
+    if (!journeyOpen.current) return;
+    journeyOpen.current = false;
+    setJourney(false);
+    /* Focus goes back once the app is no longer inert, after this update lands. */
+    const back = restore ? journeyOpener.current : null;
+    if (back) requestAnimationFrame(() => { if (back.isConnected) back.focus({ preventScroll: true }); });
+    journeyOpener.current = null;
+    if (journeyPushed.current && !swap) { journeyPushed.current = false; try { history.back(); } catch { /* ignore */ } }
+    else { journeyPushed.current = false; setHash(""); }
+  }, []);
+  const openJourney = useCallback((from?: HTMLElement | null, inPlace?: boolean) => {
+    if (journeyOpen.current) return;
+    journeyOpen.current = true;
+    journeyOpener.current = from ?? null;
+    if (inPlace) journeyPushed.current = false;
+    else { try { history.pushState({ journey: 1 }, "", "#journey"); journeyPushed.current = true; } catch { /* ignore */ } }
+    setJourney(true);
+  }, []);
+
   /* inPlace: the address already names this case (a link followed on an open page), so keep it as it is. */
   const openCase = useCallback((id: string, from?: HTMLElement | null, inPlace?: boolean) => {
     if (!CASES[id]) return;
@@ -148,7 +173,9 @@ export default function App() {
   }, []);
 
   useEffect(() => {
-    const onPop = () => { pushed.current = false; if (caseOpen.current) { caseOpen.current = false; setCaseId(null); opener.current?.focus({ preventScroll: true }); opener.current = null; } };
+    const onPop = () => {
+      if (journeyOpen.current) { journeyPushed.current = false; journeyOpen.current = false; setJourney(false); journeyOpener.current?.focus({ preventScroll: true }); journeyOpener.current = null; return; }
+      pushed.current = false; if (caseOpen.current) { caseOpen.current = false; setCaseId(null); opener.current?.focus({ preventScroll: true }); opener.current = null; } };
     addEventListener("popstate", onPop);
     return () => removeEventListener("popstate", onPop);
   }, []);
@@ -181,9 +208,9 @@ export default function App() {
       }
       ask("contact", "I’d like to send a message", { subject, message });
     };
-    if (caseOpen.current) { closeCase(); setTimeout(goContact, 30); }
+    if (caseOpen.current || journeyOpen.current) { closeCase(); closeJourney(false, true); setTimeout(goContact, 30); }
     else goContact();
-  }, [ask, closeCase]);
+  }, [ask, closeCase, closeJourney]);
 
   const resetChat = useCallback(() => {
     setSession(s => s + 1);
@@ -225,10 +252,10 @@ export default function App() {
   };
 
   useEffect(() => {
-    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { closeDrawer(true); closeCase(true); } };
+    const onKey = (e: KeyboardEvent) => { if (e.key === "Escape") { closeDrawer(true); closeCase(true); closeJourney(true); } };
     addEventListener("keydown", onKey);
     return () => removeEventListener("keydown", onKey);
-  }, [closeDrawer, closeCase]);
+  }, [closeDrawer, closeCase, closeJourney]);
 
   /* Heights the CSS needs: the top bar, the composer dock and the visible area. */
   useEffect(() => {
@@ -254,6 +281,7 @@ export default function App() {
       if (onArrival) { setHash(""); openCase(hash.slice(5)); }
       else { ownHash = hash; openCase(hash.slice(5), null, true); }
     }
+    else if (hash === "journey") { if (onArrival) { setHash(""); openJourney(); } else { ownHash = hash; openJourney(null, true); } }
     else if (Object.hasOwn(TOPICS, hash) && TOPICS[hash].q) go(hash);
   };
   useEffect(() => {
@@ -274,8 +302,8 @@ export default function App() {
   const chipList = turns.length ? TOPICS[turns[turns.length - 1].id].next : START_CHIPS;
   const actions: AppActions = useMemo(() => ({
     view, session, ready, caseId, pageSubject,
-    ask, go, setView, newChat, openCase, closeCase, contact, copy, toast, announce: setStatus
-  }), [view, session, ready, caseId, pageSubject, ask, go, setView, newChat, openCase, closeCase, contact, copy, toast]);
+    ask, go, setView, newChat, openCase, closeCase, openJourney, closeJourney, contact, copy, toast, announce: setStatus
+  }), [view, session, ready, caseId, pageSubject, ask, go, setView, newChat, openCase, closeCase, openJourney, closeJourney, contact, copy, toast]);
 
   const drawerOpen = compact && drawer;
   return (
@@ -287,7 +315,7 @@ export default function App() {
         if (scroller.current) { scroller.current.tabIndex = -1; scroller.current.focus(); }
       }}>Skip to content</a>
 
-      <div className={rail ? "app rail" : "app"} id="app" inert={!!caseId || (splash && !ready)}>
+      <div className={rail ? "app rail" : "app"} id="app" inert={!!caseId || journey || (splash && !ready)}>
         <Sidebar current={current} rail={rail} drawer={drawer} compact={compact} onRail={toggleRail}
           onCloseDrawer={closeDrawer} onNewChat={() => { closeDrawer(true); newChat(); }} />
         <div className="main" id="main" inert={drawerOpen}>
@@ -300,6 +328,7 @@ export default function App() {
         </div>
       </div>
       <CaseOverlay ref={caseRef} id={caseId} arrive={arrive} />
+      <JourneyOverlay open={journey} />
       <div className="scrim" hidden={!drawerOpen} onClick={() => closeDrawer(true)} />
       <div className="sr-only" role="status">{status}</div>
       <div className="toast" aria-hidden="true">{toastText}</div>

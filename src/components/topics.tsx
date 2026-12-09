@@ -9,6 +9,7 @@ import type { TopicOpts } from "../state";
 import {
   About, ContactForm, Education, Industries, Shaped, Skills, Stairs, Tiles, Timeline, WhatIDo, Workshop
 } from "./blocks";
+import { JourneyCard } from "./journey";
 import { AskBtn, ContactBtn, ResumeBtn } from "./ui";
 
 type Ctx = { opts?: TopicOpts; userText: string };
@@ -30,7 +31,7 @@ export const TOPICS: Record<string, Topic> = {
   tmlite: { q: "Tell me about TM-Lite", next: ["watchout", "qclear", "work"],
     render: () => <><h2>TM-Lite, an organ transplant system</h2><Tiles only="tmlite" /></> },
   experience: { q: "Walk me through your experience", next: ["education", "why", "resume"],
-    render: () => <><h2>From UI developer to principal UX engineer</h2><Stairs /><Timeline /><div className="row"><ResumeBtn primary /></div></> },
+    render: () => <><h2>From UI developer to principal UX engineer</h2><JourneyCard /><Stairs /><Timeline /><div className="row"><ResumeBtn primary /></div></> },
   education: { q: "Where did you study?", next: ["experience", "skills"],
     render: () => <><h2>Education and certificates</h2><Education /></> },
   skills: { q: "What are your skills and tools?", next: ["work", "experience", "workshop"],

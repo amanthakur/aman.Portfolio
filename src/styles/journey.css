@@ -1,0 +1,92 @@
+/* =========================================================
+   My work journey
+   ========================================================= */
+
+/* ---------- The way in ---------- */
+.j-card{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);gap:24px 32px;align-items:center;padding:24px 28px;border-radius:24px;background:var(--fill);color:var(--fill-ink);margin:8px 0 28px}
+.j-card-txt{display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.j-card h3{margin:0;font:800 1.25rem/1.2 var(--mono);letter-spacing:-.03em;color:inherit}
+.j-card p{margin:0;font-size:.9375rem;line-height:1.55;color:color-mix(in srgb,var(--fill-ink) 72%,transparent);text-wrap:pretty}
+.j-card .btn.primary{margin-top:6px;background:var(--fill-ink);color:var(--fill);border-color:var(--fill-ink)}
+.j-card-ruler{list-style:none;margin:0;padding:0;display:flex;justify-content:space-between;position:relative}
+.j-card-ruler::before{content:"";position:absolute;left:5px;right:5px;top:5px;height:2px;background:radial-gradient(circle,color-mix(in srgb,var(--fill-ink) 45%,transparent) 1px,transparent 1.5px) 0 50%/8px 2px repeat-x}
+.j-card-ruler li{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;font:600 .6875rem/1 var(--mono);font-variant-numeric:tabular-nums;color:color-mix(in srgb,var(--fill-ink) 72%,transparent);position:relative}
+.j-card-ruler i{width:12px;height:12px;border-radius:50%;background:var(--fill);box-shadow:inset 0 0 0 2px color-mix(in srgb,var(--fill-ink) 60%,transparent)}
+.j-card-ruler li:last-child i{background:var(--accent);box-shadow:none}
+.j-card-ruler li:last-child{color:var(--fill-ink)}
+@container (max-width:40rem){.j-card{grid-template-columns:minmax(0,1fr)}}
+
+/* ---------- The journey ---------- */
+.journey{position:fixed;inset:0;z-index:70;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink)}
+.journey[hidden]{display:none}
+.journey:focus{outline:none}
+.j-space{height:calc(var(--count) * 100dvh)}
+.j-frame{position:sticky;top:0;width:100%;height:100dvh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
+.j-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,48px);position:relative;z-index:3}
+.j-count{font:600 .8125rem/1 var(--mono);color:var(--ink-2);font-variant-numeric:tabular-nums;min-width:4.5rem;text-align:right}
+
+/* One canvas of dots, on the right; it re-forms into each chapter's year. */
+.j-dots{position:absolute;z-index:0;right:clamp(16px,5vw,80px);top:50%;transform:translateY(-55%);width:min(46vw,720px);height:min(42vh,400px);pointer-events:none}
+
+.j-track{grid-row:2;display:flex;width:100%;min-width:0;height:100%;position:relative;z-index:1;will-change:transform}
+.j-slide{flex:0 0 100%;min-width:0;min-height:0;display:flex;align-items:safe center;padding:8px clamp(20px,6vw,96px);overflow-y:auto;scrollbar-width:thin}
+/* Text larger than the screen? The chapter scrolls inside itself instead of running under the ruler. */
+.j-copy{width:min(36rem,44vw);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
+.j-copy>*{margin:0}
+.j-intro h1{font:800 clamp(2.5rem,6.2vw,5.25rem)/.98 var(--mono);letter-spacing:-.055em;text-wrap:balance}
+.j-intro h1:focus{outline:none}
+.j-lede{font-size:clamp(1.0625rem,1.5vw,1.3125rem);line-height:1.55;color:var(--ink-2);max-width:30rem;text-wrap:pretty}
+.j-hint{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:.875rem;color:var(--ink-2)}
+.j-mouse{position:relative;width:20px;height:30px;border-radius:11px;box-shadow:inset 0 0 0 1.5px currentColor}
+.j-mouse i{position:absolute;left:50%;top:7px;width:2px;height:6px;margin-left:-1px;border-radius:1px;background:currentColor;animation:j-wheel 1.8s var(--ease) infinite}
+@keyframes j-wheel{0%{transform:translateY(0);opacity:1}70%{transform:translateY(8px);opacity:0}100%{transform:translateY(0);opacity:0}}
+
+.j-year{font:700 .875rem/1 var(--mono);color:var(--accent);font-variant-numeric:tabular-nums}
+.j-chapter{font-family:var(--serif);font-style:italic;font-size:clamp(1.125rem,1.6vw,1.375rem);line-height:1.3;color:var(--ink-2)}
+.j-slide h2{font:800 clamp(1.625rem,3.2vw,2.75rem)/1.08 var(--mono);letter-spacing:-.045em;text-wrap:balance}
+.j-org{display:flex;flex-wrap:wrap;gap:4px 18px;font-size:.9375rem;color:var(--ink-2)}
+.j-org b{color:var(--ink);font-weight:600}
+.j-text{font-size:1.0625rem;line-height:1.6;max-width:32rem;text-wrap:pretty}
+.j-tags{list-style:none;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.j-tags li{margin:0;flex:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:30px;padding:6px 12px;border-radius:999px;background:var(--surface);box-shadow:0 0 0 1px var(--line);font-size:.8125rem;line-height:1}
+.j-copy .btn,.j-copy .row{margin-top:6px}
+
+/* The arrival of each chapter: words settle as it becomes the current one. */
+.j-slide .j-copy>*{transition:opacity .5s var(--ease),transform .6s var(--ease)}
+.j-slide[inert] .j-copy>*{opacity:.15;transform:translateX(24px)}
+.j-slide .j-copy>:nth-child(2){transition-delay:40ms}.j-slide .j-copy>:nth-child(3){transition-delay:80ms}
+.j-slide .j-copy>:nth-child(4){transition-delay:120ms}.j-slide .j-copy>:nth-child(5){transition-delay:160ms}
+.j-slide .j-copy>:nth-child(n+6){transition-delay:200ms}
+
+/* ---------- The ruler ---------- */
+.j-ruler{grid-row:3;position:relative;height:88px;margin:0 clamp(20px,6vw,96px);z-index:2}
+.j-line{position:absolute;left:0;right:0;top:28px;height:2px;background:radial-gradient(circle,var(--control-line) 1px,transparent 1.5px) 0 50%/10px 2px repeat-x}
+.j-fill{position:absolute;inset:0;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
+.j-ruler button{position:absolute;top:0;left:calc(var(--at) * 100%);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;min-width:44px;height:64px;padding:22px 4px 0;border:0;background:none;color:var(--ink-2);font:600 .75rem/1 var(--mono);font-variant-numeric:tabular-nums;cursor:pointer;transition:color .2s var(--ease)}
+.j-ruler button i{width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--control-line);transition:background-color .25s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease)}
+.j-ruler button.again:not([aria-current]) span{visibility:hidden}
+.j-ruler button:hover{color:var(--ink)}
+.j-ruler button:hover i{box-shadow:inset 0 0 0 2px var(--ink)}
+.j-ruler button[aria-current] {color:var(--ink)}
+.j-ruler button[aria-current] i{background:var(--accent);box-shadow:0 0 0 6px var(--accent-soft);transform:scale(1.1)}
+.j-ruler button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+
+/* ---------- Narrow screens: the dots on top, the words below ---------- */
+@media (max-width:760px){
+  .j-dots{left:20px;right:auto;top:76px;transform:none;width:calc(100% - 40px);height:26vh}
+  .j-slide{align-items:safe flex-end}
+  .j-copy{width:100%;gap:10px}
+  .j-slide h2{font-size:clamp(1.5rem,7vw,2rem)}
+  .j-text{font-size:1rem}
+  .j-intro{align-items:safe center}
+  .j-ruler button span{opacity:0;transition:opacity .2s var(--ease)}
+  .j-ruler button[aria-current] span{opacity:1}
+  .j-bar .back span{display:none}
+}
+@media (max-height:620px) and (max-width:760px){.j-dots{display:none}}
+
+@media (prefers-reduced-motion:reduce){
+  .j-mouse i{animation:none}
+  .j-slide .j-copy>*{transition:none}
+  .j-slide[inert] .j-copy>*{transform:none}
+}

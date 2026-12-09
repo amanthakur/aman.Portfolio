@@ -21,6 +21,8 @@ export type AppActions = {
   newChat(): void;
   openCase(id: string, from?: HTMLElement | null): void;
   closeCase(restore?: boolean): void;
+  openJourney(from?: HTMLElement | null): void;
+  closeJourney(restore?: boolean, swap?: boolean): void;
   contact(subject: string, message?: string): void;
   copy(text: string): void;
   toast(text: string): void;
