@@ -32,7 +32,7 @@ const watchout = () => (
       <Lead title="Too many alerts, too many tools" text="Security operations teams pivoted across SIEM, EDR, threat feeds and ticketing, with inconsistent data and no clear handoff path." />
       <ProblemMap />
       <ul className="pains">{WO.pains.map(([i, t]) => <li key={t}><Icon name={i} />{t}</li>)}</ul>
-      <div className="goal"><span><Icon name="target" />Design goal</span><p>A unified, learnable portal that surfaces the highest-risk issues first, supports deep investigation without context switching, and produces audit-ready evidence.</p></div>
+      <div className="goal"><span><Icon name="target" />Design goal</span><p>One portal that new analysts learn quickly. It puts the highest-risk issues first, lets analysts investigate without switching tools, and keeps evidence ready for audits.</p></div>
     </Sec>
     <Sec id="team">
       <Lead title="Who was in the room" text="I led the design end to end, working between the people who run security and the people who build it." />
@@ -62,7 +62,7 @@ const watchout = () => (
       <ul className="ia">{WO.ia.map(([i, t, a]) => <li key={t}><div className="head"><Icon name={i} />{t}</div>{a.map(x => <div className="leaf" key={x}>{x}</div>)}</li>)}</ul>
       <h3>North-star flow</h3>
       <ol className="flow">
-        <li><Icon name="rows" /><h4>Triage board</h4><p className="small muted">A high-signal worklist with bulk actions and SLA badges.</p></li><li className="arrow" aria-hidden="true"><Icon name="right" /></li>
+        <li><Icon name="rows" /><h4>Triage board</h4><p className="small muted">A worklist sorted by risk, with bulk actions and SLA badges.</p></li><li className="arrow" aria-hidden="true"><Icon name="right" /></li>
         <li><Icon name="search" /><h4>Incident workspace</h4><p className="small muted">Entities, evidence, timeline and actions together.</p></li><li className="arrow" aria-hidden="true"><Icon name="right" /></li>
         <li><Icon name="doc" /><h4>Case management</h4><p className="small muted">An audit trail, attachments and approval gates.</p></li>
       </ol>
@@ -97,24 +97,24 @@ const qclear = () => (
         <div className="beacon" aria-hidden="true"><Icon name="qr" /></div>
         <div className="card"><Icon name="building" /><h3>Businesses</h3><p className="muted">Need to manage customer entry safely without compromising privacy.</p></div>
       </div>
-      <div className="goal"><span><Icon name="compass" />Design approach</span><p>A clean, minimal interface with a consistent palette. Each screen guides one key task, from registration to daily check-ins.</p></div>
+      <div className="goal"><span><Icon name="compass" />Design approach</span><p>Each screen handles one task, from registration to daily check-ins, with the same colours and controls throughout.</p></div>
     </Sec>
     <Sec id="flow"><Lead title="From first open to protected" text="A short, guided sign-up that explains itself as it goes." /><Film /></Sec>
     <Sec id="home"><Lead title="Everything important on one screen" text="Scroll the phone, or jump to a part of the dashboard." /><Tour /></Sec>
     <Sec id="privacy">
-      <Lead title="Privacy people can see" text="Handling health information meant the app had to feel secure and transparent." />
+      <Lead title="Privacy people can see" text="Two places where people decide what the app shares and what it tells them." />
       <div className="pair">
         <figure><figcaption><h3>Sharing is asked for, not assumed</h3><p className="muted small">The digital diary is shared only after an alert or a contact tracer’s call.</p></figcaption><div className="phone"><Pic k="qc_diary" alt="Share my diary screen explaining when to complete it." /></div></figure>
         <figure><figcaption><h3>Alerts you control</h3><p className="muted small">Each kind of notification has its own switch.</p></figcaption><div className="phone"><Pic k="qc_settings" alt="Notification settings with separate switches." /></div></figure>
       </div>
       <div className="duo">
-        <div className="card stack"><span className="badge"><Icon name="lock" /></span><h3>Challenge: trust</h3><p className="small muted">Sensitive personal and health information, handled in a way that assures people their data is protected.</p></div>
-        <div className="card stack"><span className="badge"><Icon name="users" /></span><h3>Challenge: everyone</h3><p className="small muted">Understandable for a wide audience, including people who aren’t tech-savvy, with no training.</p></div>
+        <div className="card stack"><span className="badge"><Icon name="lock" /></span><h3>Challenge: trust</h3><p className="small muted">The app holds personal and health data, so people needed to see when it is shared and with whom.</p></div>
+        <div className="card stack"><span className="badge"><Icon name="users" /></span><h3>Challenge: everyone</h3><p className="small muted">Anyone should be able to use it without training, including people who rarely use apps.</p></div>
       </div>
     </Sec>
     <Sec id="solution"><Lead title="What’s in the app" /><Features items={QC.features} /></Sec>
     <Sec id="outcome">
-      <Lead title="What it could change" text="The result is a detailed, fully prototyped app design, with the potential to deliver:" />
+      <Lead title="What it could change" text="Q-Clear reached a fully prototyped design. If built, it could give:" />
       <Outcomes items={[["building", "Safer operations", "Businesses can manage entry with more confidence."], ["pulse", "Peace of mind", "People can see and show their own status."], ["path", "Simpler tracing", "Verification and contact tracing take fewer steps."]]} />
       <Ending name="Q-Clear" nextId="tmlite" />
     </Sec>

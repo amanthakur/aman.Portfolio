@@ -16,10 +16,10 @@ export function Hero({ level = 1 }: { level?: 1 | 2 }) {
       <div>
         <p className="hi"><Pic k="avatar" /><span><b>Namaste, I’m Aman</b><span>Principal UX engineer at OneCounsel</span></span></p>
         <H className="headline">
-          <span className="sr-only">I design clarity into AI-native products.</span>
-          <Decode text="I design clarity into|AI-native products." run={ready} />
+          <span className="sr-only">I design AI products that show their work.</span>
+          <Decode text="I design AI products|that show their work." run={ready} />
         </H>
-        <p className="lede">AI-native product designer. I shape products where people and AI work side by side, built on more than 11 years of turning dense security, health care and enterprise workflows into products people can learn and trust.</p>
+        <p className="lede">For more than 11 years I’ve turned dense security, health care and enterprise workflows into products people can learn and trust. Now I do the same for AI.</p>
         <div className="row">
           <button type="button" className="btn primary" data-ask="work" onClick={() => go("work")}><Icon name="work" />See my work</button>
           <button type="button" className="btn ghost" onClick={() => contact("Hello from your portfolio")}><Icon name="mail" />Write to me</button>
@@ -181,10 +181,9 @@ export function About() {
         </figure>
         <div className="stack">
           <p className="opener">I design the part of AI that people actually touch.</p>
-          <p>I’m a principal UX engineer at OneCounsel, where I design AI-driven product experiences and build the design system and components they run on. I work between design and code, so what we decide in Figma is what ships.</p>
+          <p>I’m a principal UX engineer at OneCounsel, where I design AI products and build the design system and components they run on. I work between design and code, so what we decide in Figma is what ships.</p>
           <p>For more than 11 years before this, I designed for places where a confusing screen has a cost: security teams chasing threats, doctors registering transplant patients, businesses running payments and supply chains. AI raises those stakes. A model can sound sure and still be wrong, so the interface has to show what it did, why it did it, and how to undo it.</p>
           <p>I’ve led design teams of five and seven, taught, run my own business, and worked alongside sales, marketing, HR and finance. I care about what the business needs as much as what the screen needs.</p>
-          <blockquote>Good AI design shows its work.</blockquote>
         </div>
       </div>
       <div className="sub-head"><h3 className="sub">How I design with AI</h3><p className="muted small">Four rules I hold every AI feature to, and what each one looks like on screen.</p></div>
@@ -278,7 +277,7 @@ function StoryDemo() {
 
 export const Workshop = () => (
   <>
-    <p className="muted" style={{ maxWidth: "40rem" }}>Numbers alone rarely change a decision. A clear story usually does. This hands-on workshop is for students and professionals whose number-heavy decks lose the room.</p>
+    <p className="muted" style={{ maxWidth: "40rem" }}>A hands-on workshop for students and professionals whose number-heavy decks lose the room. You learn to build every chart around the decision it should lead to.</p>
     <StoryDemo />
     <h3>What you’ll gain</h3>
     <ul className="gains">{WORKSHOP_GAINS.map(([i, t, d]) => <li key={t}><Icon name={i} /><h4>{t}</h4><p className="small muted">{d}</p></li>)}</ul>

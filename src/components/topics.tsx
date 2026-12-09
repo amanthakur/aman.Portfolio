@@ -20,7 +20,7 @@ export const TOPICS: Record<string, Topic> = {
   hello: { q: "Namaste!", next: ["about", "work", "contact"],
     render: () => <><h2>Namaste</h2><p>Good to have you here. Ask me about my work, my career or the data storytelling workshop.</p></> },
   about: { q: "Tell me about yourself", next: ["whatido", "why", "work"],
-    render: () => <><h2>AI-native product designer</h2><About /><Shaped /></> },
+    render: () => <><h2>Principal UX engineer, designing AI products</h2><About /><Shaped /></> },
   whatido: { q: "What do you do?", next: ["work", "approach", "skills"],
     render: () => <><h2>Three things, end to end</h2><p>I decide what to build with the team, design it with users, and help ship it. Today most of that work is on AI features.</p><WhatIDo /></> },
   work: { q: "Show me your work", next: ["watchout", "qclear", "tmlite", "experience", "contact"],
@@ -62,7 +62,7 @@ export const TOPICS: Record<string, Topic> = {
   workshop: { q: "Tell me about your workshop", next: ["contact", "about", "work"],
     render: () => <><h2>Data storytelling workshop</h2><Workshop /></> },
   why: { q: "Why should we consider you?", next: ["shaped", "experience", "contact"],
-    render: () => <><h2>Why consider me?</h2><p>I’ve designed products for over a decade, from my first UI developer job in 2013 to leading design teams and now AI-native products at OneCounsel.</p>
+    render: () => <><h2>Why consider me?</h2><p>I’ve designed products for over a decade, from my first UI developer job in 2013 to leading design teams and now AI products at OneCounsel.</p>
       <p>I can design a flow, build the component and sit with engineers until it ships. I also mentor designers, run workshops and build design systems so teams ship faster.</p>
       <h3>Industries I’ve designed for</h3><Industries /><div className="row"><ResumeBtn primary /><AskBtn id="work" text="See the work" icon="work" /></div></> },
   shaped: { q: "What shaped you?", next: ["why", "work", "contact"],

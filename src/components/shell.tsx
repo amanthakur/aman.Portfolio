@@ -57,7 +57,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
     <div ref={ref} className={`splash${shown ? " show" : ""}${leaving ? " leave" : ""}`} id="splash" aria-hidden="true">
       <DotField shape="namaste" tone="hello" />
       <p className="splash-word"><span ref={word}>Namaste</span></p>
-      <p className="splash-sub">Aman, AI-native product designer</p>
+      <p className="splash-sub">Aman, product designer for AI</p>
     </div>
   );
 }
@@ -83,7 +83,7 @@ export function Sidebar({ current, rail, drawer, compact, onRail, onCloseDrawer,
     <aside className={drawer ? "side open" : "side"} id="side" aria-label="Portfolio menu" role={asDialog ? "dialog" : undefined} aria-modal={asDialog || undefined}>
       <div className="me">
         <span className="face"><img src={IMG.avatar} alt="" /></span>
-        <span className="lbl"><strong>Aman</strong><span className="role">AI-native product designer</span></span>
+        <span className="lbl"><strong>Aman</strong><span className="role">Product designer for AI</span></span>
         <button className="icon-btn rail-btn" id="railBtn" type="button" aria-controls="side" aria-expanded={!rail}
           aria-label={rail ? "Keep menu open" : "Collapse menu"} title={rail ? "Keep menu open" : "Collapse menu"} onClick={onRail}>
           <Icon name="panel" />

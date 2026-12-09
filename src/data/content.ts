@@ -15,7 +15,7 @@ export const CONFIG = {
   ]
 } as const;
 export const WHAT_I_DO = [
-  ["y", "compass", "Product strategy", "I turn user problems into a roadmap the business can measure. Research, market data and user feedback decide what comes first."],
+  ["y", "compass", "Product strategy", "I turn user problems into a roadmap the business can measure. I use research, market data and user feedback to decide what comes first."],
   ["l", "search", "Research-led UX", "I find out what people need, design flows that are easy to learn and accessible, and test them until they hold up."],
   ["s", "layers", "Prototype to production", "I build coded prototypes, turn them into production components, and stay with engineering until it ships as designed."]
 ] as const;
@@ -33,7 +33,7 @@ export const INDUSTRIES = [
   ["bus", "Transportation"], ["scale", "Legal software"]
 ] as const;
 export const ROLES = [
-  ["Principal UX engineer", "OneCounsel Inc", "May 2026 – present", "", "I lead design and front-end work on AI-driven product experiences: UX engineering, the design system and component library, design-to-code workflows and accessibility. I work with product, engineering and design to keep the experience consistent and turn complex requirements into products people can use."],
+  ["Principal UX engineer", "OneCounsel Inc", "May 2026 – present", "", "I lead design and front-end work on AI products: UX engineering, the design system and component library, design-to-code workflows and accessibility. I work with product, engineering and design to keep the experience consistent and turn complex requirements into products people can use."],
   ["Manager, UI/UX and lead product designer", "Acrannolife Genomics (freelance)", "May 2024 – Jan 2026", "", "Designed and delivered an end-to-end organ transplant management system for a Shark Tank–funded health care company. Worked with the founders and engineers as design lead, with hands-on front-end work in React, and digital and marketing design."],
   ["Manager, UI/UX", "Castellum Labs", "Jul 2022 – Mar 2024", "Hyderabad, India", "Driving UX for cybersecurity solutions offered to banking, institutional and enterprise clients. Managing design for digital footprint, marketing campaigns and group company projects."],
   ["Design head, UI/UX", "QR Clear Inc", "Sep 2020 – Jun 2022", "Remote", "Led a 5-person digital team designing software for patient usability, Covid-19 tracking apps and dashboard solutions."],
@@ -78,7 +78,7 @@ export const EDUCATION = [
   ["B.Sc. (IT)", "Punjab Technical University, 2010 – 2013"]
 ] as const;
 export const SKILLS = [
-  ["pen", "Design", ["AI-native product design", "Product design", "Interaction design", "Prototyping", "Wireframing", "Design systems", "Design tokens", "Gamification"]],
+  ["pen", "Design", ["AI product design", "Product design", "Interaction design", "Prototyping", "Wireframing", "Design systems", "Design tokens", "Gamification"]],
   ["search", "Research and structure", ["User interviews", "Surveys", "Contextual inquiry", "Competitive analysis", "Usability testing", "Affinity mapping", "Information architecture", "UX metrics map"]],
   ["code", "Code", ["HTML5", "CSS3", "JavaScript", "React"]],
   ["users", "Working together", ["Agile", "Waterfall", "Rapid prototyping", "Miro", "Notion", "Slack", "Jira", "GitHub"]]
@@ -149,7 +149,7 @@ export const WO = {
   ],
   features: [
     ["chart", "Dashboards", "Risk trend, incidents by severity, SLA breaches, detection coverage and queue health."],
-    ["rows", "Triage board", "A high-signal worklist with bulk actions, SLA badges and quick assign."],
+    ["rows", "Triage board", "A worklist sorted by risk, with bulk actions, SLA badges and quick assign."],
     ["search", "Incident workspace", "Entities, evidence, timeline and actions, with MITRE ATT&CK mapping."],
     ["sliders", "Search and filters", "A query builder, saved filters and keyboard-driven power search."],
     ["check", "Rules and policies", "Versioned with approvals, staging vs. production and false-positive feedback."],
@@ -263,7 +263,7 @@ export const JOURNEY = [
   ["2016", "Leading product design", "Product design lead, UI/UX", "AE Dimensions Pvt Ltd", "Delhi, India", "Oct 2016 – Jan 2020", "Managed UI design and UX development of AddLauncher.com, an AdTech marketplace for advertisers and publishers, plus other group products.", ["AdTech marketplace", "Three years, several products"], ""],
   ["2020", "Running a team", "Design head, UI/UX", "The GoldCube Inc", "Remote", "Feb 2020 – Aug 2020", "Led a 7-member digital team on a FinTech product, working with IT, DevOps, network and cybersecurity teams.", ["Team of 7", "iOS, Android and web"], ""],
   ["2020", "Design for a pandemic", "Design head, UI/UX", "QR Clear Inc", "Remote", "Sep 2020 – Jun 2022", "Led a 5-person team designing for patient usability, Covid-19 tracking apps and dashboards.", ["Team of 5", "Health care"], "qclear"],
-  ["2022", "Security at scale", "Manager, UI/UX", "Castellum Labs", "Hyderabad, India", "Jul 2022 – Mar 2024", "Drove UX for cybersecurity products used by banking, institutional and enterprise clients.", ["Cybersecurity", "Banking and enterprise"], "watchout"],
+  ["2022", "Security for banks", "Manager, UI/UX", "Castellum Labs", "Hyderabad, India", "Jul 2022 – Mar 2024", "Drove UX for cybersecurity products used by banking, institutional and enterprise clients.", ["Cybersecurity", "Banking and enterprise"], "watchout"],
   ["2024", "Health care, end to end", "Manager, UI/UX and lead product designer", "Acrannolife Genomics", "Freelance", "May 2024 – Jan 2026", "Designed and delivered an organ transplant management system for a Shark Tank–funded health care company, from doctor sign-up to the patient record.", ["Health care", "Design and React front end"], "tmlite"],
-  ["2026", "Designing for AI", "Principal UX engineer", "OneCounsel Inc", "", "May 2026 – present", "Leading design and front-end work on AI-driven products: the design system, design to code and accessibility.", ["AI-native products", "Design system", "Design to code"], ""]
+  ["2026", "Designing for AI", "Principal UX engineer", "OneCounsel Inc", "", "May 2026 – present", "Leading design and front-end work on AI products: the design system, design to code and accessibility.", ["AI products", "Design system", "Design to code"], ""]
 ] as const;
