@@ -1,5 +1,5 @@
 /* The building blocks shared by chat answers and the full page. */
-import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode, type SyntheticEvent } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
 import {
   AI_RULES, CONFIG, EDUCATION, HOW_I_WORK, INDUSTRIES, ORGS, PROJECTS, ROLES, SKILLS, TOOLS, WHAT_I_DO, WORKSHOP_GAINS
 } from "../data/content";
@@ -202,13 +202,9 @@ export const Shaped = () => (
 );
 
 /* ---------- Experience ---------- */
-/* ---------- Career timeline ----------
-   Every role on one shared scale, from the first job to today, so length, gaps and overlaps read at a glance.
-   Click a role to open what I did there; one stays open at a time. */
+/* ---------- Career ---------- */
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-const FROM = 2013 * 12;
 const nowMonth = () => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); };
-const TO = Math.max(FROM + 12, nowMonth() + 1);
 
 /* "Jul 2022 – Mar 2024", "May 2026 – present" or a bare "2013" (a point, months unknown). */
 function span(when: string): [number, number] | null {
@@ -223,71 +219,65 @@ function tenure(when: string) {
   const n = r[1] - r[0], y = Math.floor(n / 12), mo = n % 12;
   return [y ? `${y} yr${y > 1 ? "s" : ""}` : "", mo ? `${mo} mo${mo > 1 ? "s" : ""}` : ""].filter(Boolean).join(" ");
 }
-const pct = (m: number) => `${((m - FROM) / (TO - FROM)) * 100}%`;
-const TICKS = [2013, 2016, 2019, 2022];
+/* ---------- Career: an index of roles on the left, the chosen role on the right ---------- */
+const shortOrg = (org: string) => org.replace(/ \(freelance\)$/, "").replace(/^The /, "").replace(/ (Inc|Pvt Ltd|Ltd)$/, "");
 
 export function Timeline() {
   const { openCase } = useApp();
-  const ref = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(false);
-  useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: .15 });
-    io.observe(el);
-    return () => io.disconnect();
-  }, []);
-  /* One role open at a time. The shared name does it in current browsers; onToggle covers older ones. */
-  const group = useId();
-  const onToggle = (e: SyntheticEvent<HTMLDetailsElement>) => {
-    const d = e.currentTarget;
-    if (!d.open) return;
-    d.closest(".career")?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(x => { if (x !== d) x.open = false; });
+  const [at, setAt] = useState(0);
+  const [dir, setDir] = useState(1);
+  const tabs = useRef<(HTMLButtonElement | null)[]>([]);
+  const base = useId();
+  const pick = (k: number, focus = false) => {
+    const n = (k + ROLES.length) % ROLES.length;
+    setDir(n >= at ? 1 : -1);
+    setAt(n);
+    if (focus) { tabs.current[n]?.focus(); tabs.current[n]?.scrollIntoView({ block: "nearest", inline: "nearest" }); }
   };
+  const onKey = (e: ReactKeyboardEvent<HTMLDivElement>) => {
+    const d = ({ ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 } as Record<string, number>)[e.key];
+    if (d) { e.preventDefault(); pick(at + d, true); }
+    else if (e.key === "Home") { e.preventDefault(); pick(0, true); }
+    else if (e.key === "End") { e.preventDefault(); pick(ROLES.length - 1, true); }
+  };
+  const [role, org, when, where, text] = ROLES[at];
+  const o = ORGS.find(x => x[0] === org);
+  const caseId = o?.[3] ?? "";
+  const t = tenure(when);
+  const free = org.includes("freelance");
   return (
-    <div className={seen ? "career in" : "career"} ref={ref} style={{ "--years": (TO - FROM) / 12, "--today": pct(nowMonth()) } as CSSProperties}>
-      <div className="cr-axis" aria-hidden="true">
-        <span />
-        <div className="cr-scale">
-          {TICKS.map(y => <span key={y} style={{ left: pct(y * 12) }}>{y}</span>)}
-          <span className="cr-today" style={{ left: pct(nowMonth()) }}>Today</span>
+    <div className="career" style={{ "--at": at } as CSSProperties}>
+      <div className="cr-index" role="tablist" aria-label="Roles, newest first" aria-orientation="vertical" onKeyDown={onKey}>
+        <span className="cr-pill" aria-hidden="true" />
+        {ROLES.map(([, o2, w2], k) => (
+          <button key={o2 + w2} type="button" role="tab" id={`${base}t${k}`} aria-controls={`${base}p`} aria-selected={k === at}
+            tabIndex={k === at ? 0 : -1} ref={el => { tabs.current[k] = el; }} onClick={() => pick(k)}>
+            <span className="cr-year">{(span(w2)?.[0] ?? 0) ? Math.floor(span(w2)![0] / 12) : ""}</span>
+            <span className="cr-name">{shortOrg(o2)}</span>
+            {k === 0 && <span className="cr-live" aria-label="current role" />}
+          </button>
+        ))}
+      </div>
+      <div className="cr-panel" role="tabpanel" id={`${base}p`} aria-labelledby={`${base}t${at}`} tabIndex={0}>
+        <div className="cr-in" key={at} style={{ "--dir": dir } as CSSProperties}>
+          {at === 0 && <span className="r-now">Now</span>}
+          <h3>{role}</h3>
+          <p className="cr-org">{org.replace(" (freelance)", "")}</p>
+          <dl className="cr-meta">
+            <div><dt>When</dt><dd>{when}</dd></div>
+            {t && <div><dt>Time in role</dt><dd>{t}</dd></div>}
+            {(where || free) && <div><dt>Where</dt><dd>{free ? "Freelance" : where}</dd></div>}
+          </dl>
+          <p className="cr-text">{text}</p>
+          {(o?.[2].length || caseId) ? (
+            <div className="r-extra">
+              {o && o[2].length > 0 && <ul className="tags">{o[2].map(x => <li key={x}>{x}</li>)}</ul>}
+              {caseId && <button type="button" className="r-case" onClick={e => openCase(caseId, e.currentTarget)}>
+                <Icon name="work" />Read the {PROJECTS.find(p => p.id === caseId)?.name} case study</button>}
+            </div>
+          ) : null}
         </div>
       </div>
-      <ol className="roles">{ROLES.map(([role, org, when, where, text], i) => {
-        const o = ORGS.find(x => x[0] === org);
-        const caseId = o?.[3] ?? "";
-        const r = span(when);
-        const t = tenure(when);
-        const free = org.includes("freelance");
-        return (
-          <li key={org + when} data-org={org} className={i === 0 ? "now" : undefined} style={{ "--k": i } as CSSProperties}>
-            <details open={i === 0} name={group} onToggle={onToggle}>
-              <summary>
-                <span className="r-main">
-                  <span className="r-role"><strong>{role}</strong>{i === 0 && <span className="r-now">Now</span>}</span>
-                  <span className="r-org">{org.replace(" (freelance)", "")}{where ? `, ${where}` : ""}{free ? ", freelance" : ""}</span>
-                  <span className="r-when">{when}{t && <span className="r-dur">{t}</span>}</span>
-                </span>
-                <span className="r-track" aria-hidden="true">
-                  {r && (r[0] === r[1]
-                    ? <i className="r-dot" style={{ left: pct(r[0]) }} />
-                    : <i className={free ? "r-bar free" : "r-bar"} style={{ left: pct(r[0]), width: `calc(${pct(r[1])} - ${pct(r[0])})` }} />)}
-                </span>
-              </summary>
-              <div className="r-body">
-                <p>{text}</p>
-                {(o?.[2].length || caseId) ? (
-                  <div className="r-extra">
-                    {o && o[2].length > 0 && <ul className="tags">{o[2].map(x => <li key={x}>{x}</li>)}</ul>}
-                    {caseId && <button type="button" className="r-case" onClick={e => openCase(caseId, e.currentTarget)}>
-                      <Icon name="work" />Read the {PROJECTS.find(p => p.id === caseId)?.name} case study</button>}
-                  </div>
-                ) : null}
-              </div>
-            </details>
-          </li>
-        );
-      })}</ol>
     </div>
   );
 }
