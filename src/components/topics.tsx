@@ -8,7 +8,7 @@ import { orgsIn, toolByName } from "../lib/answer";
 import { Icon } from "../lib/icons";
 import type { TopicOpts } from "../state";
 import {
-  About, ContactForm, Education, Industries, Shaped, Skills, Stairs, Tiles, Timeline, WhatIDo, Workshop
+  About, ContactForm, Education, Industries, Shaped, Skills, Tiles, Timeline, WhatIDo, Workshop
 } from "./blocks";
 import { JourneyCard } from "./journey";
 import { AskBtn, ContactBtn, ResumeBtn } from "./ui";
@@ -54,7 +54,7 @@ export const TOPICS: Record<string, Topic> = {
       <p>I hire and mentor designers, run design reviews, and build design systems so the team can ship faster.</p>
       <div className="row"><AskBtn id="approach" text="How I lead" icon="target" /></div></> },
   experience: { q: "Walk me through your experience", next: ["years", "lead", "education", "resume"],
-    render: () => <><h2>From UI developer to principal UX engineer</h2><JourneyCard /><Stairs /><Timeline /></> },
+    render: () => <><h2>From UI developer to principal UX engineer</h2><JourneyCard /><Timeline /></> },
   education: { q: "Where did you study?", next: ["experience", "skills"],
     render: () => <><h2>Education and certificates</h2><Education /></> },
   skills: { q: "What are your skills and tools?", next: ["work", "experience", "workshop"],

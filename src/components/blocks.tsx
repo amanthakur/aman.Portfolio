@@ -1,10 +1,9 @@
 /* The building blocks shared by chat answers and the full page. */
 import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode, type SyntheticEvent } from "react";
 import {
-  AI_RULES, CONFIG, EDUCATION, HOW_I_WORK, INDUSTRIES, ORGS, PROJECTS, ROLES, SKILLS, STEPS, TOOLS, WHAT_I_DO, WORKSHOP_GAINS
+  AI_RULES, CONFIG, EDUCATION, HOW_I_WORK, INDUSTRIES, ORGS, PROJECTS, ROLES, SKILLS, TOOLS, WHAT_I_DO, WORKSHOP_GAINS
 } from "../data/content";
 import { Icon } from "../lib/icons";
-import { calm } from "../lib/motion";
 import { useApp } from "../state";
 import { ContactBtn, Decode, DotField, Pic } from "./ui";
 
@@ -203,76 +202,93 @@ export const Shaped = () => (
 );
 
 /* ---------- Experience ---------- */
-/* Each step opens its role in the list below and brings it into view. */
-function showRole(from: HTMLElement, org: string) {
-  const d = from.closest(".ladder")?.parentElement?.querySelector<HTMLDetailsElement>(`.roles li[data-org="${org}"] details`);
-  if (!d) return;
-  d.open = true;
-  const li = d.parentElement!;
-  li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash");
-  d.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
-  d.querySelector("summary")?.focus({ preventScroll: true });
-}
-
-export const Stairs = () => (
-  <ol className="ladder" aria-label="Career steps, oldest first">{STEPS.map(([t, y, org], i) => (
-    <li key={t} style={{ "--i": i, "--n": STEPS.length - 1 } as CSSProperties} className={i === STEPS.length - 1 ? "step-now" : undefined}>
-      <button type="button" className="step" onClick={e => showRole(e.currentTarget, org)} aria-label={`${t}, from ${y}. Show this role below.`}>
-        <span className="step-t">{t}</span><span className="step-y">{y}</span>
-      </button>
-    </li>
-  ))}</ol>
-);
-
-/* How long a role lasted, from "Jul 2022 – Mar 2024" or "May 2026 – present". */
+/* ---------- Career timeline ----------
+   Every role on one shared scale, from the first job to today, so length, gaps and overlaps read at a glance.
+   Click a role to open what I did there; one stays open at a time. */
 const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
-function tenure(when: string) {
+const FROM = 2013 * 12;
+const nowMonth = () => { const d = new Date(); return d.getFullYear() * 12 + d.getMonth(); };
+const TO = Math.max(FROM + 12, nowMonth() + 1);
+
+/* "Jul 2022 – Mar 2024", "May 2026 – present" or a bare "2013" (a point, months unknown). */
+function span(when: string): [number, number] | null {
   const m = when.match(/^(\w{3}) (\d{4}) – (?:(\w{3}) (\d{4})|present)$/);
-  if (!m) return "";
-  const now = new Date();
-  const n = (m[3] ? +m[4] * 12 + MONTHS.indexOf(m[3]) : now.getFullYear() * 12 + now.getMonth()) - (+m[2] * 12 + MONTHS.indexOf(m[1])) + 1;
-  const y = Math.floor(n / 12), mo = n % 12;
+  if (m) return [+m[2] * 12 + MONTHS.indexOf(m[1]), m[3] ? +m[4] * 12 + MONTHS.indexOf(m[3]) + 1 : nowMonth() + 1];
+  const y = when.match(/^(\d{4})$/);
+  return y ? [+y[1] * 12, +y[1] * 12] : null;
+}
+function tenure(when: string) {
+  const r = span(when);
+  if (!r || r[0] === r[1]) return "";
+  const n = r[1] - r[0], y = Math.floor(n / 12), mo = n % 12;
   return [y ? `${y} yr${y > 1 ? "s" : ""}` : "", mo ? `${mo} mo${mo > 1 ? "s" : ""}` : ""].filter(Boolean).join(" ");
 }
+const pct = (m: number) => `${((m - FROM) / (TO - FROM)) * 100}%`;
+const TICKS = [2013, 2016, 2019, 2022];
 
 export function Timeline() {
   const { openCase } = useApp();
+  const ref = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
+  useEffect(() => {
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: .15 });
+    io.observe(el);
+    return () => io.disconnect();
+  }, []);
   /* One role open at a time. The shared name does it in current browsers; onToggle covers older ones. */
   const group = useId();
   const onToggle = (e: SyntheticEvent<HTMLDetailsElement>) => {
     const d = e.currentTarget;
     if (!d.open) return;
-    d.closest(".roles")?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(x => { if (x !== d) x.open = false; });
+    d.closest(".career")?.querySelectorAll<HTMLDetailsElement>("details[open]").forEach(x => { if (x !== d) x.open = false; });
   };
   return (
-    <ol className="roles">{ROLES.map(([role, org, when, where, text], i) => {
-      const o = ORGS.find(x => x[0] === org);
-      const caseId = o?.[3] ?? "";
-      const t = tenure(when);
-      return (
-        <li className={i === 0 ? "now" : undefined} key={org + when} data-org={org}>
-          <details open={i === 0} name={group} onToggle={onToggle}>
-            <summary>
-              <span className="r-main">
-                <span className="r-role"><strong>{role}</strong>{i === 0 && <span className="r-now">Now</span>}</span>
-                <span className="r-org">{org.replace(" (freelance)", "")}{where ? `, ${where}` : ""}{org.includes("freelance") ? ", freelance" : ""}</span>
-              </span>
-              <span className="r-when"><span>{when}</span>{t && <span className="r-dur">{t}</span>}</span>
-            </summary>
-            <div className="r-body">
-              <p>{text}</p>
-              {(o?.[2].length || caseId) ? (
-                <div className="r-extra">
-                  {o && o[2].length > 0 && <ul className="tags">{o[2].map(x => <li key={x}>{x}</li>)}</ul>}
-                  {caseId && <button type="button" className="r-case" onClick={e => openCase(caseId, e.currentTarget)}>
-                    <Icon name="work" />Read the {PROJECTS.find(p => p.id === caseId)?.name} case study</button>}
-                </div>
-              ) : null}
-            </div>
-          </details>
-        </li>
-      );
-    })}</ol>
+    <div className={seen ? "career in" : "career"} ref={ref} style={{ "--years": (TO - FROM) / 12, "--today": pct(nowMonth()) } as CSSProperties}>
+      <div className="cr-axis" aria-hidden="true">
+        <span />
+        <div className="cr-scale">
+          {TICKS.map(y => <span key={y} style={{ left: pct(y * 12) }}>{y}</span>)}
+          <span className="cr-today" style={{ left: pct(nowMonth()) }}>Today</span>
+        </div>
+      </div>
+      <ol className="roles">{ROLES.map(([role, org, when, where, text], i) => {
+        const o = ORGS.find(x => x[0] === org);
+        const caseId = o?.[3] ?? "";
+        const r = span(when);
+        const t = tenure(when);
+        const free = org.includes("freelance");
+        return (
+          <li key={org + when} data-org={org} className={i === 0 ? "now" : undefined} style={{ "--k": i } as CSSProperties}>
+            <details open={i === 0} name={group} onToggle={onToggle}>
+              <summary>
+                <span className="r-main">
+                  <span className="r-role"><strong>{role}</strong>{i === 0 && <span className="r-now">Now</span>}</span>
+                  <span className="r-org">{org.replace(" (freelance)", "")}{where ? `, ${where}` : ""}{free ? ", freelance" : ""}</span>
+                  <span className="r-when">{when}{t && <span className="r-dur">{t}</span>}</span>
+                </span>
+                <span className="r-track" aria-hidden="true">
+                  {r && (r[0] === r[1]
+                    ? <i className="r-dot" style={{ left: pct(r[0]) }} />
+                    : <i className={free ? "r-bar free" : "r-bar"} style={{ left: pct(r[0]), width: `calc(${pct(r[1])} - ${pct(r[0])})` }} />)}
+                </span>
+              </summary>
+              <div className="r-body">
+                <p>{text}</p>
+                {(o?.[2].length || caseId) ? (
+                  <div className="r-extra">
+                    {o && o[2].length > 0 && <ul className="tags">{o[2].map(x => <li key={x}>{x}</li>)}</ul>}
+                    {caseId && <button type="button" className="r-case" onClick={e => openCase(caseId, e.currentTarget)}>
+                      <Icon name="work" />Read the {PROJECTS.find(p => p.id === caseId)?.name} case study</button>}
+                  </div>
+                ) : null}
+              </div>
+            </details>
+          </li>
+        );
+      })}</ol>
+    </div>
   );
 }
 
