@@ -3,7 +3,8 @@
    Every word, project, role and case study lives in this file.
    ========================================================= */
 export const CONFIG = {
-  email: "aman@amanux.design",
+  // Messages from the contact form go to every address here. The first one is shown first.
+  emails: ["aman@amanux.design", "thakur.amanroy@gmail.com"],
   // The PDF lives in public/resume.pdf. Replace that file to update it.
   resume: "/resume.pdf",
   links: [

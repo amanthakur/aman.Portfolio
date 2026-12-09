@@ -304,9 +304,9 @@ export function ContactForm({ subject = "Hello from your portfolio", message = "
     if (first) return (first as HTMLElement).focus();
     const body = `${values.message}\n\n${values.name}\n${values.email}`;
     const link = document.createElement("a");
-    link.href = `mailto:${CONFIG.email}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+    link.href = `mailto:${CONFIG.emails.join(",")}?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
     link.click();
-    setDraft(`To: ${CONFIG.email}\nSubject: ${subject}\n\n${body}`);
+    setDraft(`To: ${CONFIG.emails.join(", ")}\nSubject: ${subject}\n\n${body}`);
   };
   const clear = (key: Field) => () => errors[key] && setErrors(e => ({ ...e, [key]: "" }));
 
@@ -329,9 +329,14 @@ export function ContactForm({ subject = "Hello from your portfolio", message = "
         <div className="stack">
           <span className="badge"><Icon name="mail" /></span>
           <p>Hiring, a project or a workshop? Write to me.</p>
-          <div className="email">{CONFIG.email}</div>
+          <ul className="emails">{CONFIG.emails.map((e, i) => (
+            <li key={e}>
+              <a className="email" href={`mailto:${e}`}>{e.split("@")[0]}@<wbr />{e.split("@")[1]}</a>
+              <button type="button" className="icon-btn" onClick={() => copy(e)} aria-label={`Copy ${e}`} title="Copy"><Icon name="copy" /></button>
+              <span className="small muted">{i === 0 ? "Work" : "Personal"}</span>
+            </li>))}
+          </ul>
         </div>
-        <div className="row"><button type="button" className="btn" onClick={() => copy(CONFIG.email)}><Icon name="copy" />Copy email address</button></div>
       </div>
       <form className="form" data-mail data-subject={subject} noValidate onSubmit={submit}>
         {field("name", "Your name", "text", "name")}
