@@ -123,31 +123,73 @@ blockquote::before{content:"";position:absolute;left:0;top:0;width:3rem;height:6
 }
 
 /* ---------- Career ---------- */
-.stairs{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:.5rem;align-items:end;list-style:none;padding:0}
-.stairs li{margin:0;display:flex;flex-direction:column;gap:.5rem;min-width:0}
-.stairs .label{font-size:.8125rem;line-height:1.35;font-weight:600}
-.stairs .bar{height:var(--h);border-radius:14px 14px 6px 6px;background:var(--accent-soft);display:flex;align-items:flex-end;padding:.6rem;font:700 .875rem var(--mono);color:var(--accent);transform-origin:bottom;animation:grow .8s var(--ease) both;animation-delay:var(--d)}
-.stairs li:last-child .bar{background:var(--fill);color:var(--fill-ink)}
-@keyframes grow{from{transform:scaleY(.15);opacity:0}}
+.ladder{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;align-items:end;list-style:none;margin:8px 0 28px;padding:0}
+.ladder li{margin:0;min-width:0}
+/* Each step rises a little more and takes a little more colour: seniority you can read at a glance. */
+.step{--tint:calc(10% + var(--i) * 6%);display:flex;flex-direction:column;justify-content:space-between;gap:12px;width:100%;height:calc(6.25rem + var(--i) * 1.1rem);padding:12px 12px 11px;
+  border:0;border-radius:16px 16px 8px 8px;text-align:left;cursor:pointer;color:var(--ink);
+  background:color-mix(in srgb,var(--accent) var(--tint),var(--surface));
+  transform-origin:bottom;animation:grow .7s var(--ease) both;animation-delay:calc(var(--i) * 70ms);
+  transition:translate .2s var(--ease),background-color .2s}
+.step-t{font-size:.8125rem;line-height:1.3;font-weight:600;text-wrap:balance}
+.step-y{font:700 .875rem/1 var(--mono);font-variant-numeric:tabular-nums}
+.ladder .step-now .step{background:var(--fill);color:var(--fill-ink)}
+@media (hover:hover){.step:hover{translate:0 -3px;--tint:calc(16% + var(--i) * 6%)}}
+.step:active{scale:.98}
+.step:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+@keyframes grow{from{transform:scaleY(.2);opacity:0}}
 @container (max-width:36rem){
-  .stairs{grid-template-columns:minmax(0,1fr)}
-  .stairs li{flex-direction:column-reverse;gap:.25rem}
-  .stairs .bar{height:2.4rem;width:var(--w);border-radius:6px 14px 14px 6px;align-items:center;animation:none}
+  .ladder{grid-template-columns:minmax(0,1fr);gap:6px}
+  .step{flex-direction:row;align-items:center;height:auto;min-height:44px;width:calc(64% + var(--i) / var(--n) * 36%);border-radius:8px 14px 14px 8px;padding:10px 14px;animation:none}
 }
-.timeline{list-style:none;padding:0}
-.timeline li{position:relative;margin:0;padding-left:2rem}
-.timeline li::before{content:"";position:absolute;left:.45rem;top:0;bottom:0;width:2px;background:var(--line)}
-.timeline li:first-child::before{top:1.5rem}
-.timeline li:last-child::before{bottom:auto;height:1.5rem}
-.timeline li::after{content:"";position:absolute;left:.05rem;top:1.1rem;width:.9rem;height:.9rem;border-radius:50%;background:var(--bg);border:3px solid var(--control-line)}
-.timeline li.now::after{border-color:var(--fill);background:var(--fill);box-shadow:0 0 0 5px var(--accent-soft)}
+
+/* ---------- The roles ---------- */
+.roles{list-style:none;margin:0;padding:0;max-width:46rem}
+.roles>li{position:relative;margin:0;padding-left:28px;border-radius:14px}
+.roles>li::before{content:"";position:absolute;left:7px;top:0;bottom:0;width:2px;background:var(--line)}
+.roles>li:first-child::before{top:24px}
+.roles>li:last-child::before{bottom:auto;height:24px}
+.roles>li::after{content:"";position:absolute;left:2px;top:19px;width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2.5px var(--control-line)}
+.roles>li.now::after{background:var(--fill);box-shadow:0 0 0 4px var(--accent-soft)}
+.roles details{border-radius:14px;transition:background-color .2s}
+.roles details[open]{background:color-mix(in srgb,var(--ink) 3%,transparent)}
+.roles summary{display:flex;align-items:flex-start;gap:16px;padding:12px 14px;border-radius:14px}
+.roles summary::after{margin-top:8px}
+@media (hover:hover){.roles summary:hover{background:color-mix(in srgb,var(--ink) 4%,transparent)}}
+.roles summary:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
+.r-main{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1}
+.r-role{display:flex;flex-wrap:wrap;align-items:center;gap:4px 8px}
+.r-role strong{font-weight:600;text-wrap:balance}
+.r-now{display:inline-flex;align-items:center;height:20px;padding:0 8px;border-radius:999px;background:var(--accent-soft);color:var(--accent);font-size:.6875rem;font-weight:700}
+.r-org{font-size:.875rem;color:var(--ink-2)}
+.r-when{flex:none;display:flex;flex-direction:column;align-items:flex-end;gap:2px;font-size:.875rem;line-height:1.4;font-variant-numeric:tabular-nums;color:var(--ink-2);white-space:nowrap;text-align:right}
+.r-when>span:first-child{color:var(--ink);font-weight:500}
+.r-dur{font-size:.75rem}
+.r-body{padding:0 14px 14px}
+.r-body p{margin:0;max-width:38rem;font-size:.9375rem;line-height:1.6;color:var(--ink-2);text-wrap:pretty}
+.r-extra{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px 16px;margin-top:12px}
+.r-extra .tags{margin:0}
+.r-case{display:inline-flex;align-items:center;gap:6px;min-height:36px;padding:0 12px;border:0;border-radius:999px;background:var(--fill);color:var(--fill-ink);font:600 .8125rem/1 var(--sans);cursor:pointer}
+.r-case .i{width:15px;height:15px}
+.r-case:active{scale:.96}
+/* Opening smoothly where the browser can animate to auto height. */
+@supports (interpolate-size:allow-keywords){
+  .roles details{interpolate-size:allow-keywords}
+  .roles details::details-content{block-size:0;overflow:hidden;transition:block-size .3s var(--ease),content-visibility .3s allow-discrete}
+  .roles details[open]::details-content{block-size:auto}
+}
+.roles>li.flash{animation:flash 1.4s var(--ease)}
+@keyframes flash{0%,40%{box-shadow:0 0 0 2px var(--accent)}100%{box-shadow:0 0 0 2px transparent}}
+@container (max-width:36rem){
+  .roles summary{flex-wrap:wrap;gap:4px 12px}
+  .r-when{flex-direction:row;gap:8px;order:3;width:100%;align-items:baseline;text-align:left}
+}
+@media (prefers-reduced-motion:reduce){.step{animation:none;transition:none}.roles details::details-content{transition:none}.roles>li.flash{animation:none}}
 details>summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:.75rem;min-height:2.75rem;border-radius:10px}
 details>summary::-webkit-details-marker{display:none}
 details>summary>span{flex:1;min-width:0}
 details>summary::after{content:"";width:.5rem;height:.5rem;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);margin-right:.35rem;flex:none;transition:transform .25s}
 details[open]>summary::after{transform:rotate(225deg)}
-.timeline details{padding:.4rem 0}
-.timeline details p{padding:.3rem 0 .8rem;max-width:36rem;color:var(--ink-2)}
 .edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem}
 .edu .card{gap:.5rem}
 .edu .i{width:1.6rem;height:1.6rem;color:var(--icon)}
@@ -220,7 +262,7 @@ details[open]>summary::after{transform:rotate(225deg)}
 .page h3.sub{margin-top:1rem}
 .page-foot{margin-top:3rem;color:var(--ink-2);font-size:.8125rem;text-align:center}
 
-.mini .stats b,.stairs .bar,.col-bar b,.levels b,.callout .num,.ia .head{font-variant-numeric:tabular-nums}
+.mini .stats b,.col-bar b,.levels b,.callout .num,.ia .head{font-variant-numeric:tabular-nums}
 
 /* ---------- About: how I design with AI ---------- */
 .sub-head{display:flex;flex-direction:column;gap:.35rem;margin-top:2.75rem}

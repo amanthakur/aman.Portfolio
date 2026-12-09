@@ -63,13 +63,14 @@ export const FACTS = {
   teams: [["Castellum Labs", "design for the group, as UI/UX manager"], ["QR Clear Inc", "a 5-person digital team"], ["The GoldCube Inc", "a 7-person digital team"], ["AE Dimensions Pvt Ltd", "product design for AddLauncher and the group’s products"]],
 } as const;
 /* The short version of the career, oldest first: label, year, height, width on phones */
+/* Career steps, oldest first: [title, year it started, the role in ROLES it opens] */
 export const STEPS = [
-  ["Designer and developer", "2013", "3.25rem", "42%"],
-  ["Senior product designer", "2016", "4.75rem", "52%"],
-  ["Product design lead", "2016", "6.25rem", "62%"],
-  ["Design head", "2020", "7.75rem", "74%"],
-  ["UI/UX manager", "2022", "9.25rem", "86%"],
-  ["Principal UX engineer", "2026", "10.75rem", "100%"]
+  ["Designer and developer", "2013", "Tri Network Ltd"],
+  ["Senior product designer", "2016", "Direct Dispatch Inc"],
+  ["Product design lead", "2016", "AE Dimensions Pvt Ltd"],
+  ["Design head", "2020", "The GoldCube Inc"],
+  ["UI/UX manager", "2022", "Castellum Labs"],
+  ["Principal UX engineer", "2026", "OneCounsel Inc"]
 ] as const;
 export const EDUCATION = [
   ["Google UX Design Professional Certificate", "Google, on Coursera"],

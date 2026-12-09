@@ -1,9 +1,10 @@
 /* The building blocks shared by chat answers and the full page. */
 import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type ReactNode } from "react";
 import {
-  AI_RULES, CONFIG, EDUCATION, HOW_I_WORK, INDUSTRIES, PROJECTS, ROLES, SKILLS, STEPS, TOOLS, WHAT_I_DO, WORKSHOP_GAINS
+  AI_RULES, CONFIG, EDUCATION, HOW_I_WORK, INDUSTRIES, ORGS, PROJECTS, ROLES, SKILLS, STEPS, TOOLS, WHAT_I_DO, WORKSHOP_GAINS
 } from "../data/content";
 import { Icon } from "../lib/icons";
+import { calm } from "../lib/motion";
 import { useApp } from "../state";
 import { ContactBtn, Decode, DotField, Pic } from "./ui";
 
@@ -202,22 +203,71 @@ export const Shaped = () => (
 );
 
 /* ---------- Experience ---------- */
-export const Stairs = () => (
-  <ol className="stairs" aria-label="Career steps, oldest first">{STEPS.map(([t, y, h, w], i) => (
-    <li key={t} style={{ "--h": h, "--w": w, "--d": `${i * .09}s` } as CSSProperties}><span className="label">{t}</span><span className="bar">{y}</span></li>
-  ))}</ol>
-);
+/* Each step opens its role in the list below and brings it into view. */
+function showRole(from: HTMLElement, org: string) {
+  const d = from.closest(".ladder")?.parentElement?.querySelector<HTMLDetailsElement>(`.roles li[data-org="${org}"] details`);
+  if (!d) return;
+  d.open = true;
+  const li = d.parentElement!;
+  li.classList.remove("flash"); void li.offsetWidth; li.classList.add("flash");
+  d.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "center" });
+  d.querySelector("summary")?.focus({ preventScroll: true });
+}
 
-export const Timeline = () => (
-  <ol className="timeline">{ROLES.map(([role, org, when, where, text], i) => (
-    <li className={i === 0 ? "now" : ""} key={org + when}>
-      <details open={i === 0}>
-        <summary><span><strong>{role}</strong><br /><span className="small muted">{where ? `${org}, ${where}` : org}<br />{when}</span></span></summary>
-        <p className="small">{text}</p>
-      </details>
+export const Stairs = () => (
+  <ol className="ladder" aria-label="Career steps, oldest first">{STEPS.map(([t, y, org], i) => (
+    <li key={t} style={{ "--i": i, "--n": STEPS.length - 1 } as CSSProperties} className={i === STEPS.length - 1 ? "step-now" : undefined}>
+      <button type="button" className="step" onClick={e => showRole(e.currentTarget, org)} aria-label={`${t}, from ${y}. Show this role below.`}>
+        <span className="step-t">{t}</span><span className="step-y">{y}</span>
+      </button>
     </li>
   ))}</ol>
 );
+
+/* How long a role lasted, from "Jul 2022 – Mar 2024" or "May 2026 – present". */
+const MONTHS = ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"];
+function tenure(when: string) {
+  const m = when.match(/^(\w{3}) (\d{4}) – (?:(\w{3}) (\d{4})|present)$/);
+  if (!m) return "";
+  const now = new Date();
+  const n = (m[3] ? +m[4] * 12 + MONTHS.indexOf(m[3]) : now.getFullYear() * 12 + now.getMonth()) - (+m[2] * 12 + MONTHS.indexOf(m[1])) + 1;
+  const y = Math.floor(n / 12), mo = n % 12;
+  return [y ? `${y} yr${y > 1 ? "s" : ""}` : "", mo ? `${mo} mo${mo > 1 ? "s" : ""}` : ""].filter(Boolean).join(" ");
+}
+
+export function Timeline() {
+  const { openCase } = useApp();
+  return (
+    <ol className="roles">{ROLES.map(([role, org, when, where, text], i) => {
+      const o = ORGS.find(x => x[0] === org);
+      const caseId = o?.[3] ?? "";
+      const t = tenure(when);
+      return (
+        <li className={i === 0 ? "now" : undefined} key={org + when} data-org={org}>
+          <details open={i === 0}>
+            <summary>
+              <span className="r-main">
+                <span className="r-role"><strong>{role}</strong>{i === 0 && <span className="r-now">Now</span>}</span>
+                <span className="r-org">{org.replace(" (freelance)", "")}{where ? `, ${where}` : ""}{org.includes("freelance") ? ", freelance" : ""}</span>
+              </span>
+              <span className="r-when"><span>{when}</span>{t && <span className="r-dur">{t}</span>}</span>
+            </summary>
+            <div className="r-body">
+              <p>{text}</p>
+              {(o?.[2].length || caseId) ? (
+                <div className="r-extra">
+                  {o && o[2].length > 0 && <ul className="tags">{o[2].map(x => <li key={x}>{x}</li>)}</ul>}
+                  {caseId && <button type="button" className="r-case" onClick={e => openCase(caseId, e.currentTarget)}>
+                    <Icon name="work" />Read the {PROJECTS.find(p => p.id === caseId)?.name} case study</button>}
+                </div>
+              ) : null}
+            </div>
+          </details>
+        </li>
+      );
+    })}</ol>
+  );
+}
 
 export const Education = () => (
   <div className="edu">{EDUCATION.map(([t, o]) => <div className="card stack" key={t}><Icon name="cap" /><strong>{t}</strong><span className="small muted">{o}</span></div>)}</div>
