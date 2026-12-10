@@ -47,10 +47,12 @@
 @media (prefers-reduced-motion:reduce){.j-card-now{animation:none}.j-card-line::after,.j-card-line i{transition:none}}
 
 /* ---------- The journey ---------- */
-.journey{position:fixed;inset:0;z-index:70;overflow-y:auto;overscroll-behavior:contain;background:var(--bg);color:var(--ink)}
+.journey{position:fixed;inset:0;z-index:70;overflow-y:auto;overscroll-behavior:contain;scroll-snap-type:y mandatory;background:var(--bg);color:var(--ink)}
 .journey[hidden]{display:none}
 .journey:focus{outline:none}
-.j-space{height:calc(var(--count) * 100dvh)}
+.j-space{position:relative;height:calc(var(--count) * 100dvh)}
+/* One snap point per chapter, so every scroll comes to rest on a whole chapter. */
+.j-snap{position:absolute;left:0;width:1px;height:100dvh;scroll-snap-align:start;scroll-snap-stop:always;pointer-events:none}
 .j-frame{position:sticky;top:0;width:100%;height:100dvh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr) auto}
 .j-bar{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:16px clamp(16px,4vw,48px);position:relative;z-index:3}
 .j-count{font:600 .8125rem/1 var(--mono);color:var(--ink-2);font-variant-numeric:tabular-nums;min-width:4.5rem;text-align:right}
@@ -81,25 +83,28 @@
 .j-tags li{margin:0;flex:none;white-space:nowrap;display:inline-flex;align-items:center;min-height:30px;padding:6px 12px;border-radius:999px;background:var(--surface);box-shadow:0 0 0 1px var(--line);font-size:.8125rem;line-height:1}
 .j-copy .btn,.j-copy .row{margin-top:6px}
 
-/* The arrival of each chapter: words settle as it becomes the current one. */
-.j-slide .j-copy>*{transition:opacity .5s var(--ease),transform .6s var(--ease)}
-.j-slide[inert] .j-copy>*{opacity:.15;transform:translateX(24px)}
-.j-slide .j-copy>:nth-child(2){transition-delay:40ms}.j-slide .j-copy>:nth-child(3){transition-delay:80ms}
-.j-slide .j-copy>:nth-child(4){transition-delay:120ms}.j-slide .j-copy>:nth-child(5){transition-delay:160ms}
-.j-slide .j-copy>:nth-child(n+6){transition-delay:200ms}
+/* Scroll-linked depth: as a chapter slides, each line trails by a different amount and fades,
+   so the words fan in and out instead of moving as one block. --d is the distance from centre. */
+.j-slide .j-copy>*{translate:calc(var(--d,0) * var(--lag,0vw)) 0;opacity:var(--o,1)}
+.j-slide .j-copy>:nth-child(1){--lag:4vw}.j-slide .j-copy>:nth-child(2){--lag:8vw}.j-slide .j-copy>:nth-child(3){--lag:12vw}
+.j-slide .j-copy>:nth-child(4){--lag:16vw}.j-slide .j-copy>:nth-child(5){--lag:20vw}.j-slide .j-copy>:nth-child(n+6){--lag:24vw}
 
-/* ---------- The ruler ---------- */
-.j-ruler{grid-row:3;position:relative;height:88px;margin:0 clamp(20px,6vw,96px);z-index:2}
-.j-line{position:absolute;left:0;right:0;top:28px;height:2px;background:radial-gradient(circle,var(--control-line) 1px,transparent 1.5px) 0 50%/10px 2px repeat-x}
-.j-fill{position:absolute;inset:0;border-radius:2px;background:var(--accent);transform:scaleX(0);transform-origin:left}
-.j-ruler button{position:absolute;top:0;left:calc(var(--at) * 100%);transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:12px;min-width:44px;height:64px;padding:22px 4px 0;border:0;background:none;color:var(--ink-2);font:600 .75rem/1 var(--mono);font-variant-numeric:tabular-nums;cursor:pointer;transition:color .2s var(--ease)}
-.j-ruler button i{width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--control-line);transition:background-color .25s var(--ease),box-shadow .25s var(--ease),transform .25s var(--ease)}
+/* ---------- The timeline: a wave through every stop ---------- */
+.j-ruler{grid-row:3;position:relative;height:56px;margin:4px clamp(20px,6vw,96px) 44px;z-index:2}
+.j-wave{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+.j-wave path{fill:none;stroke-linecap:round}
+.j-wave-base{stroke:var(--control-line);stroke-width:1.5;stroke-dasharray:2 7}
+.j-wave-fill{stroke:var(--accent);stroke-width:2.5;stroke-dasharray:1 2;stroke-dashoffset:1}
+.j-rider{position:absolute;z-index:2;width:16px;height:16px;border-radius:50%;translate:-50% -50%;pointer-events:none;
+  background:var(--accent);box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent),0 0 22px 4px color-mix(in srgb,var(--accent) 45%,transparent)}
+.j-ruler button{position:absolute;z-index:1;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;background:none;translate:-50% -50%;color:var(--ink-2);cursor:pointer;transition:color .2s var(--ease)}
+.j-ruler button i{width:12px;height:12px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 2px var(--control-line);transition:background-color .25s var(--ease),box-shadow .25s var(--ease),scale .25s var(--ease)}
+.j-ruler button span{position:absolute;top:calc(100% - 4px);left:50%;translate:-50% 0;font:600 .75rem/1 var(--mono);font-variant-numeric:tabular-nums;white-space:nowrap}
 .j-ruler button.again:not([aria-current]) span{visibility:hidden}
-.j-ruler button:hover{color:var(--ink)}
-.j-ruler button:hover i{box-shadow:inset 0 0 0 2px var(--ink)}
-.j-ruler button[aria-current] {color:var(--ink)}
-.j-ruler button[aria-current] i{background:var(--accent);box-shadow:0 0 0 6px var(--accent-soft);transform:scale(1.1)}
-.j-ruler button:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:10px}
+@media (hover:hover){.j-ruler button:hover{color:var(--ink)}.j-ruler button:hover i{box-shadow:inset 0 0 0 2px var(--ink);scale:1.15}}
+.j-ruler button[aria-current]{color:var(--ink)}
+.j-ruler button[aria-current] i{background:var(--accent);box-shadow:none}
+.j-ruler button:focus-visible{outline:2px solid var(--accent);outline-offset:-4px;border-radius:50%}
 
 /* ---------- Narrow screens: the dots on top, the words below ---------- */
 @media (max-width:760px){
@@ -117,6 +122,7 @@
 
 @media (prefers-reduced-motion:reduce){
   .j-mouse i{animation:none}
-  .j-slide .j-copy>*{transition:none}
-  .j-slide[inert] .j-copy>*{transform:none}
+  .j-slide .j-copy>*{translate:none}
+  .journey{scroll-behavior:auto}
 }
+@media (max-height:700px){.j-ruler{height:44px;margin-bottom:32px}.j-bar{padding-block:10px}}

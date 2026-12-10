@@ -125,11 +125,37 @@ export function JourneyCard() {
   );
 }
 
+/* The timeline is a wave through every stop: the opening, each chapter, then what comes next.
+   Stops alternate high and low; the curve is a smooth spline through them. */
+const WAVE_H = 56;
+const WAVE_PTS: [number, number][] = Array.from({ length: COUNT }, (_, i) => [8 + (i / (COUNT - 1)) * 984, i % 2 ? 40 : 16]);
+const WAVE_D = WAVE_PTS.reduce((d, [x, y], i, p) => {
+  if (!i) return `M${x} ${y}`;
+  const [x0, y0] = p[i - 1], [xm, ym] = p[i - 2] ?? p[i - 1], [x2, y2] = p[i + 1] ?? [x, y];
+  const c1 = [x0 + (x - xm) / 6, y0 + (y - ym) / 6], c2 = [x - (x2 - x0) / 6, y - (y2 - y0) / 6];
+  return `${d} C${c1[0].toFixed(1)} ${c1[1].toFixed(1)} ${c2[0].toFixed(1)} ${c2[1].toFixed(1)} ${x} ${y}`;
+}, "");
+/* Points along the wave, so the rider can sit on it at any scroll position. */
+function waveLut(path: SVGPathElement | null): [number, number][] {
+  if (!path) return [];
+  const n = 240, len = path.getTotalLength(), out: [number, number][] = [];
+  for (let i = 0; i <= n; i++) { const p = path.getPointAtLength(len * i / n); out.push([p.x, p.y]); }
+  return out;
+}
+function riderAt(lut: [number, number][], f: number): [number, number] {
+  const x = 8 + f * 984;
+  let lo = 0, hi = lut.length - 1;
+  while (hi - lo > 1) { const m = (lo + hi) >> 1; if (lut[m][0] < x) lo = m; else hi = m; }
+  const [a, b] = [lut[lo], lut[hi]], t = b[0] === a[0] ? 0 : (x - a[0]) / (b[0] - a[0]);
+  return [x, a[1] + (b[1] - a[1]) * t];
+}
+
 /* at: the slide to open on. 0 is the opening; chapter n is slide n + 1. */
 export function JourneyOverlay({ open, at = 0 }: { open: boolean; at?: number }) {
   const { closeJourney, openCase, contact, announce } = useApp();
   const box = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null);
-  const canvas = useRef<HTMLCanvasElement>(null), fill = useRef<HTMLSpanElement>(null);
+  const canvas = useRef<HTMLCanvasElement>(null), fill = useRef<SVGPathElement>(null);
+  const wave = useRef<SVGPathElement>(null), rider = useRef<HTMLSpanElement>(null);
   const morph = useRef<MorphApi | null>(null);
   const [active, setActive] = useState(0);
   const shown = useRef(0);
@@ -149,22 +175,35 @@ export function JourneyOverlay({ open, at = 0 }: { open: boolean; at?: number })
     return () => { gone = true; morph.current?.stop(); morph.current = null; };
   }, [open]);
 
-  /* Scroll drives the track. The position eases toward the scroll so the motion stays smooth. */
+  /* The page scroll is the only clock. The browser snaps it to one chapter per screen, so wheel,
+     trackpad, touch and keys all land cleanly; the track follows it one to one, with no easing lag. */
   useLayoutEffect(() => {
     const el = box.current, t = track.current;
     if (!open || !el || !t) return;
     el.scrollTop = 0;
     el.querySelector<HTMLElement>("#jTitle")?.focus({ preventScroll: true });
-    let target = 0, pos = 0, raf = 0, last = -1;
+    const slides = [...t.children] as HTMLElement[];
+    const lut = waveLut(wave.current);
+    let target = 0, raf = 0, last = -1;
     const place = () => {
       raf = 0;
-      pos = calm() ? target : pos + (target - pos) * .14;
-      if (Math.abs(target - pos) < .001) pos = target;
+      const pos = target;
       t.style.transform = `translate3d(${-pos * 100}%,0,0)`;
-      if (fill.current) fill.current.style.transform = `scaleX(${pos / (COUNT - 1)})`;
+      /* Each chapter knows how far it is from the centre: its words drift and fade at their own pace. */
+      slides.forEach((sl, i) => {
+        const d = i - pos;
+        if (Math.abs(d) > 1.2) return;
+        sl.style.setProperty("--d", d.toFixed(3));
+        sl.style.setProperty("--o", Math.max(0, 1 - Math.abs(d) * 2.2).toFixed(3));
+      });
+      const f = pos / (COUNT - 1);
+      if (fill.current) fill.current.style.strokeDashoffset = String(1 - f);
+      if (rider.current && lut.length) {
+        const [x, y] = riderAt(lut, f);
+        rider.current.style.left = `${x / 10}%`; rider.current.style.top = `${(y / WAVE_H) * 100}%`;
+      }
       const now = Math.round(pos);
       if (now !== last) { last = now; shown.current = now; setActive(now); morph.current?.show(labelAt(now)); }
-      if (pos !== target) raf = requestAnimationFrame(place);
     };
     const onScroll = () => {
       const max = el.scrollHeight - el.clientHeight;
@@ -173,8 +212,8 @@ export function JourneyOverlay({ open, at = 0 }: { open: boolean; at?: number })
     };
     el.addEventListener("scroll", onScroll, { passive: true });
     /* Opening on a chapter: jump straight there, no ride through the chapters before it. */
-    if (at > 0) { el.scrollTop = at / (COUNT - 1) * (el.scrollHeight - el.clientHeight); onScroll(); pos = target; }
-    else onScroll();
+    if (at > 0) el.scrollTop = at / (COUNT - 1) * (el.scrollHeight - el.clientHeight);
+    onScroll();
     return () => { el.removeEventListener("scroll", onScroll); cancelAnimationFrame(raf); };
   }, [open, at]);
 
@@ -209,6 +248,34 @@ export function JourneyOverlay({ open, at = 0 }: { open: boolean; at?: number })
     return () => removeEventListener("keydown", onKey);
   }, [open]);
 
+  /* One wheel notch or one trackpad swipe moves exactly one chapter. The trackpad's momentum
+     keeps the lock alive, so a single flick never skips ahead. A chapter whose own words overflow
+     still scrolls inside itself first. Touch uses the browser's own snapping. */
+  useEffect(() => {
+    const el = box.current;
+    if (!open || !el) return;
+    let acc = 0, lockedUntil = 0;
+    const onWheel = (e: WheelEvent) => {
+      if (e.ctrlKey || Math.abs(e.deltaY) < Math.abs(e.deltaX)) return;
+      const inner = (e.target as HTMLElement).closest?.(".j-slide") as HTMLElement | null;
+      if (inner && inner.scrollHeight > inner.clientHeight + 1) {
+        const room = e.deltaY > 0 ? inner.scrollHeight - inner.clientHeight - inner.scrollTop : inner.scrollTop;
+        if (room > 1) return;
+      }
+      e.preventDefault();
+      const now = performance.now();
+      if (now < lockedUntil) { lockedUntil = Math.max(lockedUntil, now + 140); return; }
+      acc += e.deltaMode === 1 ? e.deltaY * 30 : e.deltaY;
+      if (Math.abs(acc) >= 24) {
+        go(activeRef.current + Math.sign(acc));
+        acc = 0;
+        lockedUntil = now + 650;
+      }
+    };
+    el.addEventListener("wheel", onWheel, { passive: false });
+    return () => el.removeEventListener("wheel", onWheel);
+  }, [open]);
+
   /* A chapter that scrolls away goes inert; keep focus inside the journey instead of losing it to the page. */
   useEffect(() => {
     const el = box.current, f = document.activeElement;
@@ -220,6 +287,7 @@ export function JourneyOverlay({ open, at = 0 }: { open: boolean; at?: number })
       tabIndex={-1} style={{ "--count": COUNT } as CSSProperties}>
       {open && (
         <div className="j-space">
+          {Array.from({ length: COUNT }, (_, i) => <span key={i} className="j-snap" style={{ top: `${i * 100}dvh` }} aria-hidden="true" />)}
           <div className="j-frame">
             <div className="j-bar">
               <button type="button" className="btn back" data-journey-close aria-label="Back to portfolio" onClick={() => closeJourney(true)}><Icon name="left" /><span>Back to portfolio</span></button>
@@ -266,14 +334,21 @@ export function JourneyOverlay({ open, at = 0 }: { open: boolean; at?: number })
               </section>
             </div>
             <nav className="j-ruler" aria-label="Chapters">
-              <span className="j-line" aria-hidden="true"><span className="j-fill" ref={fill} /></span>
-              {JOURNEY.map(([year, chapter], n) => (
-                <button key={year + chapter} type="button" className={n && JOURNEY[n - 1][0] === year ? "again" : undefined}
-                  aria-current={active === n + 1 ? "step" : undefined} aria-label={`${year}: ${chapter}`}
-                  style={{ "--at": (n + 1) / (COUNT - 1) } as CSSProperties} onClick={() => go(n + 1)}>
-                  <i aria-hidden="true" /><span aria-hidden="true">{year}</span>
-                </button>
-              ))}
+              <svg className="j-wave" viewBox={`0 0 1000 ${WAVE_H}`} preserveAspectRatio="none" aria-hidden="true">
+                <path ref={wave} className="j-wave-base" d={WAVE_D} />
+                <path ref={fill} className="j-wave-fill" d={WAVE_D} pathLength={1} />
+              </svg>
+              <span className="j-rider" ref={rider} aria-hidden="true" />
+              {JOURNEY.map(([year, chapter], n) => {
+                const [x, y] = WAVE_PTS[n + 1];
+                return (
+                  <button key={year + chapter} type="button" className={n && JOURNEY[n - 1][0] === year ? "again" : undefined}
+                    aria-current={active === n + 1 ? "step" : undefined} aria-label={`${year}: ${chapter}`}
+                    style={{ left: `${x / 10}%`, top: `${(y / WAVE_H) * 100}%` }} onClick={() => go(n + 1)}>
+                    <i aria-hidden="true" /><span aria-hidden="true">{year}</span>
+                  </button>
+                );
+              })}
             </nav>
           </div>
         </div>
