@@ -11,8 +11,8 @@ import { useApp } from "../state";
 import { ContactBtn, DotField, Pic } from "./ui";
 
 /* ---------- Hero ---------- */
-/* The hero reads as one statement. Each tinted phrase is a link: how I lead, build and ship, the company,
-   the rules I hold AI to, the work and a way to write. On first view the tints sweep in, one after another. */
+/* The hero reads as one statement. Each tinted phrase is a link: the rules I hold AI to, the company,
+   how I lead, build and ship, the work and a way to write. On first view the tints sweep in, one after another. */
 export function Hero({ level = 1 }: { level?: 1 | 2 }) {
   const { ready, go, contact } = useApp();
   const H = level === 1 ? "h1" : "h2";
@@ -34,10 +34,10 @@ export function Hero({ level = 1 }: { level?: 1 | 2 }) {
       <div>
         <p className="hi"><Pic k="avatar" /><span><b>Namaste, I’m Aman</b><span>Product designer for AI</span></span></p>
         <H className="statement">
-          AI-native product designer. I {hl("grey", "lead the team", () => go("about"), "How I lead and work")}, {hl("lav", "build the system", () => go("skills"), "Skills and tools")} and {hl("pink", "ship the product", () => go("work"), "Go to selected work")}, end to end.
+          The next interface is an agent that acts for you. I design how you {hl("lav", "watch it, steer it and take it back", () => toRules(), "The rules I hold AI features to")}.
         </H>
         <p className="statement">
-          Software is learning to think with people. At {hl("yel", "OneCounsel", () => go("experience"), "See my experience")} I design the part they touch, where every answer {hl("lav", "shows its source, how sure it is and how to undo it", () => toRules(), "The rules I hold AI features to")}.
+          Principal UX engineer at {hl("yel", "OneCounsel", () => go("experience"), "See my experience")}. I {hl("grey", "lead the team", () => go("about"), "How I lead and work")}, {hl("lav", "build the system", () => go("skills"), "Skills and tools")} and {hl("pink", "ship the product", () => go("work"), "Go to selected work")}, so the design leaves Figma as working software.
         </p>
         <p className="statement statement-cta">
           See {hl("pink", "the work", () => go("work"), "Go to selected work")} or {hl("yel", "write to me", () => contact("Hello from your portfolio"), "Send me a message")} about what you’re building next.
