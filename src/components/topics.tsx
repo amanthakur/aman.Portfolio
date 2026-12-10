@@ -8,7 +8,7 @@ import { orgsIn, toolByName } from "../lib/answer";
 import { Icon } from "../lib/icons";
 import type { TopicOpts } from "../state";
 import {
-  About, ContactForm, Education, Industries, Shaped, Skills, Tiles, Timeline, WhatIDo, Workshop
+  About, ContactForm, Education, Hobbies, Industries, Shaped, Skills, Tiles, Timeline, WhatIDo, Workshop
 } from "./blocks";
 import { JourneyCard } from "./journey";
 import { AskBtn, ContactBtn, ResumeBtn } from "./ui";
@@ -19,7 +19,9 @@ export type Topic = { q: string; next: string[]; render: (ctx: Ctx) => ReactNode
 export const TOPICS: Record<string, Topic> = {
   hello: { q: "Namaste!", next: ["about", "work", "contact"],
     render: () => <><h2>Namaste</h2><p>Good to have you here. Ask me about my work, my career or the data storytelling workshop.</p></> },
-  about: { q: "Tell me about yourself", next: ["whatido", "why", "work"],
+  hobbies: { q: "What do you do outside work?", next: ["about", "shaped", "contact"],
+    render: () => <><h2>Outside work</h2><p>Coffee, travel, the gym, running, hiking and long drives. Point at the brain to see what each one does for me.</p><Hobbies /></> },
+  about: { q: "Tell me about yourself", next: ["whatido", "hobbies", "work"],
     render: () => <><h2>Principal UX engineer, designing AI products</h2><About /><Shaped /></> },
   whatido: { q: "What do you do?", next: ["work", "approach", "skills"],
     render: () => <><h2>Three things, end to end</h2><p>I decide what to build with the team, design it with users, and help ship it. Today most of that work is on AI features.</p><WhatIDo /></> },
@@ -142,7 +144,7 @@ function ToolAnswer({ name }: { name: string }) {
 export const CHIP: Record<string, [string, string]> = {
   about: ["user", "About you"], whatido: ["compass", "What you do"], work: ["work", "Selected work"], watchout: ["shield", "Watch Out"], qclear: ["qr", "Q-Clear"],
   experience: ["path", "Experience"], education: ["cap", "Education"], skills: ["sliders", "Skills and tools"], workshop: ["board", "Workshop"],
-  tmlite: ["pulse", "TM-Lite"], lead: ["users", "Leading teams"], years: ["clock", "Years of experience"], location: ["pin", "Where you’re based"], social: ["link", "Profiles"],
+  tmlite: ["pulse", "TM-Lite"], hobbies: ["coffee", "Outside work"], lead: ["users", "Leading teams"], years: ["clock", "Years of experience"], location: ["pin", "Where you’re based"], social: ["link", "Profiles"],
   why: ["check", "Why you?"], shaped: ["flag", "What shaped you?"], approach: ["target", "Your approach"], contact: ["mail", "Contact"], resume: ["download", "Resume"]
 };
 
@@ -153,5 +155,5 @@ export { matchQuestion } from "../lib/answer";
 
 /* Topics that map onto a menu item. */
 export const NAV_OF: Record<string, string> = {
-  watchout: "work", qclear: "work", tmlite: "work", education: "experience", role: "experience", industry: "experience", years: "experience", tool: "skills", lead: "about", why: "about", shaped: "about", approach: "about", whatido: "about"
+  hobbies: "about", watchout: "work", qclear: "work", tmlite: "work", education: "experience", role: "experience", industry: "experience", years: "experience", tool: "skills", lead: "about", why: "about", shaped: "about", approach: "about", whatido: "about"
 };

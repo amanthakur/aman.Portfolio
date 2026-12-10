@@ -93,6 +93,16 @@ export const HOW_I_WORK = [
   ["code", "Build", "Coded prototypes become production components in the design system.", "AI speeds up design to code. The system keeps it consistent."],
   ["chart", "Measure", "Usability tests and product metrics show what works.", "AI spots patterns in feedback. People decide what changes."]
 ] as const;
+/* Outside work: each one is a hub in the brain drawing.
+   [icon, name, one line, where its hub sits on the brain from 0 to 1, left to right and top to bottom] */
+export const HOBBIES = [
+  ["coffee", "Coffee", "Most design problems get clearer over a good cup.", 0.24, 0.34],
+  ["globe", "Travelling the world", "New places show me how differently people solve everyday problems.", 0.47, 0.17],
+  ["dumbbell", "Gym", "Strength training keeps long design days steady.", 0.72, 0.28],
+  ["run", "Running", "Where I think through a problem without a screen.", 0.34, 0.6],
+  ["mountain", "Hiking", "Long trails, no signal and a clear head.", 0.58, 0.46],
+  ["car", "Long drives", "Open road, a playlist and time to think.", 0.7, 0.72]
+] as const;
 export const WORKSHOP_GAINS = [
   ["target", "Start with the goal", "Know the audience and the decision you need before you make a single chart."],
   ["layers", "Match visuals to the message", "Use colour, type and icons only where they make the point clearer."],

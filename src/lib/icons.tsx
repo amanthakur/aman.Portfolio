@@ -1,6 +1,12 @@
 /* One icon family: 24px grid, round ends, stroke set in CSS. Drawn for this portfolio.
    Brand marks for Aman's own profiles come from Bootstrap Icons (MIT licence), filled on a 16-unit grid. */
 const ICONS: Record<string, string> = {
+  coffee: '<path d="M4.5 9.5h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5z"/><path d="M15.5 11h1.5a2.5 2.5 0 010 5h-1.8"/><path d="M8 3.5c-.8 1 .8 2-.1 3M11.5 3.5c-.8 1 .8 2-.1 3"/>',
+  globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5s1.2-6.1 3.6-8.5z"/>',
+  dumbbell: '<path d="M8.5 12h7"/><rect x="4.5" y="7.5" width="4" height="9" rx="1.5"/><rect x="15.5" y="7.5" width="4" height="9" rx="1.5"/><path d="M2.5 10v4M21.5 10v4"/>',
+  run: '<circle cx="14.5" cy="4.8" r="1.8"/><path d="M6.5 11.5l3-3.5 4 1.5 2.5 3.5 3 .5"/><path d="M13.5 9l-2 5 3.5 3-1 4"/><path d="M11.5 14l-2.5 3.5-4.5.5"/>',
+  mountain: '<path d="M2.5 19.5l7-11 4.5 7 2.5-3.5 5 7.5z"/><path d="M7.3 12l2.2 1.5 1.8-1.2"/>',
+  car: '<path d="M4 15.5v-3l1.8-4.2a2 2 0 011.8-1.3h8.8a2 2 0 011.8 1.3l1.8 4.2v3a1.5 1.5 0 01-1.5 1.5h-13A1.5 1.5 0 014 15.5z"/><path d="M4 12.5h16"/><circle cx="7.8" cy="17" r="1.8"/><circle cx="16.2" cy="17" r="1.8"/>',
   user: '<circle cx="12" cy="8" r="4"/><path d="M4.5 20c1.2-3.8 4-5.5 7.5-5.5s6.3 1.7 7.5 5.5"/>',
   users: '<circle cx="9" cy="8.5" r="3.5"/><path d="M2.8 19.5c1-3.3 3.3-4.8 6.2-4.8s5.2 1.5 6.2 4.8"/><path d="M15.5 5.3a3.5 3.5 0 010 6.4M17.5 15c1.9.7 3.1 2.2 3.7 4.5"/>',
   work: '<rect x="3.5" y="3.5" width="7" height="9" rx="2"/><rect x="13.5" y="3.5" width="7" height="5" rx="2"/><rect x="13.5" y="11.5" width="7" height="9" rx="2"/><rect x="3.5" y="15.5" width="7" height="5" rx="2"/>',

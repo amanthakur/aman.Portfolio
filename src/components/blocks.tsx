@@ -1,9 +1,12 @@
 /* The building blocks shared by chat answers and the full page. */
-import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type ReactNode } from "react";
+import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import {
-  AI_RULES, CONFIG, EDUCATION, HOW_I_WORK, INDUSTRIES, ORGS, PROJECTS, ROLES, SKILLS, TOOLS, WHAT_I_DO, WORKSHOP_GAINS
+  AI_RULES, CONFIG, EDUCATION, HOBBIES, HOW_I_WORK, INDUSTRIES, ORGS, PROJECTS, ROLES, SKILLS, TOOLS, WHAT_I_DO, WORKSHOP_GAINS
 } from "../data/content";
 import { Icon, type IconName } from "../lib/icons";
+import { brain, brainSpot, type BrainApi } from "../lib/brain";
+import { palette } from "../lib/field";
+import { calm } from "../lib/motion";
 import { useApp } from "../state";
 import { ContactBtn, Decode, DotField, Pic } from "./ui";
 
@@ -194,7 +197,77 @@ export function About() {
       <div className="sub-head"><h3 className="sub">How I design with AI</h3><p className="muted small">Four rules I hold every AI feature to, and what each one looks like on screen.</p></div>
       <AiShowcase />
       <ProcessLanes />
+      <div className="sub-head"><h3 className="sub">Outside work</h3><p className="muted small">What I do when I’m away from the screen.</p></div>
+      <Hobbies />
     </>
+  );
+}
+
+/* ---------- Outside work: the brain ----------
+   Point at a hub, or pick from the list, to light it up. The first time it is seen it runs
+   through each interest once, then waits. */
+export function Hobbies() {
+  const canvas = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null);
+  const api = useRef<BrainApi | null>(null);
+  const touched = useRef(false);
+  const [at, setAt] = useState(0);
+  useEffect(() => {
+    const c = canvas.current, el = box.current;
+    if (!c || !el) return;
+    api.current = brain(c, HOBBIES.map(h => [h[3], h[4]] as const), palette("brand"), calm());
+    let timer = 0, k = 0, played = false;
+    const tour = () => {
+      if (touched.current || k >= HOBBIES.length - 1) return;
+      k += 1; setAt(k);
+      timer = window.setTimeout(tour, 2600);
+    };
+    const io = new IntersectionObserver(([e]) => {
+      api.current?.run(e.isIntersecting);
+      if (e.isIntersecting && !played && !calm()) { played = true; timer = window.setTimeout(tour, 2600); }
+    }, { threshold: .25 });
+    io.observe(el);
+    const vis = () => { if (document.hidden) api.current?.run(false); };
+    document.addEventListener("visibilitychange", vis);
+    return () => { io.disconnect(); clearTimeout(timer); document.removeEventListener("visibilitychange", vis); api.current?.stop(); api.current = null; };
+  }, []);
+  useEffect(() => { api.current?.select(at); }, [at]);
+  const pick = (k: number) => { touched.current = true; setAt(k); };
+  /* Pointing near a hub picks it. */
+  const near = (e: PointerEvent<HTMLDivElement>) => {
+    const r = e.currentTarget.getBoundingClientRect();
+    let best = -1, bd = Infinity;
+    HOBBIES.forEach((h, k) => {
+      const s = brainSpot(h[3], h[4]);
+      const dx = e.clientX - r.left - parseFloat(s.left) / 100 * r.width, dy = e.clientY - r.top - parseFloat(s.top) / 100 * r.height;
+      const d = dx * dx + dy * dy;
+      if (d < bd) { bd = d; best = k; }
+    });
+    if (best >= 0 && bd < (r.width * .09) ** 2 && best !== at) pick(best);
+  };
+  const [icon, name, line] = HOBBIES[at];
+  return (
+    <div className="hb" ref={box}>
+      <div className="hb-stage" onPointerMove={near} onPointerDown={near}>
+        <canvas ref={canvas} aria-hidden="true" />
+        {HOBBIES.map(([, n, , u, v], k) => (
+          <span key={n} className={k === at ? "hb-tag on" : "hb-tag"} style={brainSpot(u, v)} aria-hidden="true">{n}</span>
+        ))}
+      </div>
+      <div className="hb-side">
+        <div className="hb-now" key={at}>
+          <span className="hb-icon"><Icon name={icon} /></span>
+          <h4>{name}</h4>
+          <p>{line}</p>
+        </div>
+        <div className="hb-list" role="group" aria-label="Interests">
+          {HOBBIES.map(([ic, n], k) => (
+            <button key={n} type="button" aria-pressed={k === at} onClick={() => pick(k)} onMouseEnter={() => pick(k)} onFocus={() => pick(k)}>
+              <Icon name={ic} />{n}
+            </button>
+          ))}
+        </div>
+      </div>
+    </div>
   );
 }
 

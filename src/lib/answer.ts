@@ -100,9 +100,9 @@ const INTENTS: [string, RegExp, string?][] = [
   ["contact", /contact|reach|e-?mail|\bmail\b|\bhire\b|hiring|ping|message|connect|get in touch|phone|call you|whatsapp|talk to you/],
   ["workshop", /workshop|training|storytell|teach|speak|talks?\b/],
   ["location", /where (are|do) you (based|live|located|from)|location|which city|based in|hyderabad|chandigarh|delhi|india|remote/],
-  ["shaped", /shaped|inspir|motivat|values|passion/],
+  ["shaped", /shaped|inspir|motivat|values|passion|drives you/],
   ["education", /educat|\bstud(y|ied)\b|degree|college|universit|certif|course|qualification|b\.?sc|diploma/],
-  ["lead", /lead|\bled\b|leadership|manag|mentor|team size|how big.*team|teams?\b.*(run|ran|led|size)|direct reports|hire designers/],
+  ["lead", /lead|\bled\b|run(ning)? (a |the |my )?(design )?teams?|leadership|manag|mentor|team size|how big.*team|teams?\b.*(run|ran|led|size)|direct reports|hire designers/],
   ["skills", /skil|tools?\b|stack|software|weapon|good at|expertise|methods?|technolog/],
   ["experience", /experience|career|\bjobs?\b|company|companies|roles?\b|history|journey|where.*work(ed)?|organi[sz]ation|employer|worked (at|for|with)|past work|previous/],
   ["about", /\bai\b|artificial intelligence|\bllms?\b|gen ?ai|generative|machine learning|agents?\b/],
@@ -142,6 +142,10 @@ export function matchQuestion(raw: string): Match {
     return { id: "years", label: "How much experience do you have?" };
   if (/first (job|role|design job)|career (start|begin)|how did (your career|you) (start|begin|get into)|started (your career|out)/.test(text))
     return { id: "role", key: ROLES[ROLES.length - 1][1], label: "How your career started" };
+
+  /* Life outside work. */
+  if (/\bhobb(y|ies)\b|your interests|personal interests|interests outside|free time|spare time|outside (of )?work|weekends?\b|for fun|coffee|travel(l)?ing|\btravel\b|\bgym\b|work ?outs?\b|\bfitness\b|\brunning\b(?! (a|the|my|teams?|design))|\bjog|hiking|\bhikes?\b|trekking|long drives?|road trips?|\bdriving\b/.test(text))
+    return { id: "hobbies", label: "What do you do outside work?" };
 
   /* Industries, when the question is about one. */
   const asksDomain = /\b(worked|work|experience|experienced|background|domain|industr|sector|space|field|projects?|designed|clients?|done)\b/.test(text);
