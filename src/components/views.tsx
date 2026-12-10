@@ -83,7 +83,7 @@ export function PageView({ hidden }: { hidden: boolean }) {
         </Block>
         <Block id="skills" title="Skills and tools" lede="The methods I use with teams, and the tools I open every day."><AiTools /><Skills /></Block>
         <Block id="workshop" title="Data storytelling workshop"><Workshop /></Block>
-        <Block id="outside" title="Outside work" lede="What I do when I’m away from the screen."><Hobbies /></Block>
+        <Block id="hobbies" title="Outside work" lede="What I do when I’m away from the screen."><Hobbies /></Block>
         <Block id="contact" title="Contact"><ContactForm key={pageSubject} subject={pageSubject} /></Block>
       </>
     </div>

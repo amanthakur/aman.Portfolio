@@ -65,7 +65,7 @@ export function Splash({ onDone }: { onDone: () => void }) {
 /* ---------- Side menu ---------- */
 const NAV: [string, string, string][] = [
   ["about", "user", "About me"], ["work", "work", "Selected work"], ["experience", "path", "Experience"],
-  ["skills", "sliders", "Skills and tools"], ["workshop", "board", "Workshop"], ["contact", "mail", "Contact"]
+  ["skills", "sliders", "Skills and tools"], ["workshop", "board", "Workshop"], ["hobbies", "coffee", "Outside work"], ["contact", "mail", "Contact"]
 ];
 
 type SideProps = {

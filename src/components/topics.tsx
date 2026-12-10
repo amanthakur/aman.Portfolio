@@ -155,5 +155,5 @@ export { matchQuestion } from "../lib/answer";
 
 /* Topics that map onto a menu item. */
 export const NAV_OF: Record<string, string> = {
-  hobbies: "about", watchout: "work", qclear: "work", tmlite: "work", education: "experience", role: "experience", industry: "experience", years: "experience", tool: "skills", lead: "about", why: "about", shaped: "about", approach: "about", whatido: "about"
+  watchout: "work", qclear: "work", tmlite: "work", education: "experience", role: "experience", industry: "experience", years: "experience", tool: "skills", lead: "about", why: "about", shaped: "about", approach: "about", whatido: "about"
 };
