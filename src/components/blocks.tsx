@@ -340,12 +340,13 @@ export function Hobbies() {
       const d = dx * dx + dy * dy;
       if (d < bd) { bd = d; best = k; }
     });
-    if (best >= 0 && bd < (r.width * .09) ** 2 && best !== at) pick(best);
+    api.current?.point(e.clientX - r.left, e.clientY - r.top);
+    if (best >= 0 && bd < (r.width * .07) ** 2 && best !== at) pick(best);
   };
   const [icon, name, line] = HOBBIES[at];
   return (
     <div className="hb" ref={box}>
-      <div className="hb-stage" onPointerMove={near} onPointerDown={near}>
+      <div className="hb-stage" onPointerMove={near} onPointerDown={near} onPointerLeave={() => api.current?.point(-1e4, -1e4)}>
         <canvas ref={canvas} aria-hidden="true" />
         {HOBBIES.map(([, n, , u, v], k) => (
           <span key={n} className={k === at ? "hb-tag on" : "hb-tag"} style={brainSpot(u, v)} aria-hidden="true">{n}</span>

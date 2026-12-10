@@ -451,30 +451,36 @@ details[open]>summary::after{transform:rotate(225deg)}
 @media (prefers-reduced-motion:reduce){.fd-group li{animation:none}}
 
 /* ---------- Outside work: the brain ---------- */
-.hb{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);align-items:center;gap:var(--space-l);margin:0;padding:var(--pad-card);border-radius:28px;
-  background:radial-gradient(60% 70% at 30% 40%,color-mix(in srgb,var(--accent) 10%,transparent),transparent 70%),var(--surface);box-shadow:0 0 0 1px var(--line)}
-.hb-stage{position:relative;aspect-ratio:16/10;cursor:crosshair;touch-action:pan-y}
+.hb{display:grid;grid-template-columns:minmax(0,1fr);gap:var(--space-l);margin:0;padding:var(--pad-card);border-radius:28px;
+  background:radial-gradient(55% 60% at 50% 42%,color-mix(in srgb,var(--accent) 9%,transparent),transparent 72%),var(--surface);box-shadow:0 0 0 1px var(--line)}
+/* The brain gets the whole width of the card; the detail and the list sit under it. */
+.hb-stage{position:relative;width:min(100%,60rem);justify-self:center;aspect-ratio:16/10;cursor:crosshair;touch-action:pan-y}
 .hb-stage canvas{display:block;width:100%;height:100%}
-.hb-tag{position:absolute;translate:-50% calc(-100% - 16px);padding:4px 9px;border-radius:999px;font:600 .6875rem/1.2 var(--sans);white-space:nowrap;pointer-events:none;
-  background:color-mix(in srgb,var(--bg) 80%,transparent);color:var(--ink-2);box-shadow:0 0 0 1px var(--line);opacity:.0;transition:opacity .25s,translate .3s var(--ease),background-color .25s,color .25s}
-.hb-tag.on{opacity:1;translate:-50% calc(-100% - 22px);background:var(--fill);color:var(--fill-ink);box-shadow:none}
-@media (hover:hover){.hb-stage:hover .hb-tag:not(.on){opacity:.85}}
-.hb-side{display:flex;flex-direction:column;gap:20px;min-width:0}
-.hb-now{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:center;min-height:6.5rem;animation:hbIn .4s var(--ease) both}
+.hb-tag{position:absolute;translate:-50% calc(-100% - 16px);padding:5px 10px;border-radius:999px;font:600 .75rem/1.2 var(--sans);white-space:nowrap;pointer-events:none;
+  background:color-mix(in srgb,var(--surface) 88%,transparent);color:var(--ink-2);box-shadow:0 0 0 1px var(--line);opacity:.9;transition:opacity .25s,translate .3s var(--ease),background-color .25s,color .25s}
+.hb-tag.on{opacity:1;translate:-50% calc(-100% - 22px);background:var(--fill);color:var(--fill-ink);box-shadow:0 8px 18px -10px rgba(0,0,0,.5)}
+.hb-side{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);align-items:center;gap:var(--space-l);padding-top:var(--space-l);border-top:1px solid var(--line);min-width:0}
+.hb-now{display:grid;grid-template-columns:auto minmax(0,1fr);column-gap:14px;row-gap:4px;align-items:center;min-height:5rem;animation:hbIn .4s var(--ease) both}
 .hb-icon{grid-row:span 2;display:grid;place-items:center;width:52px;height:52px;border-radius:16px;background:var(--fill);color:var(--fill-ink)}
 .hb-icon .i{width:24px;height:24px}
 .hb-now h4{margin:0;align-self:end;font:800 1.25rem/1.2 var(--mono);letter-spacing:-.03em}
 .hb-now p{margin:0;align-self:start;font-size:.9375rem;line-height:1.5;color:var(--ink-2);text-wrap:pretty}
 @keyframes hbIn{from{opacity:0;translate:0 6px}}
-.hb-list{display:flex;flex-wrap:wrap;gap:6px}
+.hb-list{display:flex;flex-wrap:wrap;justify-content:flex-end;gap:6px}
 .hb-list button{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 12px;border:0;border-radius:999px;background:none;color:var(--ink-2);font:500 .8125rem/1 var(--sans);cursor:pointer;
-  box-shadow:inset 0 0 0 1px var(--line);transition:background-color .15s,color .15s}
+  box-shadow:inset 0 0 0 1px var(--line);transition:background-color .15s,color .15s,box-shadow .15s}
 .hb-list button .i{width:15px;height:15px}
+/* Hover only touches buttons that are not chosen, so a chosen one keeps light text on its dark fill. */
+@media (hover:hover){.hb-list button:not([aria-pressed="true"]):hover{background:var(--hover);color:var(--ink);box-shadow:inset 0 0 0 1px var(--control-line)}}
 .hb-list button[aria-pressed="true"]{background:var(--fill);color:var(--fill-ink);box-shadow:none}
-@media (hover:hover){.hb-list button:hover{color:var(--ink)}}
+.hb-list button:active{scale:.96}
 .hb-list button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
-@container (max-width:40rem){
-  .hb{grid-template-columns:minmax(0,1fr)}
+@container (max-width:48rem){
+  .hb-side{grid-template-columns:minmax(0,1fr)}
+  .hb-list{justify-content:flex-start}
+}
+@container (max-width:34rem){
+  .hb-stage{width:calc(100% + var(--pad-card));margin-inline:calc(var(--pad-card) / -2)}
   .hb-tag{display:none}
   .hb-now{min-height:0}
 }

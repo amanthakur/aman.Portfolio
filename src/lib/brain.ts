@@ -4,7 +4,7 @@
    Runs only while on screen; with reduced motion it draws once.
    ========================================================= */
 
-export type BrainApi = { select(i: number): void; run(on: boolean): void; stop(): void };
+export type BrainApi = { select(i: number): void; point(x: number, y: number): void; run(on: boolean): void; stop(): void };
 
 /* Where the brain sits in its canvas, as fractions. The canvas keeps a 16:10 shape,
    so labels placed with brainSpot line up with the hubs at any size. */
@@ -22,7 +22,7 @@ function inside(x: number, y: number) {
 /* Threads between hubs, by index. */
 const LINKS: [number, number][] = [[0, 1], [1, 2], [0, 3], [3, 4], [1, 4], [4, 2], [4, 5], [2, 5], [3, 5], [0, 4]];
 
-type Dot = { x: number; y: number; c: string; a: number; ph: number; sp: number };
+type Dot = { x: number; y: number; c: string; a: number; ph: number; sp: number; r: number };
 type Pulse = { link: number; from: number; t: number; dur: number };
 
 export function brain(canvas: HTMLCanvasElement, hubs: readonly (readonly [number, number])[], palette: string[], calm: boolean): BrainApi {
@@ -33,6 +33,8 @@ export function brain(canvas: HTMLCanvasElement, hubs: readonly (readonly [numbe
   let hubXY: [number, number][] = [];
   let sel = 0, running = false, raf = 0, last = 0, spawnIn = 0;
   let pulses: Pulse[] = [];
+  /* When the hub was picked, for the ripple; where the pointer is, for the lens. */
+  let picked = -1e9, mx = -1e4, my = -1e4;
 
   const px = (u: number, v: number): [number, number] => [(BOX.x + u * BOX.w) * W, (BOX.y + v * BOX.h) * H];
 
@@ -43,7 +45,7 @@ export function brain(canvas: HTMLCanvasElement, hubs: readonly (readonly [numbe
     canvas.width = Math.round(W * dpr); canvas.height = Math.round(H * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     /* Dots on a jittered grid, kept where they fall inside the outline. */
-    const step = 1.4 / Math.max(26, Math.min(48, Math.round(W / 14)));
+    const step = 1.4 / Math.max(26, Math.min(64, Math.round(W / 13)));
     let seed = 7;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     dots = [];
@@ -52,7 +54,7 @@ export function brain(canvas: HTMLCanvasElement, hubs: readonly (readonly [numbe
       if (!inside(jx, jy)) continue;
       const [cx, cy] = px(jx / 1.4, jy);
       const k = rnd();
-      dots.push({ x: cx, y: cy, c: k < .55 ? soft : k < .85 ? accent : ink, a: .35 + rnd() * .45, ph: rnd() * 6.28, sp: .6 + rnd() * 1.2 });
+      dots.push({ x: cx, y: cy, c: k < .55 ? soft : k < .85 ? accent : ink, a: .3 + rnd() * .5, ph: rnd() * 6.28, sp: .6 + rnd() * 1.2, r: 1.1 + rnd() * rnd() * 2.2 });
     }
     /* A faint mesh between near neighbours, at most three each. */
     const reach = (step / 1.4) * BOX.w * W * 1.55;
@@ -83,15 +85,31 @@ export function brain(canvas: HTMLCanvasElement, hubs: readonly (readonly [numbe
   function draw(time: number) {
     ctx.clearRect(0, 0, W, H);
     const tw = calm ? 0 : time / 1000;
+    const [hx, hy] = hubXY[sel] || [W / 2, H / 2];
+    /* A soft light sits behind the chosen hub, so the region it belongs to glows. */
+    const glow = ctx.createRadialGradient(hx, hy, 0, hx, hy, W * .32);
+    glow.addColorStop(0, accent); glow.addColorStop(1, "rgba(0,0,0,0)");
+    ctx.globalAlpha = .16; ctx.fillStyle = glow; ctx.fillRect(0, 0, W, H);
+    const reachSel = W * .2, lens = Math.max(60, W * .08);
     ctx.lineWidth = 1;
     ctx.strokeStyle = ink; ctx.globalAlpha = .07;
     ctx.beginPath();
     for (const [i, j] of edges) { ctx.moveTo(dots[i].x, dots[i].y); ctx.lineTo(dots[j].x, dots[j].y); }
     ctx.stroke();
     for (const d of dots) {
-      ctx.globalAlpha = d.a * (calm ? 1 : .7 + .3 * Math.sin(tw * d.sp + d.ph));
-      ctx.fillStyle = d.c;
-      ctx.beginPath(); ctx.arc(d.x, d.y, 1.6, 0, 6.283); ctx.fill();
+      /* Dots near the chosen hub brighten and swell; dots under the pointer lift a little. */
+      const ds = Math.hypot(d.x - hx, d.y - hy), boost = Math.max(0, 1 - ds / reachSel);
+      const dp = Math.hypot(d.x - mx, d.y - my), lift = Math.max(0, 1 - dp / lens);
+      const tw2 = calm ? 1 : .72 + .28 * Math.sin(tw * d.sp + d.ph);
+      ctx.globalAlpha = Math.min(1, d.a * tw2 + boost * .45 + lift * .35);
+      ctx.fillStyle = boost > .35 ? accent : d.c;
+      ctx.beginPath(); ctx.arc(d.x, d.y, d.r * (1 + boost * .7 + lift * .8), 0, 6.283); ctx.fill();
+    }
+    /* A ripple runs out from a newly picked hub. */
+    const age = (time - picked) / 1100;
+    if (!calm && age >= 0 && age < 1) {
+      ctx.globalAlpha = (1 - age) * .5; ctx.strokeStyle = accent; ctx.lineWidth = 1.5;
+      ctx.beginPath(); ctx.arc(hx, hy, 12 + age * W * .18, 0, 6.283); ctx.stroke();
     }
     /* Threads: brighter where they touch the chosen hub. */
     LINKS.forEach(([a, b], k) => {
@@ -104,6 +122,13 @@ export function brain(canvas: HTMLCanvasElement, hubs: readonly (readonly [numbe
     for (const p of pulses) {
       const [x, y] = along(p.link, Math.min(1, p.t), p.from);
       ctx.fillStyle = pink;
+      /* A short comet tail behind each pulse. */
+      for (let k = 1; k <= 6; k++) {
+        const t = p.t - k * .025;
+        if (t <= 0) break;
+        const [tx, ty] = along(p.link, t, p.from);
+        ctx.globalAlpha = .5 * (1 - k / 7); ctx.beginPath(); ctx.arc(tx, ty, 2.4 * (1 - k / 8), 0, 6.283); ctx.fill();
+      }
       ctx.globalAlpha = .18; ctx.beginPath(); ctx.arc(x, y, 7, 0, 6.283); ctx.fill();
       ctx.globalAlpha = .95; ctx.beginPath(); ctx.arc(x, y, 2.6, 0, 6.283); ctx.fill();
     }
@@ -142,7 +167,8 @@ export function brain(canvas: HTMLCanvasElement, hubs: readonly (readonly [numbe
   ro.observe(canvas);
 
   return {
-    select(i) { sel = i; if (!running) draw(performance.now()); },
+    select(i) { if (i !== sel) picked = performance.now(); sel = i; if (!running) draw(performance.now()); },
+    point(x, y) { mx = x; my = y; },
     run(on) {
       if (calm || on === running) return;
       running = on;
