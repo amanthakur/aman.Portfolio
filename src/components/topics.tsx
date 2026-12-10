@@ -68,10 +68,10 @@ export const TOPICS: Record<string, Topic> = {
       <p>I can design a flow, build the component and sit with engineers until it ships. I also mentor designers, run workshops and build design systems so teams ship faster.</p>
       <h3>Industries I’ve designed for</h3><Industries /><div className="row"><AskBtn id="work" text="See the work" icon="work" primary /></div></> },
   shaped: { q: "What shaped you?", next: ["why", "work", "contact"],
-    render: () => <><h2>Two defining experiences</h2><Shaped /></> },
+    render: () => <><h2>What shaped how I work</h2><Shaped /></> },
   approach: { q: "How do you approach design?", next: ["work", "workshop", "skills"],
     render: () => <><h2>How I think about design</h2><div className="trio">
-      <div className="y"><span className="badge"><Icon name="users" /></span><h3>Lead from the work</h3><p className="small">I hire and mentor designers and stay hands-on, from the roadmap to the shipped component.</p></div>
+      <div className="y"><span className="badge"><Icon name="users" /></span><h3>Stay hands-on</h3><p className="small">I hire and mentor designers and stay hands-on, from the roadmap to the shipped component.</p></div>
       <div className="l"><span className="badge"><Icon name="chart" /></span><h3>Design for decisions</h3><p className="small">Dense screens and AI output should both answer one question: what should I do next?</p></div>
       <div className="s"><span className="badge"><Icon name="target" /></span><h3>Find the real problem</h3><p className="small">Talk to users and the business first, name the one problem worth solving, then test the answer with the people who will use it.</p></div></div></> },
   contact: { q: "How can I reach you?", next: ["resume", "work"],

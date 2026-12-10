@@ -397,7 +397,7 @@ function tenure(when: string) {
   return [y ? `${y} yr${y > 1 ? "s" : ""}` : "", mo ? `${mo} mo${mo > 1 ? "s" : ""}` : ""].filter(Boolean).join(" ");
 }
 /* ---------- Career: an index of roles on the left, the chosen role on the right ---------- */
-const shortOrg = (org: string) => org.replace(/ \(freelance\)$/, "").replace(/^The /, "").replace(/ (Inc|Pvt Ltd|Ltd)$/, "");
+const shortOrg = (org: string) => org.replace(/ \(freelance\)$/, "").replace(/^The /, "").replace(/ (Inc|Pvt Ltd|Ltd|Technology)$/, "");
 
 export function Timeline() {
   const { openCase } = useApp();
@@ -472,7 +472,7 @@ export function AiTools() {
   return (
     <div className={`orb${paused ? " paused" : ""}${hot >= 0 ? " has-hot" : ""}`}>
       <div className="orb-head">
-        <div><h3>AI tools in my workflow</h3><p>What I reach for, and what for.</p></div>
+        <div><h3>AI tools in my workflow</h3><p>The tools I use every day, and the job each one does.</p></div>
         <button type="button" className="orb-pause" data-motion aria-pressed={paused} onClick={() => setPaused(p => !p)}>
           <Icon name={paused ? "play" : "pause"} /><span>{paused ? "Play" : "Pause"}</span>
         </button>
