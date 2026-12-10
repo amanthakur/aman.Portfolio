@@ -20,7 +20,7 @@ export const TOPICS: Record<string, Topic> = {
   hello: { q: "Namaste!", next: ["about", "work", "contact"],
     render: () => <><h2>Namaste</h2><p>Good to have you here. Ask me about my work, my career or the data storytelling workshop.</p></> },
   hobbies: { q: "What do you do outside work?", next: ["about", "shaped", "contact"],
-    render: () => <><h2>Outside work</h2><p>Coffee, travel, the gym, running, hiking and long drives. Point at the brain to see what each one does for me.</p><Hobbies /></> },
+    render: () => <><h2>Outside work</h2><p>Coffee, travel, the gym, running, hiking and road trips. Point at the brain to see what each one does for me.</p><Hobbies /></> },
   about: { q: "Tell me about yourself", next: ["whatido", "hobbies", "work"],
     render: () => <><h2>Principal UX engineer, designing AI products</h2><About /><Shaped /></> },
   whatido: { q: "What do you do?", next: ["work", "approach", "skills"],
