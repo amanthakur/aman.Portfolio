@@ -137,38 +137,43 @@ function AiShowcase() {
   );
 }
 
-/* Two lanes: what I do at each step, and where AI helps. When the list scrolls into view the line
-   draws from step to step, the numbers arrive in order and a pulse runs along the line, once. */
+/* From question to shipped: a board with two lanes. I lead each step on the top lane; AI runs
+   alongside on the lane below, tied to the same step by a thread. The lanes draw in once. */
 function ProcessLanes() {
-  const ref = useRef<HTMLOListElement>(null);
-  const [stage, setStage] = useState<"" | "in" | "in settled">("");
+  const ref = useRef<HTMLDivElement>(null);
+  const [seen, setSeen] = useState(false);
   useEffect(() => {
     const el = ref.current;
     if (!el) return;
-    let timer = 0;
-    const io = new IntersectionObserver(([e]) => {
-      if (!e.isIntersecting) return;
-      io.disconnect();
-      setStage("in");
-      timer = window.setTimeout(() => setStage("in settled"), 1800);
-    }, { threshold: .35 });
+    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: .3 });
     io.observe(el);
-    return () => { io.disconnect(); clearTimeout(timer); };
+    return () => io.disconnect();
   }, []);
   return (
-    <ol className={`lanes ${stage}`} ref={ref}>
-      {HOW_I_WORK.map(([i, t, d, ai], n) => (
-        <li key={t} style={{ "--n": n } as CSSProperties}>
-          <div className="lane-track" aria-hidden="true">
-            <span className="dot">{n + 1}</span>
-            {n < HOW_I_WORK.length - 1 && <span className="lane-rail"><i className="fill" /><i className="pulse" /></span>}
-          </div>
-          <div className="lane-title"><span className="lane-icon"><Icon name={i} /></span><b>{t}</b></div>
-          <p className="lane-me">{d}</p>
-          <p className="lane-ai"><span className="tag"><Icon name="spark" />With AI</span>{ai}</p>
-        </li>
-      ))}
-    </ol>
+    <div className={seen ? "pl in" : "pl"} ref={ref}>
+      <div className="pl-head">
+        <h3>From question to shipped</h3>
+        <p>What I do at each step, and where AI speeds it up.</p>
+      </div>
+      <div className="pl-board">
+        <span className="pl-lab pl-lab-me" aria-hidden="true">Me</span>
+        <span className="pl-lab pl-lab-ai" aria-hidden="true"><Icon name="spark" />AI</span>
+        <span className="pl-rail pl-rail-me" aria-hidden="true" />
+        <span className="pl-rail pl-rail-ai" aria-hidden="true" />
+        <ol>
+          {HOW_I_WORK.map(([i, t, d, ai], n) => (
+            <li key={t} style={{ "--c": n + 2, "--n": n } as CSSProperties}>
+              <h4 className="pl-name"><Icon name={i} />{t}</h4>
+              <span className="pl-node" aria-hidden="true" />
+              <p className="pl-me"><span className="sr-only">What I do: </span>{d}</p>
+              <span className="pl-thread" aria-hidden="true" />
+              <span className="pl-spark" aria-hidden="true" />
+              <p className="pl-ai"><span className="sr-only">Where AI helps: </span>{ai}</p>
+            </li>
+          ))}
+        </ol>
+      </div>
+    </div>
   );
 }
 
@@ -188,7 +193,6 @@ export function About() {
       </div>
       <div className="sub-head"><h3 className="sub">How I design with AI</h3><p className="muted small">Four rules I hold every AI feature to, and what each one looks like on screen.</p></div>
       <AiShowcase />
-      <div className="sub-head"><h3 className="sub">From question to shipped</h3><p className="muted small">What I do at each step, and where AI speeds it up.</p></div>
       <ProcessLanes />
     </>
   );
