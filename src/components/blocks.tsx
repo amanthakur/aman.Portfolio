@@ -473,7 +473,7 @@ export function AiTools() {
     <div className={`orb${paused ? " paused" : ""}${hot >= 0 ? " has-hot" : ""}`}>
       <div className="orb-head">
         <div><h3>AI tools in my workflow</h3><p>What I reach for, and what for.</p></div>
-        <button type="button" className="orb-pause" aria-pressed={paused} onClick={() => setPaused(p => !p)}>
+        <button type="button" className="orb-pause" data-motion aria-pressed={paused} onClick={() => setPaused(p => !p)}>
           <Icon name={paused ? "play" : "pause"} /><span>{paused ? "Play" : "Pause"}</span>
         </button>
       </div>

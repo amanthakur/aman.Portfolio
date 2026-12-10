@@ -472,7 +472,7 @@ details[open]>summary::after{transform:rotate(225deg)}
 @media (prefers-reduced-motion:reduce){.hb-now{animation:none}.hb-tag{transition:none}}
 
 /* ---------- AI tools in my workflow: the orbit ---------- */
-.orb{margin:0 0 16px;padding:clamp(20px,3.5cqi,32px);border-radius:28px;background:radial-gradient(50% 70% at 25% 55%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%),var(--surface);box-shadow:0 0 0 1px var(--line)}
+.orb{overflow:clip;margin:0 0 16px;padding:clamp(20px,3.5cqi,32px);border-radius:28px;background:radial-gradient(50% 70% at 25% 55%,color-mix(in srgb,var(--accent) 12%,transparent),transparent 70%),var(--surface);box-shadow:0 0 0 1px var(--line)}
 .orb-head{display:flex;align-items:flex-start;justify-content:space-between;gap:16px}
 .orb-head h3{margin:0 0 6px;font:800 clamp(1.2rem,3.2cqi,1.5rem)/1.15 var(--mono);letter-spacing:-.035em}
 .orb-head p{margin:0;font-size:.9375rem;color:var(--ink-2)}
@@ -480,7 +480,7 @@ details[open]>summary::after{transform:rotate(225deg)}
 .orb-pause .i{width:14px;height:14px}
 .orb-pause:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 .orb-body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;gap:clamp(16px,4cqi,40px);margin-top:12px}
-.orb-stage{position:relative;width:min(100%,340px);aspect-ratio:1;justify-self:center}
+.orb-stage{position:relative;width:min(100%,330px);aspect-ratio:1;justify-self:center;container-type:inline-size}
 .orb-ring{position:absolute;left:50%;top:50%;translate:-50% -50%;border-radius:50%;border:1px dashed color-mix(in srgb,var(--accent) 40%,transparent)}
 .orb-ring.r1{width:60%;height:60%}
 .orb-ring.r2{width:90%;height:90%;border-style:solid;border-color:color-mix(in srgb,var(--ink) 10%,transparent)}
@@ -488,12 +488,12 @@ details[open]>summary::after{transform:rotate(225deg)}
   box-shadow:0 0 0 4px var(--surface),0 0 0 6px color-mix(in srgb,var(--accent) 45%,transparent),0 12px 30px -10px color-mix(in srgb,var(--accent) 60%,transparent)}
 .orb-core img,.orb-core picture{display:block;width:100%;height:100%;object-fit:cover}
 /* Each arm turns around the centre; its chip turns back the other way so the words stay upright. */
-.orb-arm{position:absolute;inset:0;rotate:var(--s);animation:orbTurn var(--d) linear infinite;pointer-events:none}
-.orb-arm .orb-chip{position:absolute;left:50%;top:calc(50% - var(--r));translate:-50% -50%;rotate:calc(-1 * var(--s));animation:orbBack var(--d) linear infinite;pointer-events:auto}
-.a0{--s:-20deg;--r:30%;--d:34s}
-.a2{--s:160deg;--r:30%;--d:34s}
-.a1{--s:70deg;--r:45%;--d:48s}
-.a3{--s:250deg;--r:45%;--d:48s}
+.orb-arm{position:absolute;left:50%;top:50%;width:0;height:0;rotate:var(--s);animation:orbTurn var(--d) linear infinite;pointer-events:none}
+.orb-arm .orb-chip{position:absolute;left:0;top:calc(-1 * var(--r));translate:-50% -50%;rotate:calc(-1 * var(--s));animation:orbBack var(--d) linear infinite;pointer-events:auto}
+.a0{--s:-20deg;--r:30cqi;--d:34s}
+.a2{--s:160deg;--r:30cqi;--d:34s}
+.a1{--s:70deg;--r:44cqi;--d:48s}
+.a3{--s:250deg;--r:44cqi;--d:48s}
 .a1,.a3{animation-direction:reverse}
 .a1 .orb-chip,.a3 .orb-chip{animation-direction:reverse}
 @keyframes orbTurn{to{transform:rotate(360deg)}}
@@ -517,6 +517,6 @@ details[open]>summary::after{transform:rotate(225deg)}
 .orb-use{display:block;margin-top:2px;font-size:.875rem;line-height:1.45;color:var(--ink-2);text-wrap:pretty}
 @container (max-width:40rem){
   .orb-body{grid-template-columns:minmax(0,1fr)}
-  .orb-stage{width:min(100%,290px)}
+  .orb-stage{width:min(100% - 64px,280px)}
 }
 @media (prefers-reduced-motion:reduce){.orb-arm,.orb-chip{animation:none}.orb-pause{display:none}}
