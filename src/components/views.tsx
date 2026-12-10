@@ -4,7 +4,7 @@ import { IMG } from "../data/images";
 import { smooth } from "../lib/motion";
 import { useApp, type Turn } from "../state";
 import {
-  About, AiTools, ContactForm, Education, Hero, Industries, Shaped, Skills, Tiles, Timeline, WhatIDo, Workshop
+  About, AiTools, ContactForm, Education, Hero, Hobbies, Industries, Skills, Tiles, Timeline, Workshop
 } from "./blocks";
 import { JourneyCard } from "./journey";
 import { TOPICS } from "./topics";
@@ -13,7 +13,7 @@ function Welcome() {
   return (
     <div id="welcome">
       <Hero level={1} />
-      <div className="shead"><h2>Selected work</h2></div>
+      <div className="shead"><h2>Selected work</h2><p className="slede">Three products I led from research to release, in security, public health and transplant care.</p></div>
       <Tiles level={3} />
       <div className="glance"><h3>Industries I’ve designed for</h3><Industries /></div>
     </div>
@@ -64,8 +64,9 @@ export function ChatView({ turns, focusKey, hidden }: { turns: Turn[]; focusKey:
   );
 }
 
-const Block = ({ id, title, children }: { id: string; title: string; children: ReactNode }) => (
-  <section id={`p-${id}`}><div className="shead"><h2>{title}</h2></div><div className="block">{children}</div></section>
+/* Every section opens the same way: its name, and one line on why it is there. */
+const Block = ({ id, title, lede, children }: { id: string; title: string; lede?: string; children: ReactNode }) => (
+  <section id={`p-${id}`}><div className="shead"><h2>{title}</h2>{lede && <p className="slede">{lede}</p>}</div><div className="block">{children}</div></section>
 );
 
 export function PageView({ hidden }: { hidden: boolean }) {
@@ -74,11 +75,15 @@ export function PageView({ hidden }: { hidden: boolean }) {
     <div className="col page" id="pageView" hidden={hidden}>
       <>
         <section id="p-top"><Hero level={1} /></section>
-        <Block id="work" title="Selected work"><Tiles level={3} /></Block>
-        <Block id="about" title="About me"><About /><Shaped /><h3 className="sub">What I do</h3><WhatIDo /></Block>
-        <Block id="experience" title="Experience"><JourneyCard /><Timeline /><h3 className="sub">Education</h3><Education /><h3 className="sub">Industries</h3><Industries /></Block>
-        <Block id="skills" title="Skills and tools"><AiTools /><Skills /></Block>
+        <Block id="work" title="Selected work" lede="Three products I led from research to release, in security, public health and transplant care."><Tiles level={3} /></Block>
+        <Block id="about" title="About me" lede="Who I am, the rules I hold AI features to, and the process I follow from question to release."><About /></Block>
+        <Block id="experience" title="Experience" lede="Nine roles, from my first internship in 2013 to leading design for AI products today.">
+          <JourneyCard /><Timeline />
+          <div className="facts-2"><div><h3 className="sub">Education</h3><Education /></div><div><h3 className="sub">Industries</h3><Industries /></div></div>
+        </Block>
+        <Block id="skills" title="Skills and tools" lede="The methods I use with teams, and the tools I open every day."><AiTools /><Skills /></Block>
         <Block id="workshop" title="Data storytelling workshop"><Workshop /></Block>
+        <Block id="outside" title="Outside work" lede="What I do when I’m away from the screen."><Hobbies /></Block>
         <Block id="contact" title="Contact"><ContactForm key={pageSubject} subject={pageSubject} /></Block>
       </>
     </div>

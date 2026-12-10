@@ -297,8 +297,6 @@ export function About() {
       <div className="sub-head"><h3 className="sub">How I design with AI</h3><p className="muted small">Four rules I hold every AI feature to, and what each one looks like on screen.</p></div>
       <AiShowcase />
       <ProcessLanes />
-      <div className="sub-head"><h3 className="sub">Outside work</h3><p className="muted small">What I do when I’m away from the screen.</p></div>
-      <Hobbies />
     </>
   );
 }
@@ -460,7 +458,7 @@ export function Timeline() {
 }
 
 export const Education = () => (
-  <div className="edu">{EDUCATION.map(([t, o]) => <div className="card stack" key={t}><Icon name="cap" /><strong>{t}</strong><span className="small muted">{o}</span></div>)}</div>
+  <ul className="edu">{EDUCATION.map(([t, o]) => <li key={t}><strong>{t}</strong><span>{o}</span></li>)}</ul>
 );
 
 /* ---------- AI tools in my workflow: an orbit ----------

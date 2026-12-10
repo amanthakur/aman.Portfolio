@@ -32,7 +32,11 @@
 }
 
 /* ---------- Section heading row ---------- */
-.shead{display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:.75rem;margin-bottom:1.4rem}
+/* Section head: the name, and one line on why the section is there. A hairline marks each new chapter of the page. */
+.shead{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);align-items:end;gap:10px 40px;padding-top:var(--space-l);border-top:1px solid var(--line);margin-bottom:var(--space-xl)}
+.shead h2{font-size:clamp(1.9rem,3.8cqi,2.75rem);font-weight:650;letter-spacing:-.032em;line-height:1.05}
+.slede{margin:0;max-width:30rem;justify-self:end;font-size:1rem;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
+@container (max-width:44rem){.shead{grid-template-columns:minmax(0,1fr)}.slede{justify-self:start}}
 .shead .note{color:var(--ink);font-size:min(1.8rem,8vw)}
 
 /* ---------- Work tiles ---------- */
@@ -84,17 +88,17 @@
 /* ---------- Industries and quick questions ---------- */
 .glance{display:grid;gap:1.1rem;padding:clamp(2.75rem,7vh,4rem) 0 .5rem}
 .glance h3{font-size:1rem}
-.industries{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.75rem;list-style:none;padding:0}
-@container (min-width:34rem){.industries{grid-template-columns:repeat(4,minmax(0,1fr))}}
-.industries li{display:flex;flex-direction:column;gap:.7rem;margin:0;padding:1.1rem 1rem;border-radius:20px;background:var(--surface);border:1px solid var(--line);font-size:.875rem;font-weight:600;line-height:1.35}
-.industries .i{width:1.7rem;height:1.7rem;color:var(--icon);stroke-width:1.5}
+/* Industries: a row of tags, not a wall of cards. */
+.industries{display:flex;flex-wrap:wrap;gap:8px;list-style:none;margin:0;padding:0}
+.industries li{display:inline-flex;align-items:center;gap:8px;margin:0;height:38px;padding:0 14px 0 12px;border-radius:999px;background:var(--surface);box-shadow:inset 0 0 0 1px var(--line);font-size:.875rem;font-weight:500;line-height:1}
+.industries .i{width:16px;height:16px;color:var(--ink-2)}
 .askrow{display:flex;flex-wrap:wrap;gap:.6rem}
 .askrow .chip{background:var(--surface)}
 
 /* ---------- What I do ---------- */
 .trio{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem}
 .trio>div{position:relative;padding:1.5rem 1.35rem 1.6rem;border-radius:24px;display:flex;flex-direction:column;gap:.8rem}
-.trio .y{background:var(--note-y)}.trio .l{background:var(--note-l)}.trio .s{background:var(--note-s)}
+.trio>div{background:var(--surface);box-shadow:inset 0 0 0 1px var(--line)}
 .badge{display:grid;place-items:center;width:3rem;height:3rem;border-radius:16px;background:var(--surface);color:var(--icon);box-shadow:var(--shadow)}
 .badge .i{width:1.5rem;height:1.5rem}
 
@@ -177,9 +181,14 @@ details>summary::-webkit-details-marker{display:none}
 details>summary>span{flex:1;min-width:0}
 details>summary::after{content:"";width:.5rem;height:.5rem;border-right:2px solid var(--ink-2);border-bottom:2px solid var(--ink-2);transform:rotate(45deg);margin-right:.35rem;flex:none;transition:transform .25s}
 details[open]>summary::after{transform:rotate(225deg)}
-.edu{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,14rem),1fr));gap:1rem}
-.edu .card{gap:.5rem}
-.edu .i{width:1.6rem;height:1.6rem;color:var(--icon)}
+/* Education: a plain list, one line per qualification. */
+.edu{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.edu li{display:flex;flex-direction:column;gap:2px;margin:0;padding:14px 0;border-bottom:1px solid var(--line)}
+.edu strong{font-weight:600;font-size:.9375rem}
+.edu span{font-size:.875rem;color:var(--ink-2)}
+.facts-2{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:var(--space-xl);align-items:start}
+.facts-2 .sub{margin:0 0 var(--space-m)}
+@container (max-width:44rem){.facts-2{grid-template-columns:minmax(0,1fr)}}
 
 /* ---------- Skills and tools ---------- */
 .kit{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:1rem}
@@ -430,9 +439,9 @@ details[open]>summary::after{transform:rotate(225deg)}
 .fd-group h3{display:flex;align-items:center;gap:8px;margin:0 0 12px;font:600 .8125rem/1 var(--sans);color:var(--ink-2)}
 .fd-group h3 .i{width:15px;height:15px}
 .fd-group h3 span{font:600 .6875rem/1 var(--mono);opacity:.7}
-.fd-group ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,11.5rem),1fr));gap:8px}
-@container (max-width:30rem){.fd-group ul{grid-template-columns:repeat(2,minmax(0,1fr))}.fd-group li{padding:0 12px;font-size:.875rem}.fd-results{padding:20px 14px 24px}}
-.fd-group li{margin:0;display:flex;align-items:center;gap:10px;min-height:44px;padding:0 14px;border-radius:12px;background:color-mix(in srgb,var(--ink) 3.5%,transparent);font-size:.9375rem;font-weight:500;animation:fdIn .25s var(--ease) both}
+.fd-group ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+@container (max-width:30rem){.fd-results{padding:20px 14px 24px}}
+.fd-group li{margin:0;display:inline-flex;align-items:center;gap:8px;height:38px;padding:0 14px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);font-size:.875rem;font-weight:500;animation:fdIn .25s var(--ease) both}
 .fd-group li .i{flex:none;width:16px;height:16px;color:var(--ink-2)}
 .fd-group mark{background:color-mix(in srgb,var(--accent) 26%,transparent);color:inherit;border-radius:4px;padding:0 1px}
 @keyframes fdIn{from{opacity:0;translate:0 4px}}
@@ -520,3 +529,16 @@ details[open]>summary::after{transform:rotate(225deg)}
   .orb-stage{width:min(100% - 64px,280px)}
 }
 @media (prefers-reduced-motion:reduce){.orb-arm,.orb-chip{animation:none}.orb-pause{display:none}}
+.page .facts-2 .sub{margin-top:0}
+
+/* Section arrival, driven by the scroll itself where the browser supports it: the hairline draws
+   across and the heading settles. Elsewhere the head is simply there. */
+@supports (animation-timeline:view()){
+  @media (prefers-reduced-motion:no-preference){
+    .page .shead{border-top-color:transparent;position:relative}
+    .page .shead::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line);transform-origin:left;animation:shLine linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
+    .page .shead h2,.page .shead .slede{animation:shIn linear both;animation-timeline:view();animation-range:entry 20% cover 32%}
+  }
+}
+@keyframes shLine{from{scale:0 1}to{scale:1 1}}
+@keyframes shIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
