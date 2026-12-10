@@ -9,14 +9,14 @@
   /* Spacing scale: one set of steps for every gap on the site. */
   --space-xs:8px;--space-s:12px;--space-m:16px;--space-l:24px;--space-xl:32px;--space-2xl:48px;--pad-card:clamp(20px,3.5cqi,32px);
   color-scheme:light dark;
-  /* Quiet neutrals with near-black actions and soft lavender and pink tints. */
-  --bg:#fafafa; --surface:#ffffff; --surface-2:#f0f0f0;
-  --ink:#242424; --ink-2:#5c5c5c; --line:#e6e6e6; --control-line:#8a8a8a;
-  --accent:#5b4bd6; --fill:#242424; --fill-ink:#ffffff; --accent-soft:#efebff;
-  --mint:#ffe1ef; --peri:#ebe6ff; --danger:#b3261e; --coral-ink:#a8341d;
-  --note-y:#fff4cc; --note-l:#efebff; --note-s:#ffe3ef;
+  /* Palette taken from microsoft.design: #fafafa page, #2e2e2e ink, #6a6a69 secondary text, #7f38b2 line purple, #b29df9 lavender. */
+  --bg:#fafafa; --surface:#ffffff; --surface-2:#f3f3f3;
+  --ink:#2e2e2e; --ink-2:#6a6a69; --line:#e6e6e6; --control-line:#8a8a8a;
+  --accent:#7f38b2; --fill:#2e2e2e; --fill-ink:#ffffff; --accent-soft:#f5f3fc;
+  --mint:#ffe1ef; --peri:#ece5fb; --danger:#b3261e; --coral-ink:#a8341d;
+  --note-y:#fff4cc; --note-l:#f5f3fc; --note-s:#ffe3ef;
   --glass:rgba(250,250,250,.84); --seg-on:#ffffff;
-  --icon:#242424; --side-bg:#f3f3f3; --hover:rgba(0,0,0,.05); --selected:rgba(0,0,0,.08); --fill-hover:#000000;
+  --icon:#2e2e2e; --side-bg:#f3f3f3; --hover:rgba(0,0,0,.05); --selected:rgba(0,0,0,.08); --fill-hover:#000000;
   --shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px -14px rgba(0,0,0,.12);
   --lift:0 30px 60px -30px rgba(0,0,0,.28);
   --sans:"Body","Segoe UI",Selawik,-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
@@ -29,10 +29,10 @@
 @media (prefers-color-scheme:dark){
   :root{
     --bg:#141414; --surface:#1e1e1e; --surface-2:#2a2a2a;
-    --ink:#f5f5f5; --ink-2:#b5b5b5; --line:#2e2e2e; --control-line:#7a7a7a;
-    --accent:#b6abff; --fill:#f5f5f5; --fill-ink:#141414; --accent-soft:#2a2545;
-    --mint:#3a2331; --peri:#2a2545; --danger:#ffb4ab; --coral-ink:#ff9e88;
-    --note-y:#3d3412; --note-l:#2a2545; --note-s:#3a2331;
+    --ink:#fafafa; --ink-2:#a3a3a3; --line:#2e2e2e; --control-line:#7a7a7a;
+    --accent:#b29df9; --fill:#fafafa; --fill-ink:#141414; --accent-soft:#2a2236;
+    --mint:#3a2331; --peri:#2a2236; --danger:#ffb4ab; --coral-ink:#ff9e88;
+    --note-y:#3d3412; --note-l:#2a2236; --note-s:#3a2331;
     --glass:rgba(20,20,20,.82); --seg-on:#333333;
     --icon:#f0f0f0; --side-bg:#1a1a1a; --hover:rgba(255,255,255,.06); --selected:rgba(255,255,255,.1); --fill-hover:#ffffff;
     --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -12px rgba(0,0,0,.5);

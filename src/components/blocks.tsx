@@ -165,7 +165,7 @@ function ProcessLanes() {
     const ctx = c.getContext("2d")!;
     const still = calm();
     const dark = matchMedia("(prefers-color-scheme:dark)").matches;
-    const A = dark ? "#b6abff" : "#6a52e0", B = dark ? "#f3a6cc" : "#d9609e";
+    const A = dark ? "#b29df9" : "#7f38b2", B = dark ? "#f3a6cc" : "#d9609e";
     let seed = 3;
     const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
     type P = { x: number; o: number; v: number; ph: number; ai: boolean };

@@ -159,13 +159,13 @@ export function dotField(canvas: HTMLCanvasElement, shape: string, palette: stri
 export function palette(name: string): string[] {
   const dark = matchMedia("(prefers-color-scheme:dark)").matches;
   const palettes: Record<string, string[]> = {
-    brand: dark ? ["#f5f5f5", "#b6abff", "#d3cbff", "#f3a6cc"] : ["#242424", "#5b4bd6", "#8e7cf2", "#e27ab0"],
+    brand: dark ? ["#f5f5f5", "#b29df9", "#d4c8fc", "#f3a6cc"] : ["#2e2e2e", "#7f38b2", "#b29df9", "#e27ab0"],
     /* For dots on the inverted fill: a dark card in light mode, a light card in dark mode. */
-    inverse: dark ? ["#141414", "#5b4bd6", "#8e7cf2", "#e27ab0"] : ["#ffffff", "#b6abff", "#8e7cf2", "#f3a6cc"],
+    inverse: dark ? ["#141414", "#7f38b2", "#b29df9", "#e27ab0"] : ["#ffffff", "#b29df9", "#b29df9", "#f3a6cc"],
     wo: ["#ff7a5c", "#ff8f66", "#ffc46b", "#ffffff"],
     qc: ["#ffd86b", "#ffffff", "#ffd86b", "#aebcff"],
     tm: ["#7fe3c3", "#c8fff0", "#ffffff", "#7fe3c3"],
-    hello: dark ? ["#5a4fc0", "#8e7cf2", "#c9bfff", "#f5f5f5"] : ["#1a1a1a", "#4a3fb8", "#8e7cf2", "#e27ab0"]
+    hello: dark ? ["#7f38b2", "#b29df9", "#d4c8fc", "#f5f5f5"] : ["#1a1a1a", "#6a2c97", "#b29df9", "#e27ab0"]
   };
   return palettes[name] ?? palettes.brand;
 }
