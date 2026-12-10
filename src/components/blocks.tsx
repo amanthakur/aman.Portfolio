@@ -8,25 +8,31 @@ import { brain, brainSpot, type BrainApi } from "../lib/brain";
 import { palette } from "../lib/field";
 import { calm } from "../lib/motion";
 import { useApp } from "../state";
-import { ContactBtn, Decode, DotField, Pic } from "./ui";
+import { ContactBtn, DotField, Pic } from "./ui";
 
 /* ---------- Hero ---------- */
+/* The hero reads as one statement. Each tinted phrase is a link: the company, the three fields with
+   their case studies, the work and a way to write. On first view the tints sweep in, one after another. */
 export function Hero({ level = 1 }: { level?: 1 | 2 }) {
-  const { ready, go, contact } = useApp();
+  const { ready, go, contact, openCase } = useApp();
   const H = level === 1 ? "h1" : "h2";
+  let n = 0;
+  const hl = (tone: string, label: string, act: (el: HTMLElement) => void, hint: string) => (
+    <button type="button" className={`hl hl-${tone}`} style={{ "--n": n++ } as CSSProperties} title={hint} onClick={e => act(e.currentTarget)}>{label}</button>
+  );
   return (
-    <div className="hero">
+    <div className={ready ? "hero in" : "hero"}>
       <div>
-        <p className="hi"><Pic k="avatar" /><span><b>Namaste, I’m Aman</b><span>Principal UX engineer at OneCounsel</span></span></p>
-        <H className="headline">
-          <span className="sr-only">I design AI products that show their work.</span>
-          <Decode text="I design AI products|that show their work." run={ready} />
+        <p className="hi"><Pic k="avatar" /><span><b>Namaste, I’m Aman</b><span>Product designer for AI</span></span></p>
+        <H className="statement">
+          Principal UX engineer at {hl("grey", "OneCounsel", () => go("experience"), "See my experience")}, designing AI products that show their work.
         </H>
-        <p className="lede">For more than 11 years I’ve turned dense security, health care and enterprise workflows into products people can learn and trust. Now I do the same for AI.</p>
-        <div className="row">
-          <button type="button" className="btn primary" data-ask="work" onClick={() => go("work")}><Icon name="work" />See my work</button>
-          <button type="button" className="btn ghost" onClick={() => contact("Hello from your portfolio")}><Icon name="mail" />Write to me</button>
-        </div>
+        <p className="statement">
+          Before that, 11 years on {hl("lav", "security", el => openCase("watchout", el), "Open the Watch Out case study")}, {hl("pink", "public health", el => openCase("qclear", el), "Open the Q-Clear case study")} and {hl("yel", "transplant care", el => openCase("tmlite", el), "Open the TM-Lite case study")} software people learn and trust.
+        </p>
+        <p className="statement statement-cta">
+          See {hl("lav", "the work", () => go("work"), "Go to selected work")} or {hl("yel", "write to me", () => contact("Hello from your portfolio"), "Send me a message")}.
+        </p>
       </div>
       <div className="field-wrap">
         <DotField shape="letter" tone="brand" run={ready} label="Scattered dots gather into a lowercase letter a." />
