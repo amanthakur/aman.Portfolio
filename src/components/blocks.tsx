@@ -140,139 +140,108 @@ function AiShowcase() {
   );
 }
 
-/* From question to shipped, drawn as the double diamond. Ideas flow left to right, leaving trails:
-   they spread while I explore, narrow to a direction, spread into solutions, then narrow to what ships.
-   Pink sparks among them are where AI helps. A comet walks the steps once on first view. */
-const DD = { w: 1000, h: 300, mid: 150, half: 118, x0: 20, x1: 980 };
-const QUARTERS: [number, number][] = [[20, 260], [260, 500], [500, 740], [740, 980]];
-const VERBS = ["Explore wide", "Narrow down", "Explore options", "Ship what works"];
-const spread = (x: number) => Math.max(0, 1 - Math.abs(x - (x < 500 ? 260 : 740)) / 240) * DD.half;
-const mixHex = (a: string, b: string, t: number) => {
-  const p = (h: string, i: number) => parseInt(h.slice(1 + i * 2, 3 + i * 2), 16);
-  return `rgb(${[0, 1, 2].map(i => Math.round(p(a, i) + (p(b, i) - p(a, i)) * t)).join(",")})`;
+/* From question to shipped, drawn as the double diamond. Each idea is a thread: the threads leave the
+   question together, spread while I explore, meet at one direction, spread into solutions and meet
+   again at what ships. A window glides to the step you are on and lights its threads; signal runs
+   along them. The steps play through once, each with a progress bar, until someone picks one. */
+const DD = { mid: 150, half: 112, x0: 110, xm: 500, x1: 890, w: 195 };
+const VERBS = ["Explore the problem", "Choose a direction", "Explore solutions", "Ship what works"];
+const STEP_MS = 5200;
+const THREADS = Array.from({ length: 13 }, (_, i) => -1 + i / 6);
+/* Where AI helps, one spark per step: [x, thread]. */
+const SPARKS: [number, number][] = [[205, 3], [410, 9], [590, 2], [798, 8]];
+const lensAt = (x: number) => {
+  const [a, b] = x <= DD.xm ? [DD.x0, DD.xm] : [DD.xm, DD.x1];
+  return Math.sin(Math.PI * (x - a) / (b - a)) ** .9;
 };
+const threadY = (o: number, i: number, x: number) => {
+  const s = lensAt(x);
+  return DD.mid + o * DD.half * s + Math.sin(x / 70 + i * 1.7) * 4 * s;
+};
+const THREAD_D = THREADS.map((o, i) => {
+  let d = "";
+  for (let x = DD.x0; x <= DD.x1; x += 6) d += `${d ? "L" : "M"}${x} ${threadY(o, i, x).toFixed(1)}`;
+  return d;
+});
+const sparkPath = (x: number, y: number, r: number) =>
+  `M${x} ${y - r}C${x + r * .18} ${y - r * .18} ${x + r * .18} ${y - r * .18} ${x + r} ${y}C${x + r * .18} ${y + r * .18} ${x + r * .18} ${y + r * .18} ${x} ${y + r}C${x - r * .18} ${y + r * .18} ${x - r * .18} ${y + r * .18} ${x - r} ${y}C${x - r * .18} ${y - r * .18} ${x - r * .18} ${y - r * .18} ${x} ${y - r}Z`;
 
 function ProcessLanes() {
-  const ref = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null);
+  const ref = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState(0);
-  const atRef = useRef(0);
-  const touched = useRef(false);
-  const redraw = useRef<() => void>(() => {});
-  const choose = (k: number) => { touched.current = true; setAt(k); };
+  const [seen, setSeen] = useState(false);
+  const [visible, setVisible] = useState(false);
+  const [hold, setHold] = useState(false);
+  const [manual, setManual] = useState(() => calm());
+  const [narrow, setNarrow] = useState(false);
+  const choose = (k: number) => { setManual(true); setAt(k); };
   useEffect(() => {
-    const el = ref.current, c = cv.current;
-    if (!el || !c) return;
-    const ctx = c.getContext("2d")!;
-    const still = calm();
-    const dark = matchMedia("(prefers-color-scheme:dark)").matches;
-    const A = dark ? "#b29df9" : "#7f38b2", B = dark ? "#f3a6cc" : "#d9609e";
-    let seed = 3;
-    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
-    type P = { x: number; o: number; v: number; ph: number; ai: boolean };
-    const ps: P[] = [];
-    for (let i = 0; i < 150; i++) ps.push({ x: DD.x0 + rnd() * (DD.x1 - DD.x0), o: rnd() * 2 - 1, v: 50 + rnd() * 50, ph: rnd() * 6.28, ai: false });
-    for (let i = 0; i < 16; i++) ps.push({ x: DD.x0 + rnd() * (DD.x1 - DD.x0), o: rnd() * 1.6 - .8, v: 120 + rnd() * 40, ph: rnd() * 6.28, ai: true });
-    let comet = DD.x0, raf = 0, last = 0, on = false, toured = false;
-    const size = () => {
-      const r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
-      c.width = Math.round(r.width * dpr); c.height = Math.round(r.height * dpr);
-      ctx.setTransform(dpr * r.width / DD.w, 0, 0, dpr * r.height / DD.h, 0, 0);
-    };
-    const star = (x: number, y: number, r: number) => {
-      ctx.beginPath();
-      for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, rr = i % 2 ? r * .38 : r; ctx.lineTo(x + Math.cos(a) * rr, y + Math.sin(a) * rr); }
-      ctx.closePath(); ctx.fill();
-    };
-    const draw = (t: number, fresh: boolean) => {
-      /* Fade what was drawn before, so moving dots leave short trails. */
-      if (fresh) ctx.clearRect(0, 0, DD.w, DD.h);
-      else { ctx.globalCompositeOperation = "destination-out"; ctx.globalAlpha = .28; ctx.fillRect(0, 0, DD.w, DD.h); ctx.globalCompositeOperation = "source-over"; }
-      const [qa, qb] = QUARTERS[atRef.current];
-      for (const p of ps) {
-        const y = DD.mid + p.o * spread(p.x) * .9 + Math.sin(t / 650 + p.ph) * 2.5;
-        const hot = p.x >= qa && p.x < qb;
-        const fade = Math.max(0, Math.min(1, (p.x - DD.x0) / 30, (DD.x1 - p.x) / 30));
-        const col = mixHex(A, B, (p.x - DD.x0) / (DD.x1 - DD.x0));
-        if (p.ai) { ctx.globalAlpha = fade; ctx.fillStyle = B; star(p.x, y, hot ? 7 : 5.5); }
-        else { ctx.globalAlpha = fade * (hot ? .95 : .45); ctx.fillStyle = col; ctx.beginPath(); ctx.arc(p.x, y, hot ? 3.4 : 2.4, 0, 6.283); ctx.fill(); }
-      }
-      /* The comet runs the centre line. */
-      if (!still) {
-        ctx.globalAlpha = .18; ctx.fillStyle = A; ctx.beginPath(); ctx.arc(comet, DD.mid, 16, 0, 6.283); ctx.fill();
-        ctx.globalAlpha = 1; ctx.fillStyle = dark ? "#fff" : "#2a1f6e"; ctx.beginPath(); ctx.arc(comet, DD.mid, 5, 0, 6.283); ctx.fill();
-      }
-      ctx.globalAlpha = 1;
-    };
-    const frame = (now: number) => {
-      const dt = last ? Math.min(64, now - last) / 1000 : 0;
-      last = now;
-      for (const p of ps) { p.x += p.v * dt; if (p.x > DD.x1) { p.x = DD.x0; p.o = p.ai ? Math.random() * 1.6 - .8 : Math.random() * 2 - 1; } }
-      comet += 95 * dt;
-      if (comet > DD.x1) { comet = DD.x0; toured = true; }
-      /* On the first pass the comet opens each step as it reaches it. */
-      if (!toured && !touched.current) {
-        const k = QUARTERS.findIndex(([a, b]) => comet >= a && comet < b);
-        if (k >= 0 && k !== atRef.current) setAt(k);
-      }
-      draw(now, false);
-      if (on) raf = requestAnimationFrame(frame);
-    };
-    size(); draw(0, true);
-    redraw.current = () => { if (still) draw(0, true); };
-    const ro = new ResizeObserver(() => { size(); draw(performance.now(), true); });
-    ro.observe(c);
-    const io = new IntersectionObserver(([e]) => {
-      if (e.isIntersecting) el.classList.add("in");
-      if (still) return;
-      if (e.isIntersecting && !on) { on = true; last = 0; raf = requestAnimationFrame(frame); }
-      else if (!e.isIntersecting && on) { on = false; cancelAnimationFrame(raf); }
-    }, { threshold: .25 });
+    const el = ref.current;
+    if (!el) return;
+    const io = new IntersectionObserver(([e]) => { setVisible(e.isIntersecting); if (e.isIntersecting) setSeen(true); }, { threshold: .35 });
     io.observe(el);
-    return () => { io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); };
+    /* On a narrow card the drawing is cropped to the two lenses, so it stays readable. */
+    const ro = new ResizeObserver(() => setNarrow(el.clientWidth < 560));
+    ro.observe(el);
+    return () => { io.disconnect(); ro.disconnect(); };
   }, []);
-  useEffect(() => { atRef.current = at; redraw.current(); }, [at]);
-  const [icon, , me, ai] = HOW_I_WORK[at];
+  /* After the last step the tour ends and the steps wait for a click. */
+  const next = () => { if (at >= 3) setManual(true); else setAt(at + 1); };
+  const playing = seen && visible && !hold && !manual;
+  const [icon, name, me, ai] = HOW_I_WORK[at];
   const gid = useId().replace(/:/g, "");
+  const cls = ["dd", seen && "in", manual && "manual", !playing && "paused"].filter(Boolean).join(" ");
   return (
-    <div className="dd" ref={ref} style={{ "--at": at } as CSSProperties}>
+    <div className={cls} ref={ref} style={{ "--at": at } as CSSProperties}
+      onPointerEnter={() => setHold(true)} onPointerLeave={() => setHold(false)} onFocus={() => setHold(true)} onBlur={() => setHold(false)}>
       <div className="dd-head">
         <h3>From question to shipped</h3>
-        <p>The double diamond, the way I run it. Ideas widen while I explore, narrow to one direction, widen into solutions, then narrow to what ships.</p>
+        <p>The double diamond, the way I run it. Ideas widen while I explore, meet at one direction, widen into solutions, then meet again at what ships.</p>
       </div>
       <div className="dd-steps" role="tablist" aria-label="Steps">
         {HOW_I_WORK.map(([, t], k) => (
           <button key={t} type="button" role="tab" aria-selected={k === at} tabIndex={k === at ? 0 : -1} onClick={() => choose(k)}
             onKeyDown={e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); const n = (k + d + 4) % 4; choose(n); (e.currentTarget.parentElement?.children[n] as HTMLElement)?.focus(); } }}>
+            <span className="dd-bar" aria-hidden="true">
+              {k === at ? <i key={`${at}-${manual}`} onAnimationEnd={next} style={{ animationDuration: `${STEP_MS}ms` }} /> : k < at && !manual ? <i className="full" /> : null}
+            </span>
             <span className="dd-n">0{k + 1}</span><span className="dd-t">{t}</span><span className="dd-v">{VERBS[k]}</span>
           </button>
         ))}
       </div>
       <div className="dd-art">
-        <svg viewBox={`0 0 ${DD.w} ${DD.h + 30}`} aria-hidden="true">
+        <svg viewBox={narrow ? "96 18 808 302" : "0 0 1000 320"} aria-hidden="true">
           <defs>
-            <linearGradient id={`${gid}s`} x1="0" x2="1"><stop offset="0" className="g-a" /><stop offset="1" className="g-b" /></linearGradient>
-            <linearGradient id={`${gid}f1`} x1="0" x2="1"><stop offset="0" className="g-a" stopOpacity=".16" /><stop offset="1" className="g-a" stopOpacity=".04" /></linearGradient>
-            <linearGradient id={`${gid}f2`} x1="0" x2="1"><stop offset="0" className="g-b" stopOpacity=".05" /><stop offset="1" className="g-b" stopOpacity=".16" /></linearGradient>
+            <clipPath id={`${gid}w`}><rect className="dd-slide" x={DD.x0} y="0" width={DD.w} height="320" /></clipPath>
+            <linearGradient id={`${gid}g`} x1="0" x2="1"><stop offset="0" className="g-a" /><stop offset="1" className="g-b" /></linearGradient>
           </defs>
-          <path d={`M20 150 L260 ${150 - DD.half} L500 150 L260 ${150 + DD.half}Z`} fill={`url(#${gid}f1)`} />
-          <path d={`M500 150 L740 ${150 - DD.half} L980 150 L740 ${150 + DD.half}Z`} fill={`url(#${gid}f2)`} />
-          {QUARTERS.map(([a, b], k) => {
-            const tip = k % 2 === 0 ? a : b, wide = k % 2 === 0 ? b : a;
-            return <polygon key={k} className={k === at ? "q on" : "q"} points={`${tip},150 ${wide},${150 - DD.half} ${wide},${150 + DD.half}`} onClick={() => choose(k)} />;
+          <rect className="dd-slide dd-band" x={DD.x0} y={DD.mid - DD.half - 26} width={DD.w} height={DD.half * 2 + 52} rx="22" />
+          <line className="dd-axis" x1={DD.x0} y1={DD.mid} x2={DD.x1} y2={DD.mid} />
+          <g className="dd-threads">
+            {THREAD_D.map((d, i) => <path key={i} d={d} pathLength={1} style={{ "--i": Math.abs(i - 6) } as CSSProperties} />)}
+          </g>
+          <g clipPath={`url(#${gid}w)`}>
+            <g className="dd-lit" stroke={`url(#${gid}g)`}>{THREAD_D.map((d, i) => <path key={i} d={d} />)}</g>
+            <g className="dd-flow">{THREAD_D.map((d, i) => <path key={i} d={d} style={{ animationDelay: `${-i * 370}ms` }} />)}</g>
+          </g>
+          {SPARKS.map(([x, t], k) => {
+            const y = threadY(THREADS[t], t, x);
+            return <path key={k} className={k === at ? "dd-spark on" : "dd-spark"} d={sparkPath(x, y, 9)} style={{ transformOrigin: `${x}px ${y}px` }} />;
           })}
-          <line className="dd-axis" x1="260" y1={150 - DD.half} x2="260" y2={150 + DD.half} />
-          <line className="dd-axis" x1="740" y1={150 - DD.half} x2="740" y2={150 + DD.half} />
-          <line className="dd-axis" x1="20" y1="150" x2="980" y2="150" />
-          <path className="dd-line" stroke={`url(#${gid}s)`} d={`M20 150 L260 ${150 - DD.half} L500 150 L740 ${150 - DD.half} L980 150 L740 ${150 + DD.half} L500 150 L260 ${150 + DD.half}Z`} />
-          <text className="dd-cap" x="260" y={DD.h + 22} textAnchor="middle">The problem</text>
-          <text className="dd-cap" x="740" y={DD.h + 22} textAnchor="middle">The solution</text>
+          <circle className="dd-pin" cx={DD.x0} cy={DD.mid} r="6" />
+          <circle className="dd-pin" cx={DD.xm} cy={DD.mid} r="5" />
+          <circle className="dd-pin dd-pin-end" cx={DD.x1} cy={DD.mid} r="7" />
+          {!narrow && <>
+          <text className="dd-cap dd-cap-end" x={DD.x0 - 16} y={DD.mid + 4} textAnchor="end">Question</text>
+          <text className="dd-cap dd-cap-end" x={DD.x1 + 16} y={DD.mid + 4} textAnchor="start">Shipped</text>
+          </>}
+          <text className="dd-cap" x={(DD.x0 + DD.xm) / 2} y="312" textAnchor="middle">The problem</text>
+          <text className="dd-cap" x={(DD.xm + DD.x1) / 2} y="312" textAnchor="middle">The solution</text>
+          {[0, 1, 2, 3].map(k => <rect key={k} className="dd-hit" x={DD.x0 + k * DD.w} y="0" width={DD.w} height="320" onClick={() => choose(k)} />)}
         </svg>
-        <canvas ref={cv} aria-hidden="true" />
-        <span className="dd-end dd-start" aria-hidden="true">Question</span>
-        <span className="dd-end dd-finish" aria-hidden="true">Shipped</span>
       </div>
-      <div className="dd-legend" aria-hidden="true"><span><i className="dot" />Ideas</span><span><i className="spark" />Where AI helps</span></div>
-      <div className="dd-detail" role="tabpanel" key={at} aria-label={HOW_I_WORK[at][1]}>
+      <div className="dd-legend" aria-hidden="true"><span><i className="thread" />Ideas</span><span><i className="spark" />Where AI helps</span></div>
+      <div className="dd-detail" role="tabpanel" key={at} aria-label={name}>
         <div className="dd-me"><h4><Icon name={icon} />What I do</h4><p>{me}</p></div>
         <div className="dd-ai"><h4><Icon name="spark" />Where AI helps</h4><p>{ai}</p></div>
       </div>

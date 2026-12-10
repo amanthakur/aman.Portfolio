@@ -345,7 +345,7 @@ details[open]>summary::after{transform:rotate(225deg)}
 @media (prefers-reduced-motion:reduce){.ai-show .ai-stage-art{opacity:1;translate:none;transition:none}}
 
 /* ---------- About: from question to shipped, the double diamond ---------- */
-.dd{--dd-a:#7f38b2;--dd-b:#d9609e;margin:0;padding:var(--pad-card);border-radius:28px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 24px 48px -36px rgba(70,25,110,.35)}
+.dd{--dd-a:#7f38b2;--dd-b:#d9609e;margin:0;padding:var(--pad-card);border-radius:28px;background:var(--surface);box-shadow:0 0 0 1px var(--line),0 24px 48px -36px rgba(70,25,110,.3)}
 @media (prefers-color-scheme:dark){.dd{--dd-a:#b29df9;--dd-b:#f3a6cc}}
 .dd .g-a{stop-color:var(--dd-a)}
 .dd .g-b{stop-color:var(--dd-b)}
@@ -353,58 +353,75 @@ details[open]>summary::after{transform:rotate(225deg)}
 .dd-head h3{margin:0 0 8px;font:800 clamp(1.35rem,3.6cqi,1.75rem)/1.15 var(--mono);letter-spacing:-.035em}
 .dd-head p{margin:0;font-size:.9375rem;line-height:1.55;color:var(--ink-2);text-wrap:pretty}
 
-/* The steps sit over their halves of the drawing: 2% margin, then four 24% columns. */
-.dd-steps{position:relative;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(24px,4cqi,40px) 2% 0;gap:0}
-.dd-steps button{position:relative;display:flex;flex-direction:column;align-items:center;gap:4px;padding:10px 6px 16px;border:0;border-radius:14px;background:none;color:var(--ink-2);cursor:pointer;text-align:center;transition:color .2s,background-color .2s}
-.dd-steps button::after{content:"";position:absolute;left:50%;bottom:-24px;width:2px;height:34px;margin-left:-1px;border-radius:1px;background:linear-gradient(var(--dd-a),transparent);opacity:0;scale:1 .3;transform-origin:top;transition:opacity .25s,scale .35s var(--ease)}
+/* Steps: four columns that line up with the four quarters of the drawing (11% in, 19.5% each). */
+.dd-steps{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));margin:clamp(24px,4cqi,36px) 11% 0;gap:0}
+.dd-steps button{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:5px;padding:16px 14px 12px;border:0;border-radius:0 0 14px 14px;background:none;color:var(--ink-2);cursor:pointer;text-align:left;transition:color .2s,background-color .2s}
+.dd-bar{position:absolute;left:14px;right:14px;top:0;height:2px;border-radius:2px;background:var(--line);overflow:hidden}
+.dd-bar i{position:absolute;inset:0;background:var(--ink);transform-origin:left;scale:0 1;animation:ddProg linear forwards}
+.dd-bar i.full{scale:1 1;animation:none;background:color-mix(in srgb,var(--ink) 35%,transparent)}
+.dd.paused .dd-bar i{animation-play-state:paused}
+.dd.manual .dd-bar i{animation:none;scale:1 1}
+@keyframes ddProg{to{scale:1 1}}
 .dd-steps button[aria-selected="true"]{color:var(--ink)}
-.dd-steps button[aria-selected="true"]::after{opacity:1;scale:1}
-@media (hover:hover){.dd-steps button:hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}}
+@media (hover:hover){.dd-steps button:not([aria-selected="true"]):hover{color:var(--ink);background:color-mix(in srgb,var(--ink) 4%,transparent)}}
+.dd-steps button:active{scale:.98}
 .dd-steps button:focus-visible{outline:2px solid var(--ink);outline-offset:-2px}
-.dd-n{font:700 .6875rem/1 var(--mono);color:var(--dd-a);letter-spacing:.04em}
+.dd-n{font:700 .6875rem/1 var(--mono);color:var(--ink-2);font-variant-numeric:tabular-nums;letter-spacing:.04em;transition:color .2s}
+.dd-steps button[aria-selected="true"] .dd-n{color:var(--dd-a)}
 .dd-t{font:800 clamp(.95rem,2.6cqi,1.25rem)/1.1 var(--mono);letter-spacing:-.035em}
-.dd-v{font-size:.75rem;color:var(--ink-2)}
-.dd-steps button[aria-selected="true"] .dd-t{background:linear-gradient(90deg,var(--dd-a),var(--dd-b));-webkit-background-clip:text;background-clip:text;color:transparent}
+.dd-v{font-size:.75rem;line-height:1.3;color:var(--ink-2)}
 
-.dd-art{position:relative;margin-top:-14px;aspect-ratio:1000/330}
-.dd-art svg,.dd-art canvas{position:absolute;inset:0;width:100%;display:block}
-.dd-art svg{height:100%}
-.dd-art canvas{height:calc(100% * 300 / 330);pointer-events:none}
-.dd .q{fill:transparent;cursor:pointer;transition:fill .35s var(--ease)}
-@media (hover:hover){.dd .q:hover{fill:color-mix(in srgb,var(--dd-a) 7%,transparent)}}
-.dd .q.on{fill:color-mix(in srgb,var(--dd-a) 14%,transparent)}
-.dd-line{fill:none;stroke-width:2.5;stroke-linejoin:round;pointer-events:none;stroke-dasharray:2300;stroke-dashoffset:2300;transition:stroke-dashoffset 1.8s var(--ease)}
-.dd.in .dd-line{stroke-dashoffset:0}
-.dd-axis{stroke:color-mix(in srgb,var(--ink) 12%,transparent);stroke-width:1.2;stroke-dasharray:3 7;pointer-events:none}
-.dd-cap{font:600 16px var(--mono);letter-spacing:.02em;fill:var(--ink-2);pointer-events:none}
-/* Start and finish markers at the two tips. */
-.dd-end{position:absolute;top:calc(150 / 330 * 100% - 40px);padding:5px 10px;border-radius:999px;font:700 .6875rem/1 var(--mono);white-space:nowrap;box-shadow:0 6px 16px -8px rgba(70,25,110,.4)}
-.dd-start{left:0;background:var(--bg);color:var(--ink);box-shadow:0 0 0 1px var(--line),0 6px 16px -8px rgba(70,25,110,.4)}
-.dd-finish{right:0;background:linear-gradient(90deg,var(--dd-a),var(--dd-b));color:#fff}
-.dd-legend{display:flex;gap:20px;justify-content:center;margin-top:6px;font-size:.8125rem;color:var(--ink-2)}
+/* The drawing. The window and the band glide between quarters on one curve. */
+.dd-art{margin-top:4px}
+.dd-art svg{display:block;width:100%;height:auto;overflow:visible}
+.dd-slide{transform:translateX(calc(var(--at) * 195px));transition:transform .75s cubic-bezier(.65,0,.25,1)}
+.dd-band{fill:color-mix(in srgb,var(--dd-a) 7%,transparent);stroke:color-mix(in srgb,var(--dd-a) 18%,transparent);stroke-width:1}
+.dd-axis{stroke:color-mix(in srgb,var(--ink) 14%,transparent);stroke-width:1;stroke-dasharray:2 6}
+.dd-threads path{fill:none;stroke:var(--ink);stroke-opacity:.16;stroke-width:1.1;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.6s cubic-bezier(.33,0,.15,1) calc(var(--i) * 45ms)}
+.dd.in .dd-threads path{stroke-dashoffset:0}
+.dd-lit path{fill:none;stroke-width:1.8;opacity:0;transition:opacity .6s ease .9s}
+.dd.in .dd-lit path{opacity:.95}
+.dd-flow path{fill:none;stroke:var(--dd-a);stroke-width:3.2;stroke-linecap:round;stroke-dasharray:.1 58;animation:ddFlow 2.4s linear infinite;opacity:0;transition:opacity .6s ease 1.2s}
+.dd.in .dd-flow path{opacity:.9}
+@keyframes ddFlow{to{stroke-dashoffset:-58.1}}
+.dd-spark{fill:var(--dd-b);opacity:.45;scale:.75;transition:opacity .4s,scale .5s cubic-bezier(.34,1.4,.64,1)}
+.dd-spark.on{opacity:1;scale:1.15}
+.dd-pin{fill:var(--surface);stroke:var(--ink);stroke-width:1.5}
+.dd-pin-end{fill:var(--dd-a);stroke:none}
+.dd-cap{font:600 13px var(--sans);fill:var(--ink-2)}
+.dd-cap-end{font:700 14px var(--mono);fill:var(--ink)}
+.dd-hit{fill:transparent;cursor:pointer}
+.dd-legend{display:flex;gap:20px;justify-content:center;margin-top:10px;font-size:.8125rem;color:var(--ink-2)}
 .dd-legend span{display:inline-flex;align-items:center;gap:8px}
-.dd-legend .dot{width:8px;height:8px;border-radius:50%;background:linear-gradient(90deg,var(--dd-a),var(--dd-b))}
+.dd-legend .thread{width:18px;height:2px;border-radius:2px;background:linear-gradient(90deg,var(--dd-a),var(--dd-b))}
 .dd-legend .spark{width:10px;height:10px;background:var(--dd-b);clip-path:polygon(50% 0,62% 38%,100% 50%,62% 62%,50% 100%,38% 62%,0 50%,38% 38%)}
 
-.dd-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-m);margin-top:clamp(18px,3cqi,28px);animation:ddIn .35s var(--ease) both}
-@keyframes ddIn{from{opacity:0;translate:0 6px}}
+.dd-detail{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:var(--space-m);margin-top:clamp(18px,3cqi,28px)}
+.dd-detail>div{animation:ddIn .45s cubic-bezier(.16,1,.3,1) both}
+.dd-detail>div+div{animation-delay:.06s}
+@keyframes ddIn{from{opacity:0;translate:0 8px}}
 .dd-me,.dd-ai{padding:20px 22px;border-radius:20px}
 .dd-me{background:var(--bg);box-shadow:0 0 0 1px var(--line)}
-.dd-ai{background:linear-gradient(135deg,color-mix(in srgb,var(--dd-a) 12%,var(--bg)),color-mix(in srgb,var(--dd-b) 10%,var(--bg)));box-shadow:0 0 0 1px color-mix(in srgb,var(--dd-a) 20%,transparent)}
+.dd-ai{background:color-mix(in srgb,var(--dd-a) 6%,var(--bg));box-shadow:0 0 0 1px color-mix(in srgb,var(--dd-a) 22%,transparent)}
 .dd-detail h4{display:flex;align-items:center;gap:8px;margin:0 0 8px;font:600 .8125rem/1 var(--sans);color:var(--ink-2)}
 .dd-ai h4{color:var(--dd-a)}
 .dd-detail h4 .i{width:15px;height:15px}
 .dd-detail p{margin:0;font-size:1rem;line-height:1.55;text-wrap:pretty}
 @container (max-width:40rem){
   .dd-steps{grid-template-columns:repeat(2,minmax(0,1fr));margin:20px 0 0;gap:6px}
-  .dd-steps button{box-shadow:inset 0 0 0 1px var(--line);padding:10px 6px}
-  .dd-steps button::after{display:none}
-  .dd-steps button[aria-selected="true"]{box-shadow:inset 0 0 0 2px var(--dd-a)}
-  .dd-end{display:none}
+  .dd-steps button{border-radius:14px;box-shadow:inset 0 0 0 1px var(--line);padding:16px 12px 12px}
+  .dd-steps button[aria-selected="true"]{box-shadow:inset 0 0 0 1.5px var(--ink)}
   .dd-cap{font-size:24px}
+  .dd-steps button .dd-bar{top:0;left:12px;right:12px}
   .dd-detail{grid-template-columns:minmax(0,1fr)}
 }
-@media (prefers-reduced-motion:reduce){.dd-line{transition:none;stroke-dashoffset:0}.dd-detail{animation:none}.dd-steps button::after{transition:none}}
+@media (prefers-reduced-motion:reduce){
+  .dd-slide,.dd-spark{transition:none}
+  .dd-threads path{transition:none;stroke-dashoffset:0}
+  .dd-lit path,.dd-flow path{transition:none}
+  .dd-flow path{animation:none;opacity:0}
+  .dd-detail>div{animation:none}
+}
 
 /* ---------- Answers built from the data ---------- */
 .facts{list-style:none;padding:0;display:grid;gap:0;border-top:1px solid var(--line)}
