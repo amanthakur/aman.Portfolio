@@ -11,27 +11,36 @@ import { useApp } from "../state";
 import { ContactBtn, DotField, Pic } from "./ui";
 
 /* ---------- Hero ---------- */
-/* The hero reads as one statement. Each tinted phrase is a link: the company, the three fields with
-   their case studies, the work and a way to write. On first view the tints sweep in, one after another. */
+/* The hero reads as one statement. Each tinted phrase is a link: how I lead, build and ship, the company,
+   the rules I hold AI to, the work and a way to write. On first view the tints sweep in, one after another. */
 export function Hero({ level = 1 }: { level?: 1 | 2 }) {
-  const { ready, go, contact, openCase } = useApp();
+  const { ready, go, contact } = useApp();
   const H = level === 1 ? "h1" : "h2";
   let n = 0;
+  /* In the full page this scrolls to the four AI rules; in chat it asks about my approach. */
+  const toRules = () => {
+    const el = document.querySelector(".page .ai-show");
+    if (el) el.scrollIntoView({ behavior: calm() ? "auto" : "smooth", block: "start" });
+    else go("approach");
+  };
   const hl = (tone: string, label: string, act: (el: HTMLElement) => void, hint: string) => (
-    <button type="button" className={`hl hl-${tone}`} style={{ "--n": n++ } as CSSProperties} title={hint} onClick={e => act(e.currentTarget)}>{label}</button>
+    /* A link, not a button, so a long phrase wraps inside the line like text. */
+    <a href="#" role="button" className={`hl hl-${tone}`} style={{ "--n": n++ } as CSSProperties} title={hint}
+      onClick={e => { e.preventDefault(); act(e.currentTarget); }}
+      onKeyDown={e => { if (e.key === " ") { e.preventDefault(); act(e.currentTarget); } }}>{label}</a>
   );
   return (
     <div className={ready ? "hero in" : "hero"}>
       <div>
         <p className="hi"><Pic k="avatar" /><span><b>Namaste, I’m Aman</b><span>Product designer for AI</span></span></p>
         <H className="statement">
-          Principal UX engineer at {hl("grey", "OneCounsel", () => go("experience"), "See my experience")}, designing AI products that show their work.
+          AI-native product designer. I {hl("grey", "lead the team", () => go("about"), "How I lead and work")}, {hl("lav", "build the system", () => go("skills"), "Skills and tools")} and {hl("pink", "ship the product", () => go("work"), "Go to selected work")}, end to end.
         </H>
         <p className="statement">
-          Before that, 11 years on {hl("lav", "security", el => openCase("watchout", el), "Open the Watch Out case study")}, {hl("pink", "public health", el => openCase("qclear", el), "Open the Q-Clear case study")} and {hl("yel", "transplant care", el => openCase("tmlite", el), "Open the TM-Lite case study")} software people learn and trust.
+          Software is learning to think with people. At {hl("yel", "OneCounsel", () => go("experience"), "See my experience")} I design the part they touch, where every answer {hl("lav", "shows its source, how sure it is and how to undo it", () => toRules(), "The rules I hold AI features to")}.
         </p>
         <p className="statement statement-cta">
-          See {hl("lav", "the work", () => go("work"), "Go to selected work")} or {hl("yel", "write to me", () => contact("Hello from your portfolio"), "Send me a message")}.
+          See {hl("pink", "the work", () => go("work"), "Go to selected work")} or {hl("yel", "write to me", () => contact("Hello from your portfolio"), "Send me a message")} about what you’re building next.
         </p>
       </div>
       <div className="field-wrap">

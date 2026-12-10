@@ -569,7 +569,7 @@ details[open]>summary::after{transform:rotate(225deg)}
 /* ---------- Hero statement: one sentence with tinted, clickable phrases ---------- */
 .hero{--hl-grey:#e8e8e8;--hl-lav:#e4d9fb;--hl-pink:#fbdbe9;--hl-yel:#fff0b3}
 @media (prefers-color-scheme:dark){.hero{--hl-grey:#353535;--hl-lav:#3d3160;--hl-pink:#4d2a3c;--hl-yel:#4a3f14}}
-.hero .statement{margin:0;max-width:34ch;font:500 clamp(1.45rem,3.3cqi,2.45rem)/1.42 var(--mono);letter-spacing:-.04em;color:var(--ink);text-wrap:pretty}
+.hero .statement{margin:0;max-width:36ch;font:500 clamp(1.35rem,3cqi,2.2rem)/1.45 var(--mono);letter-spacing:-.04em;color:var(--ink);text-wrap:pretty}
 .hero .statement+.statement{margin-top:1em}
 .hero .statement-cta{color:var(--ink-2)}
 .hl{display:inline;margin:0;padding:0 .14em;border:0;border-radius:2px;font:inherit;letter-spacing:inherit;color:var(--ink);cursor:pointer;
