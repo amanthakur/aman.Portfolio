@@ -73,6 +73,7 @@ export const SKILLS = [
   ["pen", "Design", ["AI product design", "Product design", "Interaction design", "Prototyping", "Wireframing", "Design systems", "Design tokens", "Gamification"]],
   ["search", "Research and structure", ["User interviews", "Surveys", "Contextual inquiry", "Competitive analysis", "Usability testing", "Affinity mapping", "Information architecture", "UX metrics map"]],
   ["code", "Code", ["HTML5", "CSS3", "JavaScript", "React"]],
+  ["spark", "AI tools", ["Claude", "Codex", "Cursor", "Grok"]],
   ["users", "Working together", ["Agile", "Waterfall", "Rapid prototyping", "Miro", "Notion", "Slack", "Jira", "GitHub"]]
 ] as const;
 export const TOOLS = [
@@ -81,6 +82,13 @@ export const TOOLS = [
   ["eye", "Hotjar"], ["doc", "Notion"], ["chat", "Slack"], ["rows", "Jira"]
 ] as const;
 /* About: principles for designing with AI. The last item names the small drawn example. */
+/* AI tools in my workflow, shown in the orbit on Skills. [icon, name, made by, what I use it for] */
+export const AI_TOOLS = [
+  ["chat", "Claude", "Anthropic", "Thinking through problems, writing and reviewing work."],
+  ["code", "Codex", "OpenAI", "Turning designs and specs into working code."],
+  ["pointer", "Cursor", "Anysphere", "My code editor for building prototypes and components."],
+  ["bolt", "Grok", "xAI", "Quick research and a second opinion."]
+] as const;
 export const AI_RULES = [
   ["link", "Show the source", "Every answer points to where it came from, so people can check it in one click.", "source"],
   ["alert", "Design for being wrong", "Confidence is visible, weak answers are flagged, and there is always a manual path.", "confidence"],

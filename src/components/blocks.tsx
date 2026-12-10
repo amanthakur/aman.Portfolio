@@ -1,7 +1,7 @@
 /* The building blocks shared by chat answers and the full page. */
 import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import {
-  AI_RULES, CONFIG, EDUCATION, HOBBIES, HOW_I_WORK, INDUSTRIES, ORGS, PROJECTS, ROLES, SKILLS, TOOLS, WHAT_I_DO, WORKSHOP_GAINS
+  AI_RULES, AI_TOOLS, CONFIG, EDUCATION, HOBBIES, HOW_I_WORK, INDUSTRIES, ORGS, PROJECTS, ROLES, SKILLS, TOOLS, WHAT_I_DO, WORKSHOP_GAINS
 } from "../data/content";
 import { Icon, type IconName } from "../lib/icons";
 import { brain, brainSpot, type BrainApi } from "../lib/brain";
@@ -462,6 +462,44 @@ export function Timeline() {
 export const Education = () => (
   <div className="edu">{EDUCATION.map(([t, o]) => <div className="card stack" key={t}><Icon name="cap" /><strong>{t}</strong><span className="small muted">{o}</span></div>)}</div>
 );
+
+/* ---------- AI tools in my workflow: an orbit ----------
+   Four tools circle me on two rings. Point at one, here or in the list, to bring it forward.
+   The rings pause on hover, with the button, and for anyone who prefers less motion. */
+export function AiTools() {
+  const [hot, setHot] = useState(-1);
+  const [paused, setPaused] = useState(false);
+  return (
+    <div className={`orb${paused ? " paused" : ""}${hot >= 0 ? " has-hot" : ""}`}>
+      <div className="orb-head">
+        <div><h3>AI tools in my workflow</h3><p>What I reach for, and what for.</p></div>
+        <button type="button" className="orb-pause" aria-pressed={paused} onClick={() => setPaused(p => !p)}>
+          <Icon name={paused ? "play" : "pause"} /><span>{paused ? "Play" : "Pause"}</span>
+        </button>
+      </div>
+      <div className="orb-body">
+        <div className="orb-stage" aria-hidden="true">
+          <span className="orb-ring r1" /><span className="orb-ring r2" />
+          <span className="orb-core"><Pic k="portrait" alt="" /></span>
+          {AI_TOOLS.map(([ic, name], k) => (
+            <span key={name} className={`orb-arm a${k}${hot === k ? " hot" : ""}`}>
+              <span className="orb-chip" onMouseEnter={() => setHot(k)} onMouseLeave={() => setHot(-1)}><Icon name={ic} />{name}</span>
+            </span>
+          ))}
+        </div>
+        <ul className="orb-list">
+          {AI_TOOLS.map(([ic, name, by, use], k) => (
+            <li key={name} className={hot === k ? "hot" : undefined} onMouseEnter={() => setHot(k)} onMouseLeave={() => setHot(-1)}
+              tabIndex={0} onFocus={() => setHot(k)} onBlur={() => setHot(-1)}>
+              <span className="orb-ic"><Icon name={ic} /></span>
+              <span><strong>{name}</strong><span className="orb-by">{by}</span><span className="orb-use">{use}</span></span>
+            </li>
+          ))}
+        </ul>
+      </div>
+    </div>
+  );
+}
 
 /* ---------- Skills and tools: a finder ----------
    Type to filter, or pick a group. Matching letters are marked. Something I don't list gets an honest answer. */

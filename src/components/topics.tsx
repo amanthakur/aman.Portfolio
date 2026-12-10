@@ -8,7 +8,7 @@ import { orgsIn, toolByName } from "../lib/answer";
 import { Icon } from "../lib/icons";
 import type { TopicOpts } from "../state";
 import {
-  About, ContactForm, Education, Hobbies, Industries, Shaped, Skills, Tiles, Timeline, WhatIDo, Workshop
+  About, AiTools, ContactForm, Education, Hobbies, Industries, Shaped, Skills, Tiles, Timeline, WhatIDo, Workshop
 } from "./blocks";
 import { JourneyCard } from "./journey";
 import { AskBtn, ContactBtn, ResumeBtn } from "./ui";
@@ -60,7 +60,7 @@ export const TOPICS: Record<string, Topic> = {
   education: { q: "Where did you study?", next: ["experience", "skills"],
     render: () => <><h2>Education and certificates</h2><Education /></> },
   skills: { q: "What are your skills and tools?", next: ["work", "experience", "workshop"],
-    render: () => <><h2>Skills and tools</h2><Skills /></> },
+    render: () => <><h2>Skills and tools</h2><AiTools /><Skills /></> },
   workshop: { q: "Tell me about your workshop", next: ["contact", "about", "work"],
     render: () => <><h2>Data storytelling workshop</h2><Workshop /></> },
   why: { q: "Why should we consider you?", next: ["shaped", "experience", "contact"],
@@ -135,7 +135,7 @@ function ToolAnswer({ name }: { name: string }) {
   const group = SKILLS.find(([, g]) => g === t?.group);
   return <>
     <h2>Yes, {name}</h2>
-    <p>{t?.group === "Tools" ? `${name} is one of the tools I use every week.` : `${name} is part of my ${t?.group.toLowerCase()} work.`}</p>
+    <p>{t?.group === "Tools" ? `${name} is one of the tools I use every week.` : t?.group === "AI tools" ? `${name} is one of the AI tools in my daily workflow.` : `${name} is part of my ${t?.group.toLowerCase()} work.`}</p>
     {group && <div className="kit"><div className="card"><h3><span className="badge"><Icon name={group[0]} /></span>{group[1]}</h3><ul className="tags">{group[2].map(x => <li key={x} className={x === name ? "hit" : undefined}>{x}</li>)}</ul></div></div>}
     <div className="row"><AskBtn id="skills" text="All skills and tools" icon="sliders" /><AskBtn id="work" text="See it in the work" icon="work" /></div>
   </>;

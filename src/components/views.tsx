@@ -4,7 +4,7 @@ import { IMG } from "../data/images";
 import { smooth } from "../lib/motion";
 import { useApp, type Turn } from "../state";
 import {
-  About, ContactForm, Education, Hero, Industries, Shaped, Skills, Tiles, Timeline, WhatIDo, Workshop
+  About, AiTools, ContactForm, Education, Hero, Industries, Shaped, Skills, Tiles, Timeline, WhatIDo, Workshop
 } from "./blocks";
 import { JourneyCard } from "./journey";
 import { TOPICS } from "./topics";
@@ -77,7 +77,7 @@ export function PageView({ hidden }: { hidden: boolean }) {
         <Block id="work" title="Selected work"><Tiles level={3} /></Block>
         <Block id="about" title="About me"><About /><Shaped /><h3 className="sub">What I do</h3><WhatIDo /></Block>
         <Block id="experience" title="Experience"><JourneyCard /><Timeline /><h3 className="sub">Education</h3><Education /><h3 className="sub">Industries</h3><Industries /></Block>
-        <Block id="skills" title="Skills and tools"><Skills /></Block>
+        <Block id="skills" title="Skills and tools"><AiTools /><Skills /></Block>
         <Block id="workshop" title="Data storytelling workshop"><Workshop /></Block>
         <Block id="contact" title="Contact"><ContactForm key={pageSubject} subject={pageSubject} /></Block>
       </>

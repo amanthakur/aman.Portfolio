@@ -60,6 +60,7 @@ const TOOL_ALIASES: Record<string, string[]> = {
   "React": ["react", "reactjs", "react js"], "JavaScript": ["javascript", "js"], "HTML5": ["html", "html5"], "CSS3": ["css", "css3"],
   "VS Code": ["vs code", "vscode", "visual studio code"], "Adobe XD": ["adobe xd", "xd"], "Figma AI": ["figma ai"],
   "Photoshop": ["photoshop"], "Illustrator": ["illustrator"], "After Effects": ["after effects"], "GitHub": ["github", "git"],
+  "Claude": ["claude", "claude code", "anthropic"], "Codex": ["codex", "openai codex"], "Cursor": ["cursor", "cursor ai", "cursor editor"], "Grok": ["grok", "xai"],
   "Design systems": ["design system", "design systems", "component library", "component libraries"], "Design tokens": ["design tokens", "tokens"],
   "Usability testing": ["usability testing", "usability test", "usability tests", "user testing"], "User interviews": ["user interviews", "interviews"],
   "Prototyping": ["prototyping", "prototype", "prototypes"], "Wireframing": ["wireframing", "wireframe", "wireframes"],

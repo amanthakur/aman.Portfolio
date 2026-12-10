@@ -1,6 +1,7 @@
 /* One icon family: 24px grid, round ends, stroke set in CSS. Drawn for this portfolio.
    Brand marks for Aman's own profiles come from Bootstrap Icons (MIT licence), filled on a 16-unit grid. */
 const ICONS: Record<string, string> = {
+  pointer: '<path d="M6 3.5l12.5 7.2-5.6 1.6 3.4 6.2-2.6 1.4-3.4-6.2-4.3 3.9z"/>',
   coffee: '<path d="M4.5 9.5h11v5a5 5 0 01-5 5h-1a5 5 0 01-5-5z"/><path d="M15.5 11h1.5a2.5 2.5 0 010 5h-1.8"/><path d="M8 3.5c-.8 1 .8 2-.1 3M11.5 3.5c-.8 1 .8 2-.1 3"/>',
   globe: '<circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17"/><path d="M12 3.5c2.4 2.4 3.6 5.2 3.6 8.5s-1.2 6.1-3.6 8.5c-2.4-2.4-3.6-5.2-3.6-8.5s1.2-6.1 3.6-8.5z"/>',
   dumbbell: '<path d="M8.5 12h7"/><rect x="4.5" y="7.5" width="4" height="9" rx="1.5"/><rect x="15.5" y="7.5" width="4" height="9" rx="1.5"/><path d="M2.5 10v4M21.5 10v4"/>',
