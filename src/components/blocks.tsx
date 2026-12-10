@@ -140,41 +140,117 @@ function AiShowcase() {
   );
 }
 
-/* From question to shipped: a board with two lanes. I lead each step on the top lane; AI runs
-   alongside on the lane below, tied to the same step by a thread. The lanes draw in once. */
+/* From question to shipped, drawn as the double diamond. Ideas flow left to right: they spread out
+   while I explore, narrow to a direction, spread again into solutions, then narrow to what ships.
+   Pink diamonds among them are where AI helps. Pick a step to read what I do there. */
+const DD = { w: 1000, h: 300, mid: 150, half: 118, x0: 20, x1: 980 };
+const QUARTERS: [number, number][] = [[20, 260], [260, 500], [500, 740], [740, 980]];
+const spread = (x: number) => {
+  const c = x < 500 ? 260 : 740;
+  return Math.max(0, 1 - Math.abs(x - c) / 240) * DD.half;
+};
+
 function ProcessLanes() {
-  const ref = useRef<HTMLDivElement>(null);
-  const [seen, setSeen] = useState(false);
+  const ref = useRef<HTMLDivElement>(null), cv = useRef<HTMLCanvasElement>(null);
+  const [at, setAt] = useState(0);
+  const atRef = useRef(0);
+  const redraw = useRef<() => void>(() => {});
   useEffect(() => {
-    const el = ref.current;
-    if (!el) return;
-    const io = new IntersectionObserver(([e]) => { if (e.isIntersecting) { setSeen(true); io.disconnect(); } }, { threshold: .3 });
+    const el = ref.current, c = cv.current;
+    if (!el || !c) return;
+    const ctx = c.getContext("2d")!;
+    const still = calm();
+    const [, accent, soft, pink] = palette("brand");
+    let seed = 3;
+    const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+    type P = { x: number; o: number; v: number; ph: number; ai: boolean };
+    const ps: P[] = [];
+    for (let i = 0; i < 90; i++) ps.push({ x: DD.x0 + rnd() * (DD.x1 - DD.x0), o: rnd() * 2 - 1, v: 55 + rnd() * 45, ph: rnd() * 6.28, ai: false });
+    for (let i = 0; i < 14; i++) ps.push({ x: DD.x0 + rnd() * (DD.x1 - DD.x0), o: rnd() * 1.6 - .8, v: 110 + rnd() * 40, ph: rnd() * 6.28, ai: true });
+    let W = 0, H = 0, raf = 0, last = 0, on = false;
+    const size = () => {
+      const r = c.getBoundingClientRect(), dpr = Math.min(2, devicePixelRatio || 1);
+      W = r.width; H = r.height; c.width = Math.round(W * dpr); c.height = Math.round(H * dpr);
+      ctx.setTransform(dpr * W / DD.w, 0, 0, dpr * H / DD.h, 0, 0);
+    };
+    const draw = (t: number) => {
+      ctx.clearRect(0, 0, DD.w, DD.h);
+      const [qa, qb] = QUARTERS[atRef.current];
+      for (const p of ps) {
+        const y = DD.mid + p.o * spread(p.x) * .9 + Math.sin(t / 700 + p.ph) * 3;
+        const hot = p.x >= qa && p.x < qb;
+        const fade = Math.min(1, (p.x - DD.x0) / 30, (DD.x1 - p.x) / 30);
+        if (p.ai) {
+          ctx.globalAlpha = fade * (hot ? 1 : .75); ctx.fillStyle = pink;
+          ctx.save(); ctx.translate(p.x, y); ctx.rotate(Math.PI / 4); ctx.fillRect(-4, -4, 8, 8); ctx.restore();
+        } else {
+          ctx.globalAlpha = fade * (hot ? .95 : .4); ctx.fillStyle = hot ? accent : soft;
+          ctx.beginPath(); ctx.arc(p.x, y, hot ? 4.2 : 3.2, 0, 6.283); ctx.fill();
+        }
+      }
+      ctx.globalAlpha = 1;
+    };
+    const frame = (now: number) => {
+      const dt = last ? Math.min(64, now - last) / 1000 : 0;
+      last = now;
+      for (const p of ps) { p.x += p.v * dt; if (p.x > DD.x1) { p.x = DD.x0; p.o = p.ai ? Math.random() * 1.6 - .8 : Math.random() * 2 - 1; } }
+      draw(now);
+      if (on) raf = requestAnimationFrame(frame);
+    };
+    size(); draw(0);
+    redraw.current = () => draw(performance.now());
+    const ro = new ResizeObserver(() => { size(); draw(performance.now()); });
+    ro.observe(c);
+    const io = new IntersectionObserver(([e]) => {
+      el.classList.toggle("in", e.isIntersecting || el.classList.contains("in"));
+      if (still) return;
+      if (e.isIntersecting && !on) { on = true; last = 0; raf = requestAnimationFrame(frame); }
+      else if (!e.isIntersecting && on) { on = false; cancelAnimationFrame(raf); }
+    }, { threshold: .2 });
     io.observe(el);
-    return () => io.disconnect();
+    return () => { io.disconnect(); ro.disconnect(); cancelAnimationFrame(raf); };
   }, []);
+  /* The drawing reads the chosen step on every frame; with motion off it is redrawn once. */
+  useEffect(() => { atRef.current = at; redraw.current(); }, [at]);
+  const [icon, name, me, ai] = HOW_I_WORK[at];
   return (
-    <div className={seen ? "pl in" : "pl"} ref={ref}>
-      <div className="pl-head">
+    <div className="dd" ref={ref}>
+      <div className="dd-head">
         <h3>From question to shipped</h3>
-        <p>What I do at each step, and where AI speeds it up.</p>
+        <p>The double diamond, the way I run it: explore wide, narrow to a direction, explore solutions, then ship what works.</p>
       </div>
-      <div className="pl-board">
-        <span className="pl-lab pl-lab-me" aria-hidden="true">Me</span>
-        <span className="pl-lab pl-lab-ai" aria-hidden="true"><Icon name="spark" />AI</span>
-        <span className="pl-rail pl-rail-me" aria-hidden="true" />
-        <span className="pl-rail pl-rail-ai" aria-hidden="true" />
-        <ol>
-          {HOW_I_WORK.map(([i, t, d, ai], n) => (
-            <li key={t} style={{ "--c": n + 2, "--n": n } as CSSProperties}>
-              <h4 className="pl-name"><Icon name={i} />{t}</h4>
-              <span className="pl-node" aria-hidden="true" />
-              <p className="pl-me"><span className="sr-only">What I do: </span>{d}</p>
-              <span className="pl-thread" aria-hidden="true" />
-              <span className="pl-spark" aria-hidden="true" />
-              <p className="pl-ai"><span className="sr-only">Where AI helps: </span>{ai}</p>
-            </li>
-          ))}
-        </ol>
+      <div className="dd-art">
+        <svg viewBox={`0 0 ${DD.w} ${DD.h + 18}`} aria-hidden="true">
+          {QUARTERS.map(([a, b], k) => {
+            const tip = k % 2 === 0 ? a : b, wide = k % 2 === 0 ? b : a;
+            return <polygon key={k} className={k === at ? "q on" : "q"} points={`${tip},${DD.mid} ${wide},${DD.mid - DD.half} ${wide},${DD.mid + DD.half}`} onClick={() => setAt(k)} />;
+          })}
+          <polygon className="dd-line" points={`20,150 260,${150 - DD.half} 500,150 260,${150 + DD.half}`} />
+          <polygon className="dd-line" points={`500,150 740,${150 - DD.half} 980,150 740,${150 + DD.half}`} />
+          <line className="dd-axis" x1="260" y1={150 - DD.half} x2="260" y2={150 + DD.half} />
+          <line className="dd-axis" x1="740" y1={150 - DD.half} x2="740" y2={150 + DD.half} />
+          {HOW_I_WORK.map(([, t], k) => {
+            const [a, b] = QUARTERS[k];
+            return <text key={t} className={k === at ? "dd-name on" : "dd-name"} x={(a + b) / 2 + (k % 2 ? -18 : 18)} y={DD.mid + 6} textAnchor="middle">{t}</text>;
+          })}
+          <text className="dd-cap" x="260" y={DD.h + 12} textAnchor="middle">The problem</text>
+          <text className="dd-cap" x="740" y={DD.h + 12} textAnchor="middle">The solution</text>
+        </svg>
+        <canvas ref={cv} aria-hidden="true" />
+      </div>
+      <div className="dd-legend" aria-hidden="true"><span><i className="dot" />Ideas</span><span><i className="dia" />Where AI helps</span></div>
+      <div className="dd-steps" role="tablist" aria-label="Steps">
+        {HOW_I_WORK.map(([i, t], k) => (
+          <button key={t} type="button" role="tab" aria-selected={k === at} onClick={() => setAt(k)}
+            onKeyDown={e => { const d = e.key === "ArrowRight" ? 1 : e.key === "ArrowLeft" ? -1 : 0; if (d) { e.preventDefault(); const n = (k + d + 4) % 4; setAt(n); (e.currentTarget.parentElement?.children[n] as HTMLElement)?.focus(); } }}
+            tabIndex={k === at ? 0 : -1}>
+            <span className="dd-n">{k + 1}</span><Icon name={i} />{t}
+          </button>
+        ))}
+      </div>
+      <div className="dd-detail" role="tabpanel" key={at} aria-label={name}>
+        <div className="dd-me"><h4><Icon name={icon} />What I do</h4><p>{me}</p></div>
+        <div className="dd-ai"><h4><Icon name="spark" />Where AI helps</h4><p>{ai}</p></div>
       </div>
     </div>
   );
