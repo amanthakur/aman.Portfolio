@@ -3,7 +3,7 @@ import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent,
 import {
   AI_RULES, CONFIG, EDUCATION, HOW_I_WORK, INDUSTRIES, ORGS, PROJECTS, ROLES, SKILLS, TOOLS, WHAT_I_DO, WORKSHOP_GAINS
 } from "../data/content";
-import { Icon } from "../lib/icons";
+import { Icon, type IconName } from "../lib/icons";
 import { useApp } from "../state";
 import { ContactBtn, Decode, DotField, Pic } from "./ui";
 
@@ -286,32 +286,71 @@ export const Education = () => (
   <div className="edu">{EDUCATION.map(([t, o]) => <div className="card stack" key={t}><Icon name="cap" /><strong>{t}</strong><span className="small muted">{o}</span></div>)}</div>
 );
 
-/* ---------- Skills ---------- */
-function Marquee() {
-  const [paused, setPaused] = useState(false);
-  const set = (hidden: boolean) => (
-    <ul aria-label={hidden ? undefined : "Tools I use"} aria-hidden={hidden || undefined}>
-      {TOOLS.map(([i, t]) => <li key={t}><Icon name={i} />{t}</li>)}
-    </ul>
-  );
+/* ---------- Skills and tools: a finder ----------
+   Type to filter, or pick a group. Matching letters are marked. Something I don't list gets an honest answer. */
+type Skill = { name: string; icon: IconName; group: string };
+const SKILL_GROUPS: { key: string; label: string; icon: IconName; items: Skill[] }[] = (() => {
+  const listed = new Set<string>(SKILLS.flatMap(([, , items]) => items.map(x => x.toLowerCase())));
+  const groups: { key: string; label: string; icon: IconName; items: Skill[] }[] = SKILLS.map(([icon, label, items]) => ({
+    key: label, label: label === "Research and structure" ? "Research" : label === "Working together" ? "Teamwork" : label, icon: icon as IconName,
+    items: items.map(name => ({ name, icon: icon as IconName, group: label }))
+  }));
+  groups.push({ key: "Tools", label: "Tools", icon: "sliders", items: TOOLS.filter(([, t]) => !listed.has(t.toLowerCase())).map(([icon, name]) => ({ name, icon: icon as IconName, group: "Tools" })) });
+  return groups;
+})();
+const SKILL_COUNT = SKILL_GROUPS.reduce((n, g) => n + g.items.length, 0);
+
+function Marked({ text, q }: { text: string; q: string }) {
+  const i = q ? text.toLowerCase().indexOf(q.toLowerCase()) : -1;
+  if (i < 0) return <>{text}</>;
+  return <>{text.slice(0, i)}<mark>{text.slice(i, i + q.length)}</mark>{text.slice(i + q.length)}</>;
+}
+
+export function Skills() {
+  const [q, setQ] = useState("");
+  const [only, setOnly] = useState("all");
+  const input = useRef<HTMLInputElement>(null);
+  const id = useId();
+  const term = q.trim();
+  const shown = SKILL_GROUPS
+    .filter(g => only === "all" || g.key === only)
+    .map(g => ({ ...g, items: g.items.filter(x => !term || x.name.toLowerCase().includes(term.toLowerCase())) }))
+    .filter(g => g.items.length);
+  const total = shown.reduce((n, g) => n + g.items.length, 0);
   return (
-    <div className={paused ? "stack paused" : "stack"}>
-      <div className="marquee"><div className="track">{set(false)}{set(true)}</div></div>
-      <button type="button" className="motion-toggle" data-motion aria-pressed={paused} onClick={() => setPaused(p => !p)}>
-        <Icon name={paused ? "play" : "pause"} /><span>{paused ? "Play" : "Pause"} scrolling</span>
-      </button>
+    <div className="finder">
+      <div className="fd-search">
+        <Icon name="search" />
+        <label htmlFor={`${id}q`} className="sr-only">Search skills and tools</label>
+        <input id={`${id}q`} ref={input} type="search" value={q} onChange={e => setQ(e.target.value)} placeholder={`Search ${SKILL_COUNT} skills and tools`}
+          autoComplete="off" spellCheck={false} onKeyDown={e => { if (e.key === "Escape" && q) { e.preventDefault(); setQ(""); } }} />
+        {q && <button type="button" className="fd-clear" onClick={() => { setQ(""); input.current?.focus(); }} aria-label="Clear search"><Icon name="close" /></button>}
+      </div>
+      <div className="fd-filters" role="group" aria-label="Show">
+        {[{ key: "all", label: "All", n: SKILL_COUNT }, ...SKILL_GROUPS.map(g => ({ key: g.key, label: g.label, n: g.items.length }))].map(f => (
+          <button key={f.key} type="button" aria-pressed={only === f.key} onClick={() => setOnly(f.key)}>{f.label}<span>{f.n}</span></button>
+        ))}
+      </div>
+      <p className="sr-only" aria-live="polite">{term ? `${total} result${total === 1 ? "" : "s"}` : ""}</p>
+      <div className="fd-results">
+        {shown.map(g => (
+          <section key={g.key} className="fd-group">
+            <h3><Icon name={g.icon} />{g.key}<span>{g.items.length}</span></h3>
+            <ul>{g.items.map(x => (
+              <li key={x.name}>{g.key === "Tools" && <Icon name={x.icon} />}<span><Marked text={x.name} q={term} /></span></li>
+            ))}</ul>
+          </section>
+        ))}
+        {!total && (
+          <div className="fd-empty">
+            <p><strong>“{term}” isn’t on my list.</strong> I may still have used it, so ask me.</p>
+            <ContactBtn subject={`A question about ${term}`} text="Ask me about it" message={`Do you have experience with ${term}?`} />
+          </div>
+        )}
+      </div>
     </div>
   );
 }
-
-export const Skills = () => (
-  <>
-    <div className="kit">{SKILLS.map(([ic, g, a]) => (
-      <div className="card" key={g}><h3><span className="badge"><Icon name={ic} /></span>{g}</h3><ul className="tags">{a.map(x => <li key={x}>{x}</li>)}</ul></div>
-    ))}</div>
-    <Marquee />
-  </>
-);
 
 /* ---------- Workshop ---------- */
 /* A clearly fictional data set that shows what the workshop teaches. */
