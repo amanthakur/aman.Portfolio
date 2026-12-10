@@ -6,7 +6,7 @@
 .j-card{--ink2:color-mix(in srgb,var(--fill-ink) 72%,transparent);position:relative;isolation:isolate;overflow:hidden;margin:0;padding:var(--pad-card) var(--pad-card) 18px;border-radius:28px;color:var(--fill-ink);
   background:radial-gradient(55% 75% at 78% 50%,color-mix(in srgb,var(--accent) 20%,transparent),transparent 72%),var(--fill)}
 .j-card-head{display:flex;flex-wrap:wrap;align-items:flex-start;justify-content:space-between;gap:14px 24px}
-.j-card h3{margin:0 0 6px;font:650 1.3rem/1.2 var(--sans);letter-spacing:-.02em;color:inherit}
+.j-card h3{margin:0 0 6px;font:400 1.45rem/1.2 var(--serif);letter-spacing:-.005em;color:inherit}
 .j-card-head p{margin:0;font-size:.9375rem;line-height:1.5;color:var(--ink2);text-wrap:pretty}
 .j-card .btn.primary{flex:none;background:var(--fill-ink);color:var(--fill);border-color:var(--fill-ink)}
 
@@ -15,7 +15,7 @@
 .j-card-dots{grid-column:2;grid-row:1;display:block;width:100%;height:190px}
 .j-card-now{grid-column:1;grid-row:1;display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0;animation:jNow .36s var(--ease) both}
 .j-card-count{font:600 .75rem/1 var(--mono);font-variant-numeric:tabular-nums;color:var(--ink2);margin-bottom:4px}
-.j-card-now strong{font:650 clamp(1.5rem,4.2cqi,2.2rem)/1.1 var(--sans);letter-spacing:-.025em;text-wrap:balance}
+.j-card-now strong{font:400 clamp(1.6rem,4.2cqi,2.35rem)/1.1 var(--serif);letter-spacing:-.01em;text-wrap:balance}
 .j-card-now span{font-size:.9375rem;line-height:1.4}
 .j-card-now .j-card-org{font-size:.8125rem;color:var(--ink2)}
 @keyframes jNow{from{opacity:0;translate:0 6px}to{opacity:1;translate:0 0}}
@@ -65,7 +65,7 @@
 /* Text larger than the screen? The chapter scrolls inside itself instead of running under the ruler. */
 .j-copy{width:min(36rem,44vw);display:flex;flex-direction:column;align-items:flex-start;gap:14px}
 .j-copy>*{margin:0}
-.j-intro h1{font:650 clamp(2.5rem,6.2vw,5.25rem)/1 var(--sans);letter-spacing:-.035em;text-wrap:balance}
+.j-intro h1{font:400 clamp(2.5rem,6.2vw,5.25rem)/1.04 var(--serif);letter-spacing:-.015em;text-wrap:balance}
 .j-intro h1:focus{outline:none}
 .j-lede{font-size:clamp(1.0625rem,1.5vw,1.3125rem);line-height:1.55;color:var(--ink-2);max-width:30rem;text-wrap:pretty}
 .j-hint{display:flex;align-items:center;gap:12px;margin-top:12px;font-size:.875rem;color:var(--ink-2)}
