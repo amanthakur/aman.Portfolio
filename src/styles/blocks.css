@@ -573,10 +573,15 @@ details[open]>summary::after{transform:rotate(225deg)}
 
 /* Card lifts are for a mouse. On touch a tap would leave the card stuck in its hover state. */
 @media (hover:hover) and (pointer:fine){
-  .tile:hover{transform:translateY(-4px);box-shadow:var(--lift)}
+  .tile:hover{transform:translateY(-4px);box-shadow:var(--e3)}
   .tile:hover .tile-open span .i{transform:rotate(45deg)}
   .tile:hover .art .win{transform:rotate(-1deg) translate(-2%,-2%)}
   .tile:hover .art-qc .phone:nth-child(1){transform:translateX(-160%) translateY(1rem) rotate(-12deg)}
   .tile:hover .art-qc .phone:nth-child(2){transform:translateX(-50%) translateY(-.5rem)}
   .tile:hover .art-qc .phone:nth-child(3){transform:translateX(60%) translateY(1rem) rotate(12deg)}
 }
+
+/* Elevation. Containers that only had a grey border now rest on the page with e1: the ring keeps
+   the edge, the shadow gives the depth. Controls keep their borders, which show state. */
+.card,.story{border-color:transparent;box-shadow:var(--e1)}
+.tile{box-shadow:var(--e2)}

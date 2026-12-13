@@ -17,8 +17,13 @@
   --note-y:#fff4cc; --note-l:#f5f3fc; --note-s:#ffe3ef;
   --glass:rgba(250,250,250,.84); --seg-on:#ffffff;
   --icon:#2e2e2e; --side-bg:#f3f3f3; --hover:rgba(0,0,0,.05); --selected:rgba(0,0,0,.08); --fill-hover:#000000;
-  --shadow:0 1px 2px rgba(0,0,0,.04),0 10px 30px -14px rgba(0,0,0,.12);
-  --lift:0 30px 60px -30px rgba(0,0,0,.28);
+  /* Elevation: a 1px ring for the edge, then a tight contact shadow and a soft ambient one.
+     e1 rests on the page, e2 is raised and pressable, e3 is lifted on hover, e4 floats over everything. */
+  --e1:0 0 0 1px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.04),0 2px 8px -2px rgba(0,0,0,.05);
+  --e2:0 0 0 1px rgba(0,0,0,.05),0 1px 2px rgba(0,0,0,.06),0 8px 24px -10px rgba(0,0,0,.14);
+  --e3:0 0 0 1px rgba(0,0,0,.05),0 4px 10px -4px rgba(0,0,0,.08),0 24px 48px -18px rgba(0,0,0,.22);
+  --e4:0 0 0 1px rgba(0,0,0,.06),0 12px 24px -8px rgba(0,0,0,.14),0 40px 80px -24px rgba(0,0,0,.3);
+  --shadow:var(--e2); --lift:var(--e4);
   --sans:"Body","Segoe UI",Selawik,-apple-system,BlinkMacSystemFont,Roboto,Helvetica,Arial,sans-serif;
   --serif:"Newsreader",Georgia,"Times New Roman",serif;
   --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
@@ -35,8 +40,11 @@
     --note-y:#3d3412; --note-l:#2a2236; --note-s:#3a2331;
     --glass:rgba(20,20,20,.82); --seg-on:#333333;
     --icon:#f0f0f0; --side-bg:#1a1a1a; --hover:rgba(255,255,255,.06); --selected:rgba(255,255,255,.1); --fill-hover:#ffffff;
-    --shadow:0 1px 2px rgba(0,0,0,.4),0 10px 30px -12px rgba(0,0,0,.5);
-    --lift:0 30px 60px -30px rgba(0,0,0,.8);
+    /* In the dark a shadow barely shows, so each step also gets a faint light ring and top edge. */
+    --e1:0 0 0 1px rgba(255,255,255,.06),inset 0 1px 0 rgba(255,255,255,.03),0 2px 6px rgba(0,0,0,.35);
+    --e2:0 0 0 1px rgba(255,255,255,.07),inset 0 1px 0 rgba(255,255,255,.05),0 2px 4px rgba(0,0,0,.4),0 10px 28px -10px rgba(0,0,0,.6);
+    --e3:0 0 0 1px rgba(255,255,255,.08),inset 0 1px 0 rgba(255,255,255,.06),0 6px 14px -4px rgba(0,0,0,.5),0 28px 56px -18px rgba(0,0,0,.75);
+    --e4:0 0 0 1px rgba(255,255,255,.09),inset 0 1px 0 rgba(255,255,255,.07),0 16px 32px -8px rgba(0,0,0,.6),0 48px 96px -24px rgba(0,0,0,.85);
   }
 }
 @media (prefers-contrast:more){:root{--ink-2:var(--ink);--line:var(--control-line)}}
@@ -131,8 +139,8 @@ svg{flex:none}
 .dock-inner{max-width:48rem;margin:0 auto;display:flex;flex-direction:column;gap:.5rem}
 .dock-inner>*{pointer-events:auto}
 /* Composer: one card. Question on top, what it will answer, then suggestions and send. */
-.composer{display:flex;flex-direction:column;gap:.35rem;padding:.85rem .6rem .6rem 1.1rem;border:1px solid var(--line);border-radius:28px;background:var(--surface);box-shadow:0 1px 2px rgba(17,21,42,.04),0 18px 40px -24px rgba(17,21,42,.28);transition:border-color .2s,box-shadow .2s}
-.composer:focus-within{border-color:var(--control-line)}
+.composer{display:flex;flex-direction:column;gap:.35rem;padding:.85rem .6rem .6rem 1.1rem;border:1px solid var(--line);border-radius:28px;background:var(--surface);box-shadow:var(--e2);transition:border-color .2s,box-shadow .2s}
+.composer:focus-within{border-color:var(--control-line);box-shadow:var(--e3)}
 .composer:has(textarea:focus-visible){outline:2px solid var(--accent);outline-offset:-1px}
 .composer textarea{display:block;width:100%;min-width:0;border:0;background:none;resize:none;outline:0;padding:.15rem .5rem .25rem 0;max-height:8rem;font-size:1.0625rem;line-height:1.5}
 .composer textarea::placeholder{color:var(--ink-2)}

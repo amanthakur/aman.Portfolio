@@ -26,7 +26,7 @@ const UPDATED = "December 2026";
 /* ---------- Index ---------- */
 const INDEX: [string, [string, string][]][] = [
   ["Start", [["overview", "Overview"], ["principles", "Principles"]]],
-  ["Foundations", [["colour", "Colour"], ["type", "Typography"], ["layout", "Spacing and layout"], ["shape", "Shape and depth"], ["icons", "Icons"], ["motion", "Motion"], ["themes", "Light and dark"]]],
+  ["Foundations", [["colour", "Colour"], ["type", "Typography"], ["layout", "Spacing and layout"], ["shape", "Shape and elevation"], ["icons", "Icons"], ["motion", "Motion"], ["themes", "Light and dark"]]],
   ["Components", [["c-button", "Buttons"], ["c-iconbtn", "Icon and send buttons"], ["c-chip", "Chips"], ["c-hl", "Inline links"], ["c-nav", "Menu item"], ["c-seg", "Segmented control"], ["c-tabs", "Tabs"], ["c-composer", "Composer"], ["c-search", "Search and filters"], ["c-field", "Form fields"], ["c-tags", "Tags"], ["c-list", "Lists"], ["c-card", "Cards"], ["c-shead", "Section head"], ["c-note", "Notes and quotes"], ["c-status", "Status and feedback"], ["c-chat", "Conversation"]]],
   ["Modules", [["m-hero", "Hero statement"], ["m-tile", "Work tile"], ["m-career", "Career"], ["m-journey", "Journey"], ["m-ai", "AI rules panels"], ["m-dd", "Double diamond"], ["m-orbit", "AI tools orbit"], ["m-finder", "Skills finder"], ["m-brain", "Outside work brain"], ["m-story", "Story chart"], ["m-contact", "Contact"], ["m-field", "Dot field"]]],
   ["Guidelines", [["voice", "Voice and writing"], ["a11y", "Accessibility"], ["changelog", "Changelog"]]]
@@ -322,21 +322,38 @@ function Shape() {
     ["16 px", "Career pill, icon badges, the Now card"], ["18 px", "AI rule windows"], ["20 px", "Double diamond detail cards"], ["22 px", "Cards, career index and panel"],
     ["24 px", "Skills finder, What I do cards"], ["28 px", "Composer, modules (AI panels, diamond, orbit, brain), portrait"], ["32 px", "Work tiles, contact panel"], ["999 px", "Buttons, chips, tags, segmented controls"]
   ];
-  const shadows: [string, string, string][] = [
-    ["Ring", "0 0 0 1px var(--line)", "Structure without a border: cards, tags, modules. Cheaper to read than a border and never changes the box size."],
-    ["--shadow", L["--shadow"], "Small raised things that sit on a track: the selected segment, badges, the Now card."],
-    ["Float", "0 1px 2px rgba(17,21,42,.04), 0 18px 40px -24px rgba(17,21,42,.28)", "The composer, which floats over the conversation."],
-    ["--lift", L["--lift"], "Hover lift on work tiles and the rail when it opens over the page."]
+  const levels: [string, string, string, string][] = [
+    ["--e1", "Rest", "On the page, not interactive", "Cards, research notes, the problem map, outcome and flow cards, team cards, persona story cards"],
+    ["--e2", "Raised", "Selected, open or pressable", "The selected segment, the open tab panel, the persona panel, the composer, work tiles"],
+    ["--e3", "Lifted", "Answering a mouse or focus", "Work tiles and the next-project card on hover, the composer while you type"],
+    ["--e4", "Overlay", "Above everything else", "The menu rail when it opens over the page, drawers and menus"]
   ];
   return (
-    <Section id="shape" title="Shape and depth" note="bigger thing, rounder corner" lede="Radius grows with the size of the thing. Depth comes from soft shadows and 1 px rings; blur is kept for the two bars that float over content.">
+    <Section id="shape" title="Shape and elevation" note="bigger thing, rounder corner" lede="Radius grows with the size of the thing. Depth comes from four elevation steps, each a 1 px ring for the edge and two soft shadows for the lift; blur is kept for the two bars that float over content.">
       <div className="ds-radii">
         {radii.map(([r, u]) => <div key={r}><i style={{ borderRadius: r === "999 px" ? "999px" : r.replace(" ", "") }} /><b>{r}</b><span>{u}</span></div>)}
       </div>
       <p className="ds-p"><b>Nested corners are concentric.</b> An inner radius is the outer radius minus the padding between them: the career index is 22 px with 6 px padding, so its sliding pill is 16 px.</p>
-      <div className="ds-shadows">
-        {shadows.map(([n, v, u]) => <div key={n}><i style={{ boxShadow: v }} /><b>{n}</b><code>{v}</code><span>{u}</span></div>)}
+      <h3 className="ds-h3">Elevation</h3>
+      <p className="ds-p">Four steps, and a surface only ever moves one step when its state changes. The stair below is live: switch the theme in the sidebar to see the dark versions, where each step adds a faint light ring and top edge because a shadow alone disappears on a dark page.</p>
+      <div className="ds-stairs" role="list">
+        {levels.map(([n, name, when], k) => (
+          <div role="listitem" key={n} style={{ "--k": k } as CSSProperties}>
+            <i style={{ boxShadow: `var(${n})` }}><b>{name}</b><small>{n}</small></i>
+            <span>{when}</span>
+          </div>
+        ))}
       </div>
+      <Table head={["Token", "Step", "Used for", "Value (light)"]} rows={levels.map(([n, name, , used]) => [n, name, used, L[n]])} />
+      <h3 className="ds-h3">Rules for shadows</h3>
+      <Table head={["Do", "Because"]} rows={[
+        ["Move one step per change of state: e1 to e3 on hover, e2 to e3 on focus", "A jump of two steps reads as a new layer, not the same thing reacting"],
+        ["Let the ring draw the edge; drop the grey border on anything with a shadow", "A border and a shadow together look heavy and double the edge"],
+        ["Keep borders on controls: chips, fields, secondary buttons, dashed ideas", "Their border shows state (hover, focus, disabled), which a shadow cannot"],
+        ["Use the tokens, never a one-off shadow", "Light and dark versions come with the token, so nothing breaks when the theme changes"],
+        ["Transition box-shadow only with transform, on hover or focus, at 250 ms", "Shadows that change on scroll or on every frame cost paint and draw the eye for nothing"],
+        ["Never shadow text, icons or the flat tints inside a card", "Depth belongs to surfaces; on glyphs it only blurs them"]
+      ]} />
       <Table head={["Material", "Where and how"]} rows={[
         ["Glass", "Only the top bar and the case study bar: --glass with saturate(1.6) blur(18px). With prefers-reduced-transparency it becomes the solid page colour."],
         ["Grain", "Only the AI rules panels, as an SVG noise layer over the gradient, so the gradients do not band."],
@@ -394,7 +411,7 @@ function Motion() {
     ["Marker sweep", "Hero phrases", "700 ms, 120 ms apart", "Tints fill left to right once on load"],
     ["Panel entrance", "Career panel, brain detail, diamond detail", "400–450 ms", "Fades up 6–10 px; the career panel enters from the direction of travel"],
     ["Rise in order", "AI rule windows", "600–700 ms, 90 ms apart", "Once, the first time the panels are seen"],
-    ["Lift", "Work tiles, with a mouse only", "250 ms; art 300 ms", "Tile rises 4 px with --lift; the window inside straightens. Touch screens get no hover state"],
+    ["Lift", "Work tiles, with a mouse only", "250 ms; art 300 ms", "Tile rises 4 px from --e2 to --e3; the window inside straightens. Touch screens get no hover state"],
     ["Draw", "Double diamond threads", "1.6 s, 45 ms apart", "Once, from the centre thread out"],
     ["Glide", "Double diamond window", "750 ms", "Highlight travels between steps"],
     ["Flow", "Double diamond signal", "2.4 s loop", "Points of light run along the lit threads"],
@@ -635,7 +652,7 @@ const COMPONENTS: Doc[] = [
   {
     id: "c-seg", name: "Segmented control", what: "Two or three views of the same content. The top bar uses it to switch between Chat and Full page.",
     demo: <Demo probes={[{ label: "Segment", sel: ".seg button", show: ["font", "size", "height", "padding", "radius"] }, { label: "Track", sel: ".seg", show: ["background", "padding", "radius"] }]} note="Left: the view switch from the top bar. Right: the same pattern as a toggle, from the workshop chart."><div className="row" style={{ gap: 24 }}><SegDemo /><ToggleDemo /></div></Demo>,
-    specs: [["Track", "--surface-2, 3 px padding, pill"], ["Segment", "2.5 rem high, Body 14 px, 16 px icon"], ["Selected", "--seg-on pill with --shadow, semibold"], ["Toggle", "Same track; 1 rem side padding, no icons"]],
+    specs: [["Track", "--surface-2, 3 px padding, pill"], ["Segment", "2.5 rem high, Body 14 px, 16 px icon"], ["Selected", "--seg-on pill with --e2, semibold"], ["Toggle", "Same track; 1 rem side padding, no icons"]],
     behaviour: ["The selected pill slides to the new segment.", "Switching views runs the shared-axis transition in the direction of the segment."],
     a11y: ["role=\"group\" with an aria-label; segments are buttons with aria-pressed."],
     use: ["Mutually exclusive views"], avoid: ["More than three segments; use tabs"]
@@ -654,7 +671,7 @@ const COMPONENTS: Doc[] = [
   {
     id: "c-composer", name: "Composer", what: "Where people ask. It says which written answer Enter will show before they send, so nothing feels like a guess.",
     demo: <Demo tone="bg" probes={[{ label: "Card", sel: ".composer", show: ["padding", "radius"] }, { label: "Input", sel: ".composer textarea", show: ["font", "size", "leading"] }]}><ComposerDemo /></Demo>,
-    anatomy: ["Card, 28 px radius, floating shadow", "Text field that grows with the question", "Hint line: what Enter will show", "Chip row and the send button"],
+    anatomy: ["Card, 28 px radius, --e2 (--e3 while typing)", "Text field that grows with the question", "Hint line: what Enter will show", "Chip row and the send button"],
     specs: [["Padding", "0.85 rem 0.6 rem 0.6 rem 1.1 rem"], ["Input", "Body 17 px / 1.5, up to 8 rem tall"], ["Hint", "Body 13 px, --ink-2, answer name in semibold --ink"]],
     states: [["Focus", "Border turns --control-line, plus a 2 px --accent outline for keyboard focus"], ["Typing", "Hint updates 250 ms after the last key"], ["No match", "Alert icon and a way to email the question"]],
     behaviour: ["Enter sends, Shift+Enter adds a line.", "The placeholder cycles through real questions every 3.8 s while the field is empty and unfocused."],
@@ -701,7 +718,7 @@ const COMPONENTS: Doc[] = [
         </div>
       </Demo>
     ),
-    specs: [["Card", "--surface, 1 px --line, 22 px radius, 24 px padding"], ["Badge", "48 px, 16 px radius, --shadow, 24 px icon"]],
+    specs: [["Card", "--surface, --e1 elevation (ring, no border), 22 px radius, 24 px padding"], ["Badge", "48 px, 16 px radius, --e2, 24 px icon"]],
     avoid: ["A card inside a card; use a hairline or spacing instead", "Shadows on cards that do not move"]
   },
   {
@@ -772,7 +789,7 @@ function Modules() {
       id: "m-tile", name: "Work tile", what: "One case study as a card in the project’s own colours, with its product art.",
       demo: <Demo pad={false} probes={[{ label: "Tile", sel: ".tile", show: ["radius", "background", "color"] }, { label: "Open", sel: ".tile-open", show: ["height", "padding", "radius"] }]}><div className="ds-pad"><Tiles only="watchout" /></div></Demo>,
       specs: [["Tile", "32 px radius (26 px on phones), project theme colours, dotted texture fading from the top left"], ["Title", "Mono, clamp(1.5 rem, 4.6 cqi, 2.2 rem)"], ["Open button", "44 px pill in --p-ink with a 32 px arrow disc"], ["Wide tile", "Text and art side by side (0.85 : 1.15), at least 23 rem tall"]],
-      states: [["Hover", "With a mouse: lifts 4 px with --lift, the window straightens, the arrow turns 45°"], ["Focus", "3 px --accent ring around the whole tile"]],
+      states: [["Hover", "With a mouse: lifts 4 px from --e2 to --e3, the window straightens, the arrow turns 45°"], ["Focus", "3 px --accent ring around the whole tile"]],
       a11y: ["The whole tile is clickable through the button’s stretched hit area, so there is one tab stop, named “Open case study: Watch Out”."]
     },
     {
@@ -977,7 +994,7 @@ function Themes() {
         ["Ink is never pure white", `Text is ${D["--ink"]} (${ratio(D["--ink"], D["--bg"])}); secondary text ${D["--ink-2"]} (${ratio(D["--ink-2"], D["--bg"])}). Pure white on near-black vibrates.`],
         ["Purple becomes lavender", `${L["--accent"]} would sink into the dark page, so the accent lifts to ${D["--accent"]} (${ratio(D["--accent"], D["--bg"])}).`],
         ["Tints deepen, they don’t glow", "Highlight tints and notes drop to dark, low-saturation versions so the text on them stays the brightest thing."],
-        ["Shadows get heavier", "On a dark page a soft shadow disappears, so --shadow and --lift are darker and wider."],
+        ["Shadows get heavier", "On a dark page a soft shadow disappears, so every elevation step is darker and adds a faint light ring and top edge."],
         ["Pictures get an edge", "Screenshots carry a 1 px outline at 10% white so white product screens don’t glare out of the page."],
         ["Project colours stay", "Case study themes are already dark brand colours and read the same in both."]
       ]} />

@@ -452,3 +452,10 @@
 .chap-ticks i.now{width:20px;background:var(--accent)}
 .sub-h{display:flex;flex-direction:column;gap:.4rem;margin-bottom:-.75rem}
 .sub-h p{max-width:40rem;line-height:1.6}
+
+/* Elevation: static containers rest on e1, the persona panel and open tab panel sit a step higher */
+.map,.tabpanel,.form-card,.outcomes>div,.flow li,.loopbox,.person,.ia .leaf,.stop{border-color:transparent;box-shadow:var(--e1)}
+.ps{box-shadow:var(--e1)}
+.tabpanel,.p-panel{box-shadow:var(--e2)}
+.outcomes.quiet>div{box-shadow:none;border-color:var(--line)}
+@media (hover:hover) and (pointer:fine){.next:hover{box-shadow:var(--e3)}}

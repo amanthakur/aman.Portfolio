@@ -162,11 +162,11 @@ export function ComponentDoc({ d }: { d: Doc }) {
   );
 }
 
-export function Table({ rows, head }: { rows: [string, string][]; head?: [string, string] }) {
+export function Table({ rows, head }: { rows: readonly (readonly string[])[]; head?: readonly string[] }) {
   return (
     <table className="ds-table">
-      {head && <thead><tr><th scope="col">{head[0]}</th><th scope="col">{head[1]}</th></tr></thead>}
-      <tbody>{rows.map(([k, v]) => <tr key={k}><th scope="row">{k}</th><td>{v}</td></tr>)}</tbody>
+      {head && <thead><tr>{head.map(h => <th scope="col" key={h}>{h}</th>)}</tr></thead>}
+      <tbody>{rows.map(([k, ...v]) => <tr key={k}><th scope="row">{k}</th>{v.map((x, i) => <td key={i}>{x}</td>)}</tr>)}</tbody>
     </table>
   );
 }
