@@ -49,7 +49,7 @@ export function DesignSystem() {
       <aside className={menu ? "ds-side open" : "ds-side"} aria-label="Design system contents">
         <a className="ds-brand" href="#overview">
           <span className="ds-mark" aria-hidden="true">n</span>
-          <span><strong>Neev Design System</strong><span>Version {VERSION}</span></span>
+          <span><strong><span className="neev-ink">Neev</span> Design System</strong><span>Version {VERSION}</span></span>
         </a>
         <nav>
           {INDEX.map(([group, items]) => (
@@ -109,12 +109,23 @@ function Section({ id, title, lede, note, children }: { id: string; title: strin
 /* =========================================================
    Start
    ========================================================= */
+/* The name, laid like bricks on a foundation: four letters drop in, then the site's colours drift
+   through them and the bar beneath draws in. Screen readers hear the word once. */
+function Neev() {
+  return (
+    <span className="neev"><span className="sr-only">Neev</span>
+      <span className="neev-word" aria-hidden="true">{[..."Neev"].map((c, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{c}</span>)}</span>
+      <span className="neev-base" aria-hidden="true" />
+    </span>
+  );
+}
+
 function Overview() {
   return (
     <section className="ds-cover" id="overview" aria-labelledby="overview-t">
       <div className="ds-cover-text">
         <p className="ds-kicker">Version {VERSION}, {UPDATED}</p>
-        <h1 id="overview-t">Neev Design System</h1>
+        <h1 id="overview-t"><Neev /> Design System</h1>
         <div className="ds-letter">
           <p>I built my portfolio the way I build products: one set of decisions, used everywhere. This page writes those decisions down. The colours, the type, the spacing, how things move, and every component, each with the reason it looks and behaves the way it does.</p>
           <p>I call it Neev, the Hindi word for foundation, because everything on the site stands on it.</p>

@@ -13,7 +13,7 @@ body .toast{bottom:1.5rem}
 .ds-side{position:sticky;top:0;height:100vh;height:100dvh;overflow:auto;display:flex;flex-direction:column;gap:var(--space-l);padding:20px 12px;background:var(--side-bg)}
 .ds-brand{display:flex;align-items:center;gap:12px;padding:4px 8px;color:var(--ink);text-decoration:none}
 .ds-brand strong{display:block;font:800 .9375rem/1.2 var(--mono);letter-spacing:-.03em}
-.ds-brand span span{display:block;font-size:.75rem;color:var(--ink-2)}
+.ds-brand span span:not(.neev-ink){display:block;font-size:.75rem;color:var(--ink-2)}
 .ds-mark{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:12px;background:var(--fill);color:var(--fill-ink);font:800 1.25rem/1 var(--mono);letter-spacing:-.05em;padding-bottom:3px}
 .ds-side nav{display:flex;flex-direction:column;gap:var(--space-m)}
 .ds-group{display:flex;flex-direction:column;gap:1px}
@@ -283,3 +283,22 @@ p code,td code,li code{padding:1px 6px;border-radius:6px;background:var(--tint-2
 .ds-stairs small{font:600 .75rem var(--mono);color:var(--ink-2)}
 .ds-stairs span{font-size:.8125rem;line-height:1.45;color:var(--ink-2)}
 @container (max-width:40rem){.ds-stairs{grid-template-columns:repeat(2,minmax(0,1fr))}}
+
+/* "Neev": the four colours of the site run through the word; each letter shows its own slice */
+@property --nx{syntax:"<percentage>";inherits:true;initial-value:0%}
+.neev,.neev-ink{--n1:#7f38b2;--n2:#c0306f;--n3:#1f7a8c;--n4:#b45309;
+  --neev-grad:linear-gradient(90deg,var(--n1),var(--n2),var(--n3),var(--n4),var(--n1))}
+@media (prefers-color-scheme:dark){.neev,.neev-ink{--n1:#b29df9;--n2:#ff8fbf;--n3:#6fd3e0;--n4:#ffc36b}}
+.neev-ink{background:var(--neev-grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
+.neev{position:relative;display:inline-block;padding-bottom:.12em;margin-right:.08em}
+.neev-word{display:inline-flex}
+.neev-word>span{display:inline-block;color:transparent;background:var(--neev-grad);background-size:400% 100%;
+  background-position:calc(var(--i) * 33.33% + var(--nx)) 0;-webkit-background-clip:text;background-clip:text;
+  animation:neevDrop .7s cubic-bezier(.23,1,.32,1) both,neevDrift 6s ease-in-out .9s infinite alternate;animation-delay:calc(.1s + var(--i) * 90ms),.9s}
+.neev-base{position:absolute;left:.04em;right:.04em;bottom:0;height:.09em;border-radius:99px;background:var(--neev-grad);background-size:200% 100%;
+  transform-origin:left;animation:neevBase .8s cubic-bezier(.77,0,.175,1) .55s both,neevBar 9s linear 1.4s infinite}
+@keyframes neevDrop{from{opacity:0;transform:translateY(-.55em) rotate(-6deg)}60%{opacity:1}to{opacity:1;transform:none}}
+@keyframes neevDrift{to{--nx:100%}}
+@keyframes neevBase{from{transform:scaleX(0)}}
+@keyframes neevBar{to{background-position:200% 0}}
+@media (prefers-reduced-motion:reduce){.neev-word>span,.neev-base{animation:none}}
