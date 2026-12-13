@@ -277,7 +277,8 @@ export function Research({ data }: { data: ResearchData }) {
 type Persona = {
   readonly name: string; readonly initials: string; readonly role: string; readonly moment: string; readonly quote: string; readonly about: string;
   readonly facts: readonly (readonly [string, string])[]; readonly goals: readonly string[]; readonly pains: readonly string[];
-  readonly answers: readonly (readonly [string, string])[];
+  readonly answers?: readonly (readonly [string, string])[];
+  readonly needs?: readonly (readonly [string, string])[]; readonly metrics?: readonly string[];
 };
 export function Personas({ list, theme, id }: { list: readonly Persona[]; theme: string; id: string }) {
   const [n, setN] = useState(0);
@@ -303,16 +304,17 @@ export function Personas({ list, theme, id }: { list: readonly Persona[]; theme:
               <dl className="p-facts">{p.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
             </div>
             <div className="p-voice">
-              <p className="p-moment"><Icon name="clock" />{p.moment}</p>
-              <blockquote className="p-quote">“{p.quote}”</blockquote>
+              <p className="p-moment"><Icon name={/^\d|day /i.test(p.moment) ? "clock" : "shield"} />{p.moment}</p>
+              <blockquote className={p.quote.length > 90 ? "p-quote long" : "p-quote"}>“{p.quote}”</blockquote>
               <p className="p-about">{p.about}</p>
             </div>
           </div>
-          <div className="p-cols">
-            <div><h4>Wants to</h4><ul className="p-list">{p.goals.map(g => <li key={g}>{g}</li>)}</ul></div>
-            <div><h4>Gets in the way</h4><ul className="p-list pains-l">{p.pains.map(g => <li key={g}>{g}</li>)}</ul></div>
-            <div className="p-gives"><h4>What the design gives {p.name.split(" ").slice(0, p.name.startsWith("Dr.") ? 2 : 1).join(" ")}</h4>
-              <ul>{p.answers.map(([i, t]) => <li key={t}><Icon name={i} />{t}</li>)}</ul></div>
+          <div className={p.metrics ? "p-cols four" : "p-cols"}>
+            <div><h4>{p.needs ? "Goals" : "Wants to"}</h4><ul className="p-list">{p.goals.map(g => <li key={g}>{g}</li>)}</ul></div>
+            <div><h4>{p.needs ? "Pain points" : "Gets in the way"}</h4><ul className="p-list pains-l">{p.pains.map(g => <li key={g}>{g}</li>)}</ul></div>
+            <div className="p-gives"><h4>{p.needs ? "Needs from the portal" : `What the design gives ${p.name.split(" ").slice(0, p.name.startsWith("Dr.") ? 2 : 1).join(" ")}`}</h4>
+              <ul>{(p.needs ?? p.answers ?? []).map(([i, t]) => <li key={t}><Icon name={i} />{t}</li>)}</ul></div>
+            {p.metrics && <div><h4>How success is measured</h4><ul className="p-list metrics-l">{p.metrics.map(g => <li key={g}>{g}</li>)}</ul></div>}
           </div>
         </div>
       </div>
