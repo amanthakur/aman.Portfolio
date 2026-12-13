@@ -1,5 +1,5 @@
 /* =========================================================
-   Aman Design System: the documentation page.
+   Neev Design System: the documentation page.
    Every demo is the real component, styled by the site's own CSS. Token values are read from the
    stylesheets (see tokens.ts) and measurements are taken from the rendered page.
    ========================================================= */
@@ -48,8 +48,8 @@ export function DesignSystem() {
       <a className="skip" href="#overview">Skip to content</a>
       <aside className={menu ? "ds-side open" : "ds-side"} aria-label="Design system contents">
         <a className="ds-brand" href="#overview">
-          <span className="ds-mark" aria-hidden="true">a</span>
-          <span><strong>Aman Design System</strong><span>Version {VERSION}</span></span>
+          <span className="ds-mark" aria-hidden="true">n</span>
+          <span><strong>Neev Design System</strong><span>Version {VERSION}</span></span>
         </a>
         <nav>
           {INDEX.map(([group, items]) => (
@@ -85,7 +85,7 @@ export function DesignSystem() {
         <Access />
         <Changelog />
         <footer className="ds-foot">
-          <p>Aman Design System {VERSION}, {UPDATED}. Built with the portfolio’s own React components and CSS.</p>
+          <p>Neev Design System {VERSION}, {UPDATED}. Built with the portfolio’s own React components and CSS.</p>
           <a href="/">amanux.online</a>
         </footer>
       </main>
@@ -114,9 +114,10 @@ function Overview() {
     <section className="ds-cover" id="overview" aria-labelledby="overview-t">
       <div className="ds-cover-text">
         <p className="ds-kicker">Version {VERSION}, {UPDATED}</p>
-        <h1 id="overview-t">Aman Design System</h1>
+        <h1 id="overview-t">Neev Design System</h1>
         <div className="ds-letter">
           <p>I built my portfolio the way I build products: one set of decisions, used everywhere. This page writes those decisions down. The colours, the type, the spacing, how things move, and every component, each with the reason it looks and behaves the way it does.</p>
+          <p>I call it Neev, the Hindi word for foundation, because everything on the site stands on it.</p>
           <p>Nothing here is a mock-up. Each example is the component the site runs, and each value is read from the site’s own stylesheets. If I change a colour tomorrow, this page changes with it.</p>
         </div>
         <p className="note ds-sign">Aman</p>
