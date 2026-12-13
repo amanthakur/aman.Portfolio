@@ -7,7 +7,7 @@ import { QC, TM, WO } from "../../data/content";
 import { Icon } from "../../lib/icons";
 import { Pic } from "../ui";
 import {
-  CaseHero, ChallengeExplorer, ChipsLine, Ending, Features, Film, Lead, Outcomes, ProblemMap, Sec, Showcase, SignupStepper, Tldr, Tour, type Chapter
+  CaseHero, ChallengeExplorer, ChipsLine, Ending, Features, Film, Lead, Outcomes, Personas, ProblemMap, Research, Sec, Showcase, SignupStepper, Tldr, Tour, type Chapter
 } from "./parts";
 
 export type CaseDef = { chapters: Chapter[]; render: () => ReactNode };
@@ -34,6 +34,8 @@ const watchout = () => (
       <ul className="pains">{WO.pains.map(([i, t]) => <li key={t}><Icon name={i} />{t}</li>)}</ul>
       <div className="goal"><span><Icon name="target" />Design goal</span><p>One portal that new analysts learn quickly. It puts the highest-risk issues first, lets analysts investigate without switching tools, and keeps evidence ready for audits.</p></div>
     </Sec>
+    <Sec id="research"><Lead title="UX research" text={WO.research.note} /><Research data={WO.research} /></Sec>
+    <Sec id="personas"><Lead title="Three people to design for" text={WO.personas.note} /><Personas list={WO.personas.list} theme="t-wo" id="wo" /></Sec>
     <Sec id="team">
       <Lead title="Who was in the room" text="I led the design end to end, working between the people who run security and the people who build it." />
       <div className="team">
@@ -99,6 +101,8 @@ const qclear = () => (
       </div>
       <div className="goal"><span><Icon name="compass" />Design approach</span><p>Each screen handles one task, from registration to daily check-ins, with the same colours and controls throughout.</p></div>
     </Sec>
+    <Sec id="research"><Lead title="UX research" text={QC.research.note} /><Research data={QC.research} /></Sec>
+    <Sec id="personas"><Lead title="Three people to design for" text={QC.personas.note} /><Personas list={QC.personas.list} theme="t-qc" id="qc" /></Sec>
     <Sec id="flow"><Lead title="From first open to protected" text="A short, guided sign-up that explains itself as it goes." /><Film /></Sec>
     <Sec id="home"><Lead title="Everything important on one screen" text="Scroll the phone, or jump to a part of the dashboard." /><Tour /></Sec>
     <Sec id="privacy">
@@ -138,9 +142,10 @@ const tmlite = () => (
       <ol className="journey js-draw" aria-label="The patient’s path">{TM.journey.map(([i, t], n) => (
         <li key={t} style={{ "--d": n } as CSSProperties}><span className="badge"><Icon name={i} /></span>{t}</li>
       ))}</ol>
-      <div className="people">{TM.people.map(([i, t, d]) => <div className="card stack" key={t}><span className="badge"><Icon name={i} /></span><h3>{t}</h3><p className="small muted">{d}</p></div>)}</div>
       <div className="goal"><span><Icon name="target" />Design goal</span><p>One record that follows the patient through every step, with each person shown only the part of it they act on.</p></div>
     </Sec>
+    <Sec id="research"><Lead title="UX research" text={TM.research.note} /><Research data={TM.research} /></Sec>
+    <Sec id="personas"><Lead title="Three people to design for" text={TM.personas.note} /><Personas list={TM.personas.list} theme="t-tm" id="tm" /></Sec>
     <Sec id="signup">
       <Lead title="Trust before the first patient" text="Doctors sign in, or sign up and are verified in four steps. The steps below are redrawn from the Figma frames." />
       <div className="signup">
@@ -160,7 +165,7 @@ const tmlite = () => (
 );
 
 export const CASES: Record<string, CaseDef> = {
-  watchout: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["team", "Team"], ["process", "Process"], ["challenges", "Challenges"], ["solution", "Solution"], ["outcome", "Outcome"]], render: watchout },
-  qclear: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["flow", "Sign up"], ["home", "Dashboard"], ["privacy", "Privacy"], ["solution", "Solution"], ["outcome", "Outcome"]], render: qclear },
-  tmlite: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["signup", "Sign up"], ["dashboard", "Dashboard"], ["record", "Patient record"], ["solution", "Solution"], ["outcome", "Outcome"]], render: tmlite }
+  watchout: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["research", "Research"], ["personas", "Personas"], ["team", "Team"], ["process", "Process"], ["challenges", "Challenges"], ["solution", "Solution"], ["outcome", "Outcome"]], render: watchout },
+  qclear: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["research", "Research"], ["personas", "Personas"], ["flow", "Sign up"], ["home", "Dashboard"], ["privacy", "Privacy"], ["solution", "Solution"], ["outcome", "Outcome"]], render: qclear },
+  tmlite: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["research", "Research"], ["personas", "Personas"], ["signup", "Sign up"], ["dashboard", "Dashboard"], ["record", "Patient record"], ["solution", "Solution"], ["outcome", "Outcome"]], render: tmlite }
 };

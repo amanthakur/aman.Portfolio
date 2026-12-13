@@ -168,6 +168,48 @@ export const WO = {
     ["doc", "Reporting", "One-click post-incident report and a weekly digest."],
     ["layers", "Design system", "Severity colour tokens, accessible data visuals, responsive tables and a dark theme."]
   ],
+  research: {
+    note: "Interviews and task tests with the people who run the queue",
+    questions: ["How does an analyst decide which alert to open next?", "Where does an investigation lose time, and what gets lost with it?", "What does an auditor need to see to trust a closed case?"],
+    methods: [
+      ["chat", "Stakeholder interviews", "SecOps manager, CISO, L1 to L3 analysts and IT operations"],
+      ["eye", "Heuristic review", "The tools analysts already used, screen by screen"],
+      ["path", "Journey mapping", "Alert to report, with every handoff and tool switch marked"],
+      ["check", "Task-based tests", "Analysts working through the Figma prototype"]
+    ],
+    insights: [
+      ["Severity alone did not set the order. Analysts weighed how sure an alert was and how close its deadline sat.", "A risk badge that combines severity and confidence, with an SLA timer on every row."],
+      ["Each tool switch cost time, and the path an analyst took was lost with it.", "Enrichment panels inside the incident, smart links out, and a pivot history to retrace steps."],
+      ["Evidence was collected during the work but written up after it, from memory and screenshots.", "An evidence timeline that fills as the analyst works, and a post-incident report built from it."],
+      ["L1, L2 and L3 needed different columns from the same table.", "Column presets and saved views for each role. The tests then set the table density."]
+    ]
+  },
+  personas: {
+    note: "Composite personas, drawn from the interviews and test sessions. Names and details are illustrative.",
+    list: [
+      { name: "Priya Nair", initials: "PN", role: "L1 SOC analyst", moment: "02:40, night shift, the queue still growing",
+        quote: "I don’t need more alerts. I need to know which one to open first.",
+        about: "Fourteen months into her first security job. She clears the queue, closes the noise and escalates what looks real. A missed critical alert is the thing she worries about most.",
+        facts: [["Experience", "1 year"], ["Works in", "The triage queue"], ["Measured on", "Time to triage, SLA breaches"]],
+        goals: ["Work the queue in order of real risk", "Close false positives quickly and in bulk", "Escalate with the context already attached"],
+        pains: ["Severity labels that disagree between tools", "The same alert arriving three times", "Escalating by chat message and hoping it is read"],
+        answers: [["tag", "Risk badges and SLA timers order her queue"], ["rows", "Bulk triage clears the noise in one action"], ["users", "Escalation carries the evidence to L2"]] },
+      { name: "Arjun Mehta", initials: "AM", role: "L2/L3 incident responder", moment: "11:15, nine tabs open, one incident",
+        quote: "Every time I switch tools, I lose the thread.",
+        about: "Seven years in, he takes what L1 escalates and finds out what really happened. He moves between SIEM, EDR and threat feeds all day, and writes the report once the incident is closed.",
+        facts: [["Experience", "7 years"], ["Works in", "Incidents and threat hunting"], ["Measured on", "Time to contain, report quality"]],
+        goals: ["Rebuild the timeline of an attack quickly", "Pivot between entities without losing his place", "Document as he goes, not afterwards"],
+        pains: ["Copying indicators between tools by hand", "No record of the path he took", "Writing reports from memory and screenshots"],
+        answers: [["search", "One incident workspace with the evidence timeline"], ["eye", "Enrichment panels and pivot history"], ["doc", "A report built from the work he has done"]] },
+      { name: "Rahul Verma", initials: "RV", role: "SecOps manager", moment: "Monday 09:00, an audit in two weeks",
+        quote: "If it isn’t written down, it didn’t happen, and the auditor knows it.",
+        about: "He runs a team of twelve across three shifts and reports to the CISO. He needs to see the backlog, prove due diligence and get new analysts productive fast.",
+        facts: [["Experience", "12 years"], ["Works in", "Dashboards and reports"], ["Measured on", "Backlog, breaches, audit findings"]],
+        goals: ["See queue health and SLA breaches at a glance", "Show auditors a complete, untouched trail", "Shorten onboarding for new analysts"],
+        pains: ["Building audit packs by hand", "No clear view of who owns which case", "Months before a new analyst triages alone"],
+        answers: [["chart", "A queue health widget on the dashboard"], ["lock", "An immutable audit trail with approval gates"], ["cap", "Inline guidance and a sample data mode"]] }
+    ]
+  },
   outcomes: [["target", "Highest risk first", "The riskiest issues are at the top of the queue."], ["users", "Clean handoffs", "One shared workflow from L1 to L3, so nothing is lost between levels."], ["shield", "Ready for audit", "Evidence and reports are kept as the work happens."]]
 } as const;
 /* ---------- Q-Clear case study ---------- */
@@ -190,6 +232,49 @@ export const QC = {
     [0, "qr", "My QR code"], [.135, "pin", "Record a visit"], [.235, "bell", "Contact alerts"], [.33, "user", "My details"],
     [.42, "building", "Where I’m staying"], [.52, "truck", "Travel and test results"], [.81, "doc", "More information"]
   ],
+  research: {
+    note: "A personal project, so the research was desk research and walkthroughs, not a funded study",
+    questions: ["What does a person need to show at a door, and nothing more?", "Where does a check-in slow down a queue?", "What would make someone trust an app with their health data?"],
+    methods: [
+      ["search", "Desk research", "Public health guidance and how entry checks worked at the time"],
+      ["eye", "Competitive review", "Existing check-in and health status apps"],
+      ["path", "Flow mapping", "Sign-up, daily check-in and an exposure alert, end to end"],
+      ["play", "Prototype walkthroughs", "Each flow stepped through in the Figma prototype"]
+    ],
+    insights: [
+      ["Paper registers and long forms slowed every door, and people filled them in again at the next one.", "The QR code sits at the top of the home screen. One scan records the visit."],
+      ["Health data feels more personal than an address. People wanted to know when it leaves the phone.", "The diary is shared only after an alert or a contact tracer’s call, and the screen says so."],
+      ["Many people who needed the app rarely used apps at all.", "One task per screen, a step counter during sign-up and plain words throughout."],
+      ["Alerts that arrive too often get switched off altogether.", "A separate switch for each kind of notification."]
+    ],
+    test: "Next step: timed check-ins at a real door, and sign-up sessions with people over 60."
+  },
+  personas: {
+    note: "Proto-personas, built from the desk research. They are assumptions to test with real people, and the names are illustrative.",
+    list: [
+      { name: "Sana Sheikh", initials: "SS", role: "Commuter and office worker", moment: "08:50, a queue at the office lobby",
+        quote: "Show the code, get in, get on with my day.",
+        about: "She passes through a dozen doors a week: the office, the gym, a café at lunch. She is happy to show her status, but not to fill in the same form at every one of them.",
+        facts: [["Age", "29"], ["Phone use", "All day"], ["Checks in", "10 to 15 times a week"]],
+        goals: ["Check in within seconds", "Keep a record of where she has been", "Share only what a door needs"],
+        pains: ["The same form at every entrance", "Not knowing who keeps her details", "Queues behind slow paper registers"],
+        answers: [["qr", "Her code is the first thing on the home screen"], ["pin", "Every visit is logged automatically"], ["lock", "The diary leaves the phone only when she agrees"]] },
+      { name: "Ramesh Iyer", initials: "RI", role: "Retired teacher", moment: "Saturday morning, at the pharmacy",
+        quote: "Tell me what to press, and tell me it worked.",
+        about: "He uses WhatsApp to talk to his grandchildren and little else. He wants to follow the rules without asking anyone for help, and needs to be sure each step has worked.",
+        facts: [["Age", "67"], ["Phone use", "Calls and WhatsApp"], ["Checks in", "A few times a week"]],
+        goals: ["Sign up without help from family", "Understand an alert if one arrives", "Know that a check-in has worked"],
+        pains: ["Small text and unfamiliar words", "Long forms with no sense of how far along he is", "Screens that do not confirm anything"],
+        answers: [["check", "Step 2 of 4, so he always knows where he is"], ["type", "Plain words and one task per screen"], ["spark", "A clear finish that tells him he is protected"]] },
+      { name: "Leena D’Souza", initials: "LD", role: "Café owner", moment: "12:30, the lunch rush at the door",
+        quote: "I want people inside safely, without becoming the health police.",
+        about: "She runs a twenty-seat café with three staff. Someone has to check every customer at the door, at the busiest time of day, without holding up the line or keeping a notebook of phone numbers.",
+        facts: [["Business", "20-seat café"], ["Staff", "3"], ["Checks", "Up to 150 customers a day"]],
+        goals: ["A check that takes seconds at the door", "Nothing sensitive stored on her side", "Rules that her staff can follow"],
+        pains: ["A paper register at the counter", "Customers arguing about their details", "Changing rules from the authorities"],
+        answers: [["qr", "A status that reads at arm’s length"], ["building", "No customer data kept by the café"], ["megaphone", "Announcements carry the latest rules"]] }
+    ]
+  },
   features: [
     ["chart", "Dashboard", "Health status and history at a glance."], ["qr", "QR check-in", "Quick, contactless verification at businesses."],
     ["pulse", "Symptom tracking", "Report symptoms as they appear."], ["pin", "Location history", "An organised log of every check-in."],
@@ -207,6 +292,49 @@ export const TM = {
   ],
   journey: [["user", "Referral"], ["pen", "Registration"], ["pulse", "Vitals and allergies"], ["chat", "Consultation"], ["layers", "Transplant module"], ["users", "Meetings"], ["clock", "Follow-up"]],
   people: [["user", "Transplant doctor", "Runs the day: patients, consultations, referrals and meetings."], ["pen", "Nurse", "Records vitals, allergies and nurse notes at registration."], ["path", "Referring doctor", "Sends patients in and follows them through the process."], ["chat", "Patient", "Books appointments and raises queries."]],
+  research: {
+    note: "Research by mapping the process and the people in it, with testing still to come",
+    questions: ["Who touches a transplant patient’s record, and at which step?", "Which information is asked for twice, and why?", "What must a doctor see before the first patient of the day?"],
+    methods: [
+      ["path", "Process mapping", "The patient’s path from referral to follow-up"],
+      ["users", "Role mapping", "Doctors, nurses, referring doctors and patients, and what each acts on"],
+      ["rows", "Field audit", "Every field the process needs, and the step where it is first known"],
+      ["eye", "Heuristic review", "The finished screens, checked for contrast, labels and copy"]
+    ],
+    insights: [
+      ["Each step kept its own records, so patients repeated their history at every desk.", "One patient record that every module reads from."],
+      ["The nurse at the desk knows vitals and allergies first, but the doctor needs them later.", "Tabs in the order of a visit, with the patient banner on every one."],
+      ["Patients rarely carry an ID number, but they always have their phone.", "Search by mobile number on the doctor’s home page."],
+      ["Checking a doctor’s licence after they had started seeing patients undermined trust.", "Verification in sign-up, before the first patient."]
+    ],
+    test: "Next step: sessions with doctors and nurses at the registration desk, timed against the paper process."
+  },
+  personas: {
+    note: "Proto-personas, built from the process map and the roles in it. Names are illustrative.",
+    list: [
+      { name: "Dr. Kavita Rao", initials: "KR", role: "Transplant nephrologist", moment: "15:40, between a ward round and the transplant meeting",
+        quote: "I need the whole patient on one screen before I walk in.",
+        about: "She sees outpatients, follows inpatients after surgery and sits on the transplant committee. She works in short gaps between other work, so every screen has to be read in one glance.",
+        facts: [["Experience", "15 years"], ["Sees", "About 30 patients a day"], ["Uses", "A desktop in clinic, a laptop in meetings"]],
+        goals: ["See the day’s load and critical patients first", "Have the full history before a consultation", "Keep track of who referred whom"],
+        pains: ["History spread across modules and paper files", "Asking patients the same questions again", "Finding a patient without their ID number"],
+        answers: [["chart", "The day in four numbers on her dashboard"], ["user", "A patient banner on every tab"], ["search", "Search by the patient’s mobile number"]] },
+      { name: "Anjali Thomas", initials: "AT", role: "Registration desk nurse", moment: "09:30, a queue at the outpatient desk",
+        quote: "Let me enter it once, and tell me if it’s wrong.",
+        about: "She registers patients, takes vitals and records allergies before they see a doctor. The queue never stops, and a wrong unit or a missed allergy matters later.",
+        facts: [["Experience", "6 years"], ["Registers", "About 40 patients a shift"], ["Uses", "A shared desk computer"]],
+        goals: ["Register a patient in one pass", "Enter vitals without unit mistakes", "Record allergies so they are not missed"],
+        pains: ["Re-entering details for returning patients", "Free-text notes that nobody finds", "No warning when a value looks wrong"],
+        answers: [["pen", "New or follow-up first, then only what is needed"], ["pulse", "Units and normal ranges beside each field"], ["alert", "Allergy favourites with a dated history"]] },
+      { name: "Suresh Kumar", initials: "SK", role: "Patient on the kidney waiting list", moment: "Sunday evening, three hours from the hospital",
+        quote: "I just want to know what happens next, and when.",
+        about: "He has been on dialysis for two years and is waiting for a transplant. Every visit costs him a day of travel, and he repeats his history to each new person he meets.",
+        facts: [["Age", "52"], ["Travels", "Three hours each way"], ["Uses", "His phone"]],
+        goals: ["Book visits without phoning the hospital", "Choose video when travel is too much", "Ask a question without making the trip"],
+        pains: ["A full day lost for a short follow-up", "Telling his history again at every step", "Not knowing what comes next"],
+        answers: [["clock", "Appointments in person or by video"], ["layers", "One record, so no repeated questions"], ["chat", "Patient queries tracked on the doctor’s home page"]] }
+    ]
+  },
   signup: [
     ["Create an account", "Create an account to get started.", [["Full name", "Your full name"], ["Mobile number", "Your contact number"], ["Email address", "Your email address"], ["Password", "8+ characters"]], ["Sign up"]],
     ["Registration and specialization", "This is so we can verify your medical registration and help patients find you.", [["Medical registration number", "Enter your registration number"], ["Specialization", "Select your specialization", 1], ["Years of experience", "Choose from the list", 1], ["Clinic name and address", "Address, city, state, country, PIN code"], ["Type of consultation", "Select a type of consultation", 1]], ["Continue"]],

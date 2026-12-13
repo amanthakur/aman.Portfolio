@@ -234,3 +234,88 @@ export function SignupStepper() {
     </div>
   );
 }
+
+/* ---------- UX research: questions, methods, and what each finding changed ---------- */
+type ResearchData = {
+  readonly questions: readonly string[];
+  readonly methods: readonly (readonly [string, string, string])[];
+  readonly insights: readonly (readonly [string, string])[];
+  readonly test?: string;
+};
+export function Research({ data }: { data: ResearchData }) {
+  return (
+    <div className="research">
+      <div className="rq">
+        <h3>What I set out to learn</h3>
+        <ul>{data.questions.map(q => <li key={q}>{q}</li>)}</ul>
+      </div>
+      <div>
+        <h3>How</h3>
+        <ul className="methods">{data.methods.map(([i, t, d]) => (
+          <li key={t}><span className="badge"><Icon name={i} /></span><span><b>{t}</b><span className="small muted">{d}</span></span></li>
+        ))}</ul>
+      </div>
+      <div>
+        <h3>What I learned, and what it changed</h3>
+        <ul className="insights js-draw">
+          <li className="ins-head" aria-hidden="true"><span>Finding</span><span /><span>Design response</span></li>
+          {data.insights.map(([heard, so], n) => (
+            <li key={heard} style={{ "--d": n } as CSSProperties}>
+              <p>{heard}</p>
+              <span className="ins-arrow" aria-hidden="true"><Icon name="right" /></span>
+              <p className="ins-so"><span className="sr-only">Design response: </span>{so}</p>
+            </li>
+          ))}
+        </ul>
+        {data.test && <p className="ins-next"><Icon name="flag" />{data.test}</p>}
+      </div>
+    </div>
+  );
+}
+
+/* ---------- Personas: three people, one at a time ---------- */
+type Persona = {
+  readonly name: string; readonly initials: string; readonly role: string; readonly moment: string; readonly quote: string; readonly about: string;
+  readonly facts: readonly (readonly [string, string])[]; readonly goals: readonly string[]; readonly pains: readonly string[];
+  readonly answers: readonly (readonly [string, string])[];
+};
+export function Personas({ list, theme, id }: { list: readonly Persona[]; theme: string; id: string }) {
+  const [n, setN] = useState(0);
+  const p = list[n];
+  return (
+    <div className={`personas ${theme}`}>
+      <div className="p-tabs" role="tablist" aria-label="Personas">
+        {list.map((x, k) => (
+          <button key={x.name} type="button" role="tab" id={`${id}-pt${k}`} aria-controls={`${id}-pp`} aria-selected={k === n} tabIndex={k === n ? 0 : -1}
+            onClick={() => setN(k)} onKeyDown={e => arrow(e, k, list.length, setN)}>
+            <span className="mono-av" aria-hidden="true">{x.initials}</span>
+            <span><b>{x.name}</b><small>{x.role}</small></span>
+          </button>
+        ))}
+      </div>
+      <div className="p-panel" role="tabpanel" id={`${id}-pp`} aria-labelledby={`${id}-pt${n}`}>
+        <div className="enter" key={n}>
+          <div className="p-top">
+            <div className="p-id">
+              <span className="mono-av big" aria-hidden="true">{p.initials}</span>
+              <h3>{p.name}</h3>
+              <p className="muted">{p.role}</p>
+              <dl className="p-facts">{p.facts.map(([k, v]) => <div key={k}><dt>{k}</dt><dd>{v}</dd></div>)}</dl>
+            </div>
+            <div className="p-voice">
+              <p className="p-moment"><Icon name="clock" />{p.moment}</p>
+              <blockquote className="p-quote">“{p.quote}”</blockquote>
+              <p className="p-about">{p.about}</p>
+            </div>
+          </div>
+          <div className="p-cols">
+            <div><h4>Wants to</h4><ul className="p-list">{p.goals.map(g => <li key={g}>{g}</li>)}</ul></div>
+            <div><h4>Gets in the way</h4><ul className="p-list pains-l">{p.pains.map(g => <li key={g}>{g}</li>)}</ul></div>
+            <div className="p-gives"><h4>What the design gives {p.name.split(" ").slice(0, p.name.startsWith("Dr.") ? 2 : 1).join(" ")}</h4>
+              <ul>{p.answers.map(([i, t]) => <li key={t}><Icon name={i} />{t}</li>)}</ul></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
