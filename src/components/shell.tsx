@@ -4,6 +4,7 @@ import { CONFIG } from "../data/content";
 import { IMG } from "../data/images";
 import { Icon } from "../lib/icons";
 import { calm, decode } from "../lib/motion";
+import { applyTheme, useTheme } from "../lib/theme";
 import { useApp, type View } from "../state";
 import { CHIP, matchQuestion } from "./topics";
 import type { Match } from "../lib/answer";
@@ -126,7 +127,19 @@ export function TopBar({ view, drawer, onMenu, menuRef, topRef }: { view: View; 
         <button type="button" data-view="chat" aria-pressed={view === "chat"} onClick={() => setView("chat")}><Icon name="chat" />Chat</button>
         <button type="button" data-view="page" aria-pressed={view === "page"} onClick={() => setView("page")}><Icon name="rows" />Full page</button>
       </div>
+      <ThemeButton />
     </header>
+  );
+}
+
+/* ---------- Theme: one button that flips light and dark. The icon shows where it will take you. ---------- */
+export function ThemeButton({ className = "icon-btn theme-btn" }: { className?: string }) {
+  const { dark } = useTheme();
+  const label = dark ? "Switch to light theme" : "Switch to dark theme";
+  return (
+    <button type="button" className={className} aria-label={label} title={label} data-theme-toggle onClick={() => applyTheme(dark ? "light" : "dark")}>
+      <Icon name={dark ? "sun" : "moon"} />
+    </button>
   );
 }
 

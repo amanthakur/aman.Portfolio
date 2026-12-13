@@ -5,6 +5,7 @@ import { IMG } from "../data/images";
 import { dotField, palette } from "../lib/field";
 import { Icon } from "../lib/icons";
 import { decode } from "../lib/motion";
+import { useThemeKey } from "../lib/theme";
 import { useApp } from "../state";
 
 export function Pic({ k, alt = "" }: { k: string; alt?: string }) {
@@ -40,15 +41,16 @@ export function ResumeBtn({ primary }: { primary?: boolean }) {
 /* Scattered dots that settle into a shape. Starts when `run` is true, replays when remounted. */
 export function DotField({ shape, tone, label, run = true }: { shape: string; tone: string; label?: string; run?: boolean }) {
   const ref = useRef<HTMLCanvasElement>(null);
+  const themeKey = useThemeKey();
   useEffect(() => {
     const canvas = ref.current;
     if (!run || !canvas) return;
     let api: ReturnType<typeof dotField> | null = null, gone = false;
-    const start = () => { if (!gone) api = dotField(canvas, shape, palette(tone)); };
+    const start = () => { if (!gone) api = dotField(canvas, shape, palette(tone, canvas)); };
     if (shape === "letter" && document.fonts) document.fonts.load('800 100px "Geist Mono"').then(start, start);
     else start();
     return () => { gone = true; api?.stop(); };
-  }, [run, shape, tone]);
+  }, [run, shape, tone, themeKey]);
   return label
     ? <canvas ref={ref} data-field={shape} role="img" aria-label={label} />
     : <canvas ref={ref} data-field={shape} aria-hidden="true" />;

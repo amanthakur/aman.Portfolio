@@ -2,6 +2,8 @@
    The dot field: scattered data points that settle into a shape.
    It plays once (under 3 seconds), then rests until the pointer moves.
    ========================================================= */
+import { isDarkAt } from "./theme";
+
 type Draw = (c: CanvasRenderingContext2D, s: number) => void;
 
 const FIELD_SHAPES: Record<string, Draw> = {
@@ -155,9 +157,9 @@ export function dotField(canvas: HTMLCanvasElement, shape: string, palette: stri
   };
 }
 
-/* Colours for each field, chosen for the light or dark appearance. */
-export function palette(name: string): string[] {
-  const dark = matchMedia("(prefers-color-scheme:dark)").matches;
+/* Colours for each field, chosen for the light or dark theme in force where the canvas sits. */
+export function palette(name: string, at?: Element | null): string[] {
+  const dark = isDarkAt(at);
   const palettes: Record<string, string[]> = {
     brand: dark ? ["#f5f5f5", "#b29df9", "#d4c8fc", "#f3a6cc"] : ["#2e2e2e", "#7f38b2", "#b29df9", "#e27ab0"],
     /* For dots on the inverted fill: a dark card in light mode, a light card in dark mode. */

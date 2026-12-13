@@ -2,6 +2,7 @@
    colour swatches with contrast, easing curves you can play, and the layout for one component. */
 import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { bezier, ratio, toHex } from "./tokens";
+import { Icon } from "../lib/icons";
 
 /* ---------- Live measurement ---------- */
 export type Probe = { label: string; sel: string; show?: (keyof typeof READ)[] };
@@ -151,8 +152,8 @@ export function ComponentDoc({ d }: { d: Doc }) {
         {d.a11y && <section><h4>Accessibility</h4><ul>{d.a11y.map(a => <li key={a}>{a}</li>)}</ul></section>}
         {(d.use || d.avoid) && (
           <section className="ds-dodont">
-            {d.use && <div className="ds-do"><h4>Use it for</h4><ul>{d.use.map(a => <li key={a}>{a}</li>)}</ul></div>}
-            {d.avoid && <div className="ds-dont"><h4>Don’t</h4><ul>{d.avoid.map(a => <li key={a}>{a}</li>)}</ul></div>}
+            {d.use && <div className="ds-do"><h4>Use it for</h4><ul>{d.use.map(a => <li key={a}><Icon name="check" />{a}</li>)}</ul></div>}
+            {d.avoid && <div className="ds-dont"><h4>Avoid</h4><ul>{d.avoid.map(a => <li key={a}><Icon name="close" />{a}</li>)}</ul></div>}
           </section>
         )}
       </div>

@@ -281,3 +281,15 @@ html[data-vt="fade"]::view-transition-new(content){animation:fade-in .32s var(--
 @media (prefers-color-scheme:dark){.win img,.phone img,.portrait img,.float img,.device img,.pair .phone img{outline-color:oklch(1 0 0 / .1)}}
 /* Numbers that line up */
 .steps button span,.loop-steps .n,.form-card .step-of,.spot,.film b span,.meta dd{font-variant-numeric:tabular-nums}
+
+/* ---------- Theme switch ---------- */
+.theme-btn{margin-left:.25rem;color:var(--ink-2)}
+.theme-btn:hover{color:var(--ink)}
+.theme-btn .i{transition:rotate .5s var(--ease)}
+.theme-btn:active .i{rotate:-30deg}
+/* Switching themes cross-fades the whole window once. */
+html[data-vt="theme"]::view-transition-old(root){animation:fade-out .28s var(--emph-out) both}
+html[data-vt="theme"]::view-transition-new(root){animation:fade-in-flat .36s var(--emph-in) both}
+html[data-vt="theme"]::view-transition-old(content),html[data-vt="theme"]::view-transition-new(content){animation:none}
+@keyframes fade-in-flat{from{opacity:0}}
+@media (max-width:420px){.theme-btn{margin-left:0;width:40px}}

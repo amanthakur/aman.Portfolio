@@ -9,7 +9,8 @@ import { IMG } from "../data/images";
 import { BRAND_NAMES, ICON_NAMES, Icon } from "../lib/icons";
 import { matchQuestion } from "../lib/answer";
 import { CHIP } from "../components/topics";
-import { useIndicator } from "../components/shell";
+import { ThemeButton, useIndicator } from "../components/shell";
+import { applyTheme, useTheme, type Theme } from "../lib/theme";
 import { DotField } from "../components/ui";
 import {
   AiShowcase, AiTools, ContactForm, Education, Hero, Hobbies, Industries, ProcessLanes, Skills, StoryDemo, Tiles, Timeline
@@ -25,7 +26,7 @@ const UPDATED = "December 2026";
 /* ---------- Index ---------- */
 const INDEX: [string, [string, string][]][] = [
   ["Start", [["overview", "Overview"], ["principles", "Principles"]]],
-  ["Foundations", [["colour", "Colour"], ["type", "Typography"], ["layout", "Spacing and layout"], ["shape", "Shape and depth"], ["icons", "Icons"], ["motion", "Motion"]]],
+  ["Foundations", [["colour", "Colour"], ["type", "Typography"], ["layout", "Spacing and layout"], ["shape", "Shape and depth"], ["icons", "Icons"], ["motion", "Motion"], ["themes", "Light and dark"]]],
   ["Components", [["c-button", "Buttons"], ["c-iconbtn", "Icon and send buttons"], ["c-chip", "Chips"], ["c-hl", "Inline links"], ["c-nav", "Menu item"], ["c-seg", "Segmented control"], ["c-tabs", "Tabs"], ["c-composer", "Composer"], ["c-search", "Search and filters"], ["c-field", "Form fields"], ["c-tags", "Tags"], ["c-list", "Lists"], ["c-card", "Cards"], ["c-shead", "Section head"], ["c-note", "Notes and quotes"], ["c-status", "Status and feedback"], ["c-chat", "Conversation"]]],
   ["Modules", [["m-hero", "Hero statement"], ["m-tile", "Work tile"], ["m-career", "Career"], ["m-journey", "Journey"], ["m-ai", "AI rules panels"], ["m-dd", "Double diamond"], ["m-orbit", "AI tools orbit"], ["m-finder", "Skills finder"], ["m-brain", "Outside work brain"], ["m-story", "Story chart"], ["m-contact", "Contact"], ["m-field", "Dot field"]]],
   ["Guidelines", [["voice", "Voice and writing"], ["a11y", "Accessibility"], ["changelog", "Changelog"]]]
@@ -60,7 +61,10 @@ export function DesignSystem() {
             </div>
           ))}
         </nav>
-        <a className="btn ds-back" href="/"><Icon name="left" />Back to the portfolio</a>
+        <div className="ds-side-foot">
+          <ThemeSwitch />
+          <a className="ds-back" href="/"><Icon name="left" />Back to the portfolio</a>
+        </div>
       </aside>
       <button type="button" className="ds-menu icon-btn" aria-label={menu ? "Close contents" : "Open contents"} aria-expanded={menu} onClick={() => setMenu(m => !m)}>
         <Icon name={menu ? "close" : "menu"} />
@@ -74,6 +78,7 @@ export function DesignSystem() {
         <Shape />
         <Icons />
         <Motion />
+        <Themes />
         <Components />
         <Modules />
         <Voice />
@@ -88,13 +93,14 @@ export function DesignSystem() {
   );
 }
 
-function Section({ id, title, lede, children }: { id: string; title: string; lede?: string; children: ReactNode }) {
+function Section({ id, title, lede, note, children }: { id: string; title: string; lede?: string; note?: string; children: ReactNode }) {
   return (
     <section className="ds-sec" id={id} aria-labelledby={`${id}-t`}>
-      <div className="shead">
+      <header className="ds-head">
         <h2 id={`${id}-t`}>{title}</h2>
-        {lede && <p className="slede">{lede}</p>}
-      </div>
+        {note && <p className="note ds-margin" aria-hidden="true">{note}</p>}
+        {lede && <p className="ds-lede">{lede}</p>}
+      </header>
       {children}
     </section>
   );
@@ -104,22 +110,25 @@ function Section({ id, title, lede, children }: { id: string; title: string; led
    Start
    ========================================================= */
 function Overview() {
-  const tokens = Object.keys(L).length;
   return (
-    <section className="ds-hero" id="overview" aria-labelledby="overview-t">
-      <p className="ds-kicker">Version {VERSION}, updated {UPDATED}</p>
-      <h1 id="overview-t">Aman Design System</h1>
-      <p className="ds-lead">The colours, type, spacing, motion and components that make up Aman’s portfolio, with the reasons behind them. Every example on this page is the live component, and every value is read from the site’s stylesheets, so what you see here is what ships.</p>
-      <ul className="ds-stats">
-        <li><b>{tokens}</b><span>design tokens</span></li>
-        <li><b>{ICON_NAMES.length + BRAND_NAMES.length}</b><span>icons</span></li>
-        <li><b>{COMPONENTS.length}</b><span>components</span></li>
-        <li><b>12</b><span>modules</span></li>
-      </ul>
-      <div className="ds-how">
-        <div><h3>What it is for</h3><p>A portfolio you can ask questions. It runs as a chat or as one long page, in light and dark, from a 320 px phone to a wide desktop. The system keeps both views consistent and keeps the work in front.</p></div>
-        <div><h3>How it is built</h3><p>React 19 and plain CSS. Tokens are CSS custom properties on <code>:root</code>, with a dark set under <code>prefers-color-scheme</code>. Components size themselves with container queries, so a module works the same in a chat answer and on the full page.</p></div>
-        <div><h3>How to read it</h3><p>Foundations first, then components (small, reusable controls), then modules (the larger pieces built from them). Each entry lists anatomy, specs, states, behaviour and accessibility. Grey boxes under each demo show the values measured in your browser.</p></div>
+    <section className="ds-cover" id="overview" aria-labelledby="overview-t">
+      <div className="ds-cover-text">
+        <p className="ds-kicker">Version {VERSION}, {UPDATED}</p>
+        <h1 id="overview-t">Aman Design System</h1>
+        <div className="ds-letter">
+          <p>I built my portfolio the way I build products: one set of decisions, used everywhere. This page writes those decisions down. The colours, the type, the spacing, how things move, and every component, each with the reason it looks and behaves the way it does.</p>
+          <p>Nothing here is a mock-up. Each example is the component the site runs, and each value is read from the site’s own stylesheets. If I change a colour tomorrow, this page changes with it.</p>
+        </div>
+        <p className="note ds-sign">Aman</p>
+      </div>
+      <figure className="ds-cover-art">
+        <div className="ds-cover-field"><DotField shape="letter" tone="brand" label="Scattered dots gather into a lowercase letter a, the portfolio’s mark." /></div>
+        <figcaption className="note">the mark is made of the same dots as the site</figcaption>
+      </figure>
+      <div className="ds-read">
+        <div><h3>What it covers</h3><p>A portfolio you can ask questions, as a chat or as one long page, in light and dark, from a 320 px phone to a wide desktop.</p></div>
+        <div><h3>How it is built</h3><p>React 19 and plain CSS. Tokens are custom properties on <code>:root</code>; components size themselves with container queries, so a module looks right in a chat answer and on the full page.</p></div>
+        <div><h3>How to read it</h3><p>Foundations, then components, then the larger modules. Under each live example, the values your browser actually drew.</p></div>
       </div>
     </section>
   );
@@ -134,10 +143,10 @@ function Principles() {
     ["Same in both modes, at every size", "Every token has a dark value. Every module is checked at 320, 390 and 1440 px wide. Touch targets grow on coarse pointers.", "Chips are 40 px tall with a mouse and 44 px on touch."]
   ];
   return (
-    <Section id="principles" title="Principles" lede="Five decisions that every component in this system follows. When two rules disagree, the earlier one wins.">
+    <Section id="principles" title="Principles" note="when two disagree, the first one wins" lede="Five decisions every part of the site follows.">
       <ol className="ds-principles">
-        {P.map(([t, d, e], i) => (
-          <li key={t}><span className="ds-n">{String(i + 1).padStart(2, "0")}</span><div><h3>{t}</h3><p>{d}</p><p className="ds-eg"><Icon name="check" />{e}</p></div></li>
+        {P.map(([t, d, e]) => (
+          <li key={t}><h3>{t}</h3><p>{d}</p><p className="ds-eg">{e}</p></li>
         ))}
       </ol>
     </Section>
@@ -165,7 +174,8 @@ function Colour() {
   const tints: [string, string][] = [["--hl-grey", "Company names"], ["--hl-lav", "Primary links in the statement"], ["--hl-pink", "Work links"], ["--hl-yel", "Contact and company"]];
   const notes: [string, string][] = [["--note-y", "Yellow note"], ["--note-l", "Lavender note"], ["--note-s", "Pink note"], ["--mint", "Pink wash"], ["--peri", "Lavender wash"]];
   return (
-    <Section id="colour" title="Colour" lede="Neutral greys from the Microsoft Design palette carry the interface; one purple marks what you can act on. Values below are read live from base.css.">
+    <Section id="colour" title="Colour" note="one purple, on purpose" lede="Neutral greys from the Microsoft Design palette carry the interface; one purple marks what you can act on. Values below are read live from base.css.">
+      <PaletteStrip />
       <h3 className="ds-h3">Core tokens</h3>
       <p className="ds-p">Contrast is the token against the page (or, for fills, against the text placed on them), light then dark. Body text needs 4.5:1, large text and control borders need 3:1.</p>
       <div className="ds-swatches">
@@ -233,7 +243,7 @@ function Type() {
     ["Note", "Margin notes, Newsreader italic 21 px", { font: "italic 400 1.3rem/1 var(--serif)" }, "noise → signal"]
   ];
   return (
-    <Section id="type" title="Typography" lede="Three families, each with one job. Geist Mono speaks, the Segoe UI body explains, Newsreader italic whispers in the margin.">
+    <Section id="type" title="Typography" note="mono talks, sans explains" lede="Three families, each with one job. Geist Mono speaks, the Segoe UI body explains, Newsreader italic whispers in the margin.">
       <div className="ds-families">
         <div><span style={{ font: "800 3rem/1 var(--mono)", letterSpacing: "-.05em" }}>Aa</span><h3>Geist Mono</h3><p>Display, titles, numbers and years. Weights 500 to 800, always tight tracking (−0.02 to −0.06 em). Every character the same width, so the decoding text and counters never shift.</p><code>--mono</code></div>
         <div><span style={{ font: "600 3rem/1 var(--sans)" }}>Aa</span><h3>Segoe UI, then Selawik</h3><p>Body text and every control. Uses the visitor’s Segoe UI on Windows; elsewhere Selawik, Microsoft’s open metric match, so line breaks hold. Weights 400 and 600.</p><code>--sans</code></div>
@@ -268,7 +278,7 @@ function Type() {
 function Layout() {
   const sp = ["--space-xs", "--space-s", "--space-m", "--space-l", "--space-xl", "--space-2xl"];
   return (
-    <Section id="layout" title="Spacing and layout" lede="Six steps on an 8 px rhythm, one card padding that scales with its container, and a shell with three fixed pieces.">
+    <Section id="layout" title="Spacing and layout" note="eight, and its friends" lede="Six steps on an 8 px rhythm, one card padding that scales with its container, and a shell with three fixed pieces.">
       <div className="ds-space">
         {sp.map(k => (
           <div key={k}><code>{k}</code><span className="ds-mono">{L[k]}</span><i style={{ width: L[k] }} /></div>
@@ -319,7 +329,7 @@ function Shape() {
     ["--lift", L["--lift"], "Hover lift on work tiles and the rail when it opens over the page."]
   ];
   return (
-    <Section id="shape" title="Shape and depth" lede="Radius grows with the size of the thing. Depth comes from soft shadows and 1 px rings; blur is kept for the two bars that float over content.">
+    <Section id="shape" title="Shape and depth" note="bigger thing, rounder corner" lede="Radius grows with the size of the thing. Depth comes from soft shadows and 1 px rings; blur is kept for the two bars that float over content.">
       <div className="ds-radii">
         {radii.map(([r, u]) => <div key={r}><i style={{ borderRadius: r === "999 px" ? "999px" : r.replace(" ", "") }} /><b>{r}</b><span>{u}</span></div>)}
       </div>
@@ -340,7 +350,7 @@ function Icons() {
   const [copied, setCopied] = useState("");
   const copy = (n: string) => { navigator.clipboard?.writeText(n).then(() => { setCopied(n); setTimeout(() => setCopied(""), 1400); }, () => {}); };
   return (
-    <Section id="icons" title="Icons" lede="One family drawn for this portfolio on a 24 px grid, round caps and joins, colour from currentColor. Click an icon to copy its name.">
+    <Section id="icons" title="Icons" note="drawn for this site" lede="One family drawn for this portfolio on a 24 px grid, round caps and joins, colour from currentColor. Click an icon to copy its name.">
       <div className="ds-icons">
         {ICON_NAMES.map(n => (
           <button key={n} type="button" onClick={() => copy(n)} aria-label={`Copy icon name ${n}`}>
@@ -397,7 +407,7 @@ function Motion() {
     ["Splash", "First visit per session", "About 2.6 s, skippable", "Greeting settles out of noise, then wipes up (clip-path 700 ms)"]
   ];
   return (
-    <Section id="motion" title="Motion" lede="Motion here answers what changed and where it went. It is short for frequent things, slower for rare ones, and it stops when people ask for less.">
+    <Section id="motion" title="Motion" note="if it moves, it explains" lede="Motion here answers what changed and where it went. It is short for frequent things, slower for rare ones, and it stops when people ask for less.">
       <h3 className="ds-h3">Easing</h3>
       <div className="ds-curves">{curves.map(([n, v, u, ms]) => <Curve key={n} name={n} value={v} use={u} ms={ms} />)}</div>
       <h3 className="ds-h3">Durations in use</h3>
@@ -480,7 +490,7 @@ function MarkerSweep() {
 function Components() {
   return (
     <section className="ds-sec" id="components" aria-labelledby="components-t">
-      <div className="shead"><h2 id="components-t">Components</h2><p className="slede">The small, reusable controls. Each one is shown live, measured in your browser, and documented with its states and rules.</p></div>
+      <header className="ds-head"><h2 id="components-t">Components</h2><p className="note ds-margin" aria-hidden="true">small parts, used everywhere</p><p className="ds-lede">The reusable controls. Each one is live, measured in your browser, and written up with its states and rules.</p></header>
       {COMPONENTS.map(d => <ComponentDoc key={d.id} d={d} />)}
     </section>
   );
@@ -829,7 +839,7 @@ function Modules() {
   ];
   return (
     <section className="ds-sec" id="modules" aria-labelledby="modules-t">
-      <div className="shead"><h2 id="modules-t">Modules</h2><p className="slede">The larger pieces of the portfolio, built from the components above. Shown live; most respond to clicks here as they do on the site.</p></div>
+      <header className="ds-head"><h2 id="modules-t">Modules</h2><p className="note ds-margin" aria-hidden="true">where the components meet</p><p className="ds-lede">The larger pieces of the portfolio, built from the components above. Most respond to clicks here as they do on the site.</p></header>
       {M.map(d => <ComponentDoc key={d.id} d={d} />)}
     </section>
   );
@@ -840,7 +850,7 @@ function Modules() {
    ========================================================= */
 function Voice() {
   return (
-    <Section id="voice" title="Voice and writing" lede="Words are part of the design. They say what something is or does, in my voice, without selling.">
+    <Section id="voice" title="Voice and writing" note="say it like a person" lede="Words are part of the design. They say what something is or does, in my voice, without selling.">
       <Table head={["Rule", "Example"]} rows={[
         ["First person, plain verbs", "“I design the part of AI that people actually touch.”"],
         ["Labels say what happens", "“Open case study”, “Download resume”, “Copy email”. Never “Submit” or “Learn more”."],
@@ -851,8 +861,8 @@ function Voice() {
         ["Numbers as digits", "“11 years”, “5.2 s”, “44 px”"]
       ]} />
       <div className="ds-dodont ds-dodont-wide">
-        <div className="ds-do"><h4>Write</h4><ul><li>“Three products I led from research to release.”</li><li>“Send message”</li><li>“What I do when I’m away from the screen.”</li></ul></div>
-        <div className="ds-dont"><h4>Don’t write</h4><ul><li>“Passionate about crafting delightful experiences.”</li><li>“Let’s go!”</li><li>“Unlock the power of AI-driven innovation.”</li></ul></div>
+        <div className="ds-do"><h4>Write</h4><ul><li><Icon name="check" />“Three products I led from research to release.”</li><li><Icon name="check" />“Open email draft”</li><li><Icon name="check" />“What I do when I’m away from the screen.”</li></ul></div>
+        <div className="ds-dont"><h4>Not</h4><ul><li><Icon name="close" />“Passionate about crafting delightful experiences.”</li><li><Icon name="close" />“Let’s go!”</li><li><Icon name="close" />“Unlock the power of AI-driven innovation.”</li></ul></div>
       </div>
     </Section>
   );
@@ -860,7 +870,7 @@ function Voice() {
 
 function Access() {
   return (
-    <Section id="a11y" title="Accessibility" lede="The floor every component meets. Checked by automated contrast, overflow and keyboard tests before each release.">
+    <Section id="a11y" title="Accessibility" note="the floor, not the ceiling" lede="The floor every component meets. Checked by automated contrast, overflow and keyboard tests before each release.">
       <Table head={["Area", "Standard"]} rows={[
         ["Contrast", `Body text 4.5:1 or more in both modes; large text and control borders 3:1. --ink-2 is ${ratio(L["--ink-2"], L["--bg"])} on the light page and ${ratio(D["--ink-2"], D["--bg"])} on the dark one.`],
         ["Focus", "A visible ring on every control: 3 px --accent by default, 2 px --ink on custom controls where purple would clash."],
@@ -880,6 +890,106 @@ function Changelog() {
     <Section id="changelog" title="Changelog">
       <Table head={["Version", "Changes"]} rows={[
         ["1.0, December 2026", "First published version: Microsoft Design colour palette, Geist Mono headings, the hero statement with inline links, the threads double diamond, the larger brain, and the Outside work section."]
+      ]} />
+    </Section>
+  );
+}
+
+/* =========================================================
+   Colour, at a glance: the palette in the proportions the site uses it
+   ========================================================= */
+function PaletteStrip() {
+  const parts: [string, number][] = [["--bg", 30], ["--surface", 19], ["--surface-2", 11], ["--side-bg", 7], ["--line", 3], ["--ink-2", 9], ["--ink", 12], ["--accent", 7], ["--accent-soft", 2]];
+  const strip = (v: Record<string, string>, label: string) => (
+    <div className="ds-strip" aria-label={`${label} palette`} role="img">
+      {parts.map(([k, w]) => (
+        <span key={k} style={{ flexGrow: w, background: v[k] }} title={`${k} ${v[k]}`}>
+          {w >= 5 && <i style={{ color: k === "--ink" || k === "--ink-2" || k === "--accent" ? v["--bg"] : v["--ink"] }}>{k.replace("--", "")}</i>}
+        </span>
+      ))}
+    </div>
+  );
+  return (
+    <figure className="ds-strips">
+      {strip(L, "Light")}
+      {strip(D, "Dark")}
+      <figcaption>Widths follow how much of the screen each colour covers on a typical page. Mostly page and surface, a little ink, a sliver of purple.</figcaption>
+    </figure>
+  );
+}
+
+/* =========================================================
+   Light and dark
+   ========================================================= */
+export function ThemeSwitch() {
+  const { theme } = useTheme();
+  const opts: [Theme, string, string][] = [["system", "auto", "Device"], ["light", "sun", "Light"], ["dark", "moon", "Dark"]];
+  return (
+    <div className="toggle ds-theme-switch" role="group" aria-label="Theme">
+      {opts.map(([t, ic, label]) => (
+        <button key={t} type="button" aria-pressed={theme === t} onClick={() => applyTheme(t)}><Icon name={ic} />{label}</button>
+      ))}
+    </div>
+  );
+}
+
+function ThemePreview({ mode }: { mode: "light" | "dark" }) {
+  return (
+    <div className="ds-preview" data-theme={mode}>
+      <p className="ds-preview-tag">{mode === "light" ? "Light" : "Dark"}</p>
+      <div className="ds-preview-top">
+        <p className="hi"><img src={IMG.avatar} alt="" /><span><b>Namaste, I’m Aman</b><span>Product designer for AI</span></span></p>
+        <div className="ds-preview-field"><DotField shape="letter" tone="brand" /></div>
+      </div>
+      <div className="hero in" style={{ display: "block", padding: 0 }}>
+        <p className="statement" style={{ fontSize: "1.25rem", maxWidth: "none" }}>I <a href="#themes" className="hl hl-lav">build the system</a> and <a href="#themes" className="hl hl-pink">ship the product</a>.</p>
+      </div>
+      <div className="row">
+        <button type="button" className="btn primary"><Icon name="work" />See the work</button>
+        <button type="button" className="btn"><Icon name="mail" />Write to me</button>
+      </div>
+      <div className="row">
+        <span className="r-now">Now</span>
+        <button type="button" className="chip"><Icon name="sliders" />Skills and tools</button>
+        <button type="button" className="chip"><Icon name="coffee" />Outside work</button>
+      </div>
+      <div className="card ds-preview-card">
+        <span className="badge"><Icon name="layers" /></span>
+        <div><h4>Design systems</h4><p className="muted small">Tokens, components and the docs that keep them honest.</p></div>
+      </div>
+    </div>
+  );
+}
+
+function Themes() {
+  return (
+    <Section id="themes" title="Light and dark" note="dark is designed, not inverted" lede="The site follows the device until someone picks a theme with the sun or moon button in the top bar. The choice is remembered in that browser. Both previews below are live and use the same components.">
+      <div className="ds-pair">
+        <ThemePreview mode="light" />
+        <ThemePreview mode="dark" />
+      </div>
+      <h3 className="ds-h3">The switch</h3>
+      <div className="ds-switches">
+        <div><ThemeButton className="icon-btn theme-btn ds-theme-btn" /><p>In the portfolio’s top bar. One press flips the theme; the icon shows where it will take you.</p></div>
+        <div><ThemeSwitch /><p>Here and in the docs: three choices, including going back to the device setting.</p></div>
+      </div>
+      <h3 className="ds-h3">How the dark palette is chosen</h3>
+      <Table rows={[
+        ["Surfaces rise lighter", `Page ${D["--bg"]}, cards ${D["--surface"]}, tracks ${D["--surface-2"]}. In the dark, closer means lighter, the way light falls.`],
+        ["Ink is never pure white", `Text is ${D["--ink"]} (${ratio(D["--ink"], D["--bg"])}); secondary text ${D["--ink-2"]} (${ratio(D["--ink-2"], D["--bg"])}). Pure white on near-black vibrates.`],
+        ["Purple becomes lavender", `${L["--accent"]} would sink into the dark page, so the accent lifts to ${D["--accent"]} (${ratio(D["--accent"], D["--bg"])}).`],
+        ["Tints deepen, they don’t glow", "Highlight tints and notes drop to dark, low-saturation versions so the text on them stays the brightest thing."],
+        ["Shadows get heavier", "On a dark page a soft shadow disappears, so --shadow and --lift are darker and wider."],
+        ["Pictures get an edge", "Screenshots carry a 1 px outline at 10% white so white product screens don’t glare out of the page."],
+        ["Project colours stay", "Case study themes are already dark brand colours and read the same in both."]
+      ]} />
+      <h3 className="ds-h3">How it works</h3>
+      <Table rows={[
+        ["One attribute", "The choice is data-theme=\"light\" or \"dark\" on <html>; no attribute means follow the device."],
+        ["Written once", "Dark rules are written once, inside @media (prefers-color-scheme: dark). The build copies each one so it also answers to data-theme, and to a dark area inside a light page, which is how the previews above work."],
+        ["No flash", "A two-line script in the page head applies the saved choice before anything is drawn."],
+        ["Everything follows", "Canvases (the dot mark, the brain, the journey years) redraw in the new palette, and the browser’s own toolbar colour changes too."],
+        ["A quiet change", "The window cross-fades, out in 280 ms and in over 360 ms. With reduced motion it switches at once."]
       ]} />
     </Section>
   );

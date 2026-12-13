@@ -7,6 +7,7 @@ import { Icon, type IconName } from "../lib/icons";
 import { brain, brainSpot, type BrainApi } from "../lib/brain";
 import { palette } from "../lib/field";
 import { calm } from "../lib/motion";
+import { useThemeKey } from "../lib/theme";
 import { useApp } from "../state";
 import { ContactBtn, DotField, Pic } from "./ui";
 
@@ -291,13 +292,18 @@ export function About() {
 export function Hobbies() {
   const canvas = useRef<HTMLCanvasElement>(null), box = useRef<HTMLDivElement>(null);
   const api = useRef<BrainApi | null>(null);
-  const touched = useRef(false);
+  const touched = useRef(false), played = useRef(false);
   const [at, setAt] = useState(0);
+  const atRef = useRef(0);
+  atRef.current = at;
+  /* Redrawn when the theme changes, keeping the chosen interest. */
+  const themeKey = useThemeKey();
   useEffect(() => {
     const c = canvas.current, el = box.current;
     if (!c || !el) return;
-    api.current = brain(c, HOBBIES.map(h => [h[3], h[4]] as const), palette("brand"), calm());
-    let timer = 0, k = 0, played = false;
+    api.current = brain(c, HOBBIES.map(h => [h[3], h[4]] as const), palette("brand", c), calm());
+    api.current.select(atRef.current);
+    let timer = 0, k = atRef.current;
     const tour = () => {
       if (touched.current || k >= HOBBIES.length - 1) return;
       k += 1; setAt(k);
@@ -305,13 +311,13 @@ export function Hobbies() {
     };
     const io = new IntersectionObserver(([e]) => {
       api.current?.run(e.isIntersecting);
-      if (e.isIntersecting && !played && !calm()) { played = true; timer = window.setTimeout(tour, 2600); }
+      if (e.isIntersecting && !played.current && !calm()) { played.current = true; timer = window.setTimeout(tour, 2600); }
     }, { threshold: .25 });
     io.observe(el);
     const vis = () => { if (document.hidden) api.current?.run(false); };
     document.addEventListener("visibilitychange", vis);
     return () => { io.disconnect(); clearTimeout(timer); document.removeEventListener("visibilitychange", vis); api.current?.stop(); api.current = null; };
-  }, []);
+  }, [themeKey]);
   useEffect(() => { api.current?.select(at); }, [at]);
   const pick = (k: number) => { touched.current = true; setAt(k); };
   /* Pointing near a hub picks it. */

@@ -4,6 +4,7 @@
    and one set of dots re-forms into each chapter's year.
    ========================================================= */
 import { useEffect, useLayoutEffect, useRef, useState, type CSSProperties, type KeyboardEvent, type PointerEvent } from "react";
+import { useThemeKey } from "../lib/theme";
 import { JOURNEY, PROJECTS } from "../data/content";
 import { palette } from "../lib/field";
 import { Icon } from "../lib/icons";
@@ -21,6 +22,7 @@ const YEARS = [...new Set(JOURNEY.map(j => j[0]))];
 const LAST = JOURNEY.length - 1;
 
 export function JourneyCard() {
+  const themeKey = useThemeKey();
   const { openJourney } = useApp();
   const box = useRef<HTMLDivElement>(null), canvas = useRef<HTMLCanvasElement>(null);
   const stops = useRef<(HTMLButtonElement | null)[]>([]);
@@ -36,13 +38,13 @@ export function JourneyCard() {
     let gone = false;
     const start = () => {
       if (gone) return;
-      morph.current = dotMorph(c, YEARS, palette("inverse"), calm(), 24);
+      morph.current = dotMorph(c, YEARS, palette("inverse", c), calm(), 24);
       morph.current.show(JOURNEY[iRef.current][0]);
     };
     if (document.fonts) document.fonts.load('800 100px "Geist Mono"').then(start, start);
     else start();
     return () => { gone = true; morph.current?.stop(); morph.current = null; };
-  }, []);
+  }, [themeKey]);
   const iRef = useRef(i);
   iRef.current = i;
   useEffect(() => { morph.current?.show(year); }, [year]);
@@ -152,6 +154,7 @@ function riderAt(lut: [number, number][], f: number): [number, number] {
 
 /* at: the slide to open on. 0 is the opening; chapter n is slide n + 1. */
 export function JourneyOverlay({ open, at = 0 }: { open: boolean; at?: number }) {
+  const themeKey = useThemeKey();
   const { closeJourney, openCase, contact, announce } = useApp();
   const box = useRef<HTMLDivElement>(null), track = useRef<HTMLDivElement>(null);
   const canvas = useRef<HTMLCanvasElement>(null), fill = useRef<SVGPathElement>(null);
@@ -167,13 +170,13 @@ export function JourneyOverlay({ open, at = 0 }: { open: boolean; at?: number })
     let gone = false;
     const start = () => {
       if (gone) return;
-      morph.current = dotMorph(c, [...new Set(JOURNEY.map(j => j[0])), "next"], palette("brand"), calm());
+      morph.current = dotMorph(c, [...new Set(JOURNEY.map(j => j[0])), "next"], palette("brand", c), calm());
       morph.current.show(labelAt(shown.current));
     };
     if (document.fonts) document.fonts.load('800 100px "Geist Mono"').then(start, start);
     else start();
     return () => { gone = true; morph.current?.stop(); morph.current = null; };
-  }, [open]);
+  }, [open, themeKey]);
 
   /* The page scroll is the only clock. The browser snaps it to one chapter per screen, so wheel,
      trackpad, touch and keys all land cleanly; the track follows it one to one, with no easing lag. */
