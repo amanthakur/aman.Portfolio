@@ -290,15 +290,11 @@ p code,td code,li code{padding:1px 6px;border-radius:6px;background:var(--tint-2
   --neev-grad:linear-gradient(90deg,var(--n1),var(--n2),var(--n3),var(--n4),var(--n1))}
 @media (prefers-color-scheme:dark){.neev,.neev-ink{--n1:#b29df9;--n2:#ff8fbf;--n3:#6fd3e0;--n4:#ffc36b}}
 .neev-ink{background:var(--neev-grad);background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent}
-.neev{position:relative;display:inline-block;padding-bottom:.12em;margin-right:.08em}
+.neev{display:inline-block;margin-right:.08em}
 .neev-word{display:inline-flex}
 .neev-word>span{display:inline-block;color:transparent;background:var(--neev-grad);background-size:400% 100%;
   background-position:calc(var(--i) * 33.33% + var(--nx)) 0;-webkit-background-clip:text;background-clip:text;
   animation:neevDrop .7s cubic-bezier(.23,1,.32,1) both,neevDrift 6s ease-in-out .9s infinite alternate;animation-delay:calc(.1s + var(--i) * 90ms),.9s}
-.neev-base{position:absolute;left:.04em;right:.04em;bottom:0;height:.09em;border-radius:99px;background:var(--neev-grad);background-size:200% 100%;
-  transform-origin:left;animation:neevBase .8s cubic-bezier(.77,0,.175,1) .55s both,neevBar 9s linear 1.4s infinite}
 @keyframes neevDrop{from{opacity:0;transform:translateY(-.55em) rotate(-6deg)}60%{opacity:1}to{opacity:1;transform:none}}
 @keyframes neevDrift{to{--nx:100%}}
-@keyframes neevBase{from{transform:scaleX(0)}}
-@keyframes neevBar{to{background-position:200% 0}}
-@media (prefers-reduced-motion:reduce){.neev-word>span,.neev-base{animation:none}}
+@media (prefers-reduced-motion:reduce){.neev-word>span{animation:none}}

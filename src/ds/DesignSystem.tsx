@@ -110,12 +110,11 @@ function Section({ id, title, lede, note, children }: { id: string; title: strin
    Start
    ========================================================= */
 /* The name, laid like bricks on a foundation: four letters drop in, then the site's colours drift
-   through them and the bar beneath draws in. Screen readers hear the word once. */
+   through them. Screen readers hear the word once. */
 function Neev() {
   return (
     <span className="neev"><span className="sr-only">Neev</span>
       <span className="neev-word" aria-hidden="true">{[..."Neev"].map((c, i) => <span key={i} style={{ "--i": i } as CSSProperties}>{c}</span>)}</span>
-      <span className="neev-base" aria-hidden="true" />
     </span>
   );
 }
