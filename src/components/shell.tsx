@@ -10,7 +10,7 @@ import type { Match } from "../lib/answer";
 import { DotField } from "./ui";
 
 /* A pill that slides to whichever item in the group is selected. */
-function useIndicator(group: RefObject<HTMLElement | null>, pill: RefObject<HTMLSpanElement | null>, selector: string) {
+export function useIndicator(group: RefObject<HTMLElement | null>, pill: RefObject<HTMLSpanElement | null>, selector: string) {
   useLayoutEffect(() => {
     const g = group.current, p = pill.current;
     if (!g || !p) return;
@@ -102,6 +102,7 @@ export function Sidebar({ current, rail, drawer, compact, onRail, onCloseDrawer,
         ))}
       </nav>
       <div className="side-foot">
+        <a className="nav-item" href="/design-system/"><Icon name="layers" /><span className="lbl">Design system</span></a>
         <a className="nav-item" href={CONFIG.resume} target="_blank" rel="noopener"><Icon name="download" /><span className="lbl">Resume (PDF)</span></a>
         <div className="socials">
           {CONFIG.links.map(([n, u, i]) => <a key={n} href={u} target="_blank" rel="noopener" aria-label={n} title={n}><Icon name={i} /></a>)}

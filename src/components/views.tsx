@@ -85,6 +85,7 @@ export function PageView({ hidden }: { hidden: boolean }) {
         <Block id="workshop" title="Data storytelling workshop"><Workshop /></Block>
         <Block id="hobbies" title="Outside work" lede="What I do when I’m away from the screen."><Hobbies /></Block>
         <Block id="contact" title="Contact"><ContactForm key={pageSubject} subject={pageSubject} /></Block>
+        <p className="page-foot">Built with the <a href="/design-system/">Aman Design System</a>: the colours, type, components and motion behind this site.</p>
       </>
     </div>
   );

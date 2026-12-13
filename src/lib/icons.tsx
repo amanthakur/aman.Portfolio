@@ -76,6 +76,9 @@ const BRANDS: Record<string, string> = {
 };
 
 export type IconName = string;
+/* For the design system's icon sheet. */
+export const ICON_NAMES = Object.keys(ICONS);
+export const BRAND_NAMES = Object.keys(BRANDS);
 
 export function Icon({ name, className }: { name: IconName; className?: string }) {
   if (BRANDS[name]) {

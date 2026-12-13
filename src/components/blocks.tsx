@@ -133,7 +133,7 @@ const MOCKS: Record<string, ReactNode> = {
   )
 };
 
-function AiShowcase() {
+export function AiShowcase() {
   const ref = useRef<HTMLUListElement>(null);
   const [seen, setSeen] = useState(false);
   useEffect(() => {
@@ -181,7 +181,7 @@ const THREAD_D = THREADS.map((o, i) => {
 const sparkPath = (x: number, y: number, r: number) =>
   `M${x} ${y - r}C${x + r * .18} ${y - r * .18} ${x + r * .18} ${y - r * .18} ${x + r} ${y}C${x + r * .18} ${y + r * .18} ${x + r * .18} ${y + r * .18} ${x} ${y + r}C${x - r * .18} ${y + r * .18} ${x - r * .18} ${y + r * .18} ${x - r} ${y}C${x - r * .18} ${y - r * .18} ${x - r * .18} ${y - r * .18} ${x} ${y - r}Z`;
 
-function ProcessLanes() {
+export function ProcessLanes() {
   const ref = useRef<HTMLDivElement>(null);
   const [at, setAt] = useState(0);
   const [seen, setSeen] = useState(false);
@@ -554,7 +554,7 @@ export function Skills() {
 /* A clearly fictional data set that shows what the workshop teaches. */
 const WEEK: [string, number, string][] = [["Mon", 40, "#7b6cf0"], ["Tue", 46, "#17a98a"], ["Wed", 52, "#f0a63a"], ["Thu", 49, "#e8618a"], ["Fri", 82, "#2f83e8"], ["Sat", 61, "#8bb63d"], ["Sun", 38, "#c0693b"]];
 
-function StoryDemo() {
+export function StoryDemo() {
   const [told, setTold] = useState(false);
   return (
     <div className="story" data-story>
