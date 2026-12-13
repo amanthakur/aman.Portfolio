@@ -24,8 +24,6 @@ export const CaseOverlay = forwardRef<HTMLDivElement, { id: string | null; arriv
     /* Draw-in diagrams and sections that settle into place as they scroll in. */
     const draw = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); draw.unobserve(e.target); } }), { root: el, threshold: .3 });
     el.querySelectorAll(".js-draw").forEach(x => draw.observe(x));
-    const seen = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("seen"); seen.unobserve(e.target); } }), { root: el, rootMargin: "0px 0px -8% 0px", threshold: 0 });
-    el.querySelectorAll(".csec").forEach(x => seen.observe(x));
 
     const onScroll = () => {
       const top = el.scrollTop, max = el.scrollHeight - el.clientHeight;
@@ -38,7 +36,7 @@ export const CaseOverlay = forwardRef<HTMLDivElement, { id: string | null; arriv
     };
     el.addEventListener("scroll", onScroll, { passive: true });
     onScroll();
-    return () => { draw.disconnect(); seen.disconnect(); el.removeEventListener("scroll", onScroll); };
+    return () => { draw.disconnect(); el.removeEventListener("scroll", onScroll); };
     // The box ref is stable; the case id is what changes.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [id]);
@@ -57,7 +55,7 @@ export const CaseOverlay = forwardRef<HTMLDivElement, { id: string | null; arriv
 
   const name = PROJECTS.find(p => p.id === id)?.name ?? "";
   return (
-    <div ref={ref} className={`case${data ? " reveal" : ""}${arrive ? " arrive" : ""}`} id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden={!data}>
+    <div ref={ref} className={`case${arrive ? " arrive" : ""}`} id="case" role="dialog" aria-modal="true" aria-labelledby="caseTitle" hidden={!data}>
       {data && <>
         <div className="case-bar" ref={bar}>
           <button type="button" className="btn back" data-close onClick={() => closeCase(true)}><Icon name="left" /><span>All work</span></button>

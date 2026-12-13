@@ -11,7 +11,7 @@ import { CASES } from "./components/case/cases";
 import { Composer, Sidebar, Splash, TopBar } from "./components/shell";
 import { NAV_OF, START_CHIPS, TOPICS } from "./components/topics";
 import { ChatView, PageView } from "./components/views";
-import { calm, installRipple, morph, smooth } from "./lib/motion";
+import { calm, morph, smooth } from "./lib/motion";
 import { AppContext, type AppActions, type TopicOpts, type Turn, type View } from "./state";
 
 const QUIET = ["unknown", "direct", "hello", "bot", "thanks", "role", "industry", "tool"];
@@ -55,7 +55,6 @@ export default function App() {
   viewRef.current = view;
   caseOpen.current = !!caseId;
 
-  useEffect(installRipple, []);
 
   const markTopic = (id: string) => { lastTopic.current = id; setCurrent(NAV_OF[id] || id); };
 

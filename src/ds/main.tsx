@@ -3,7 +3,6 @@
 import { StrictMode, useCallback, useMemo, useRef, useState } from "react";
 import { createRoot } from "react-dom/client";
 import { AppContext, type AppActions } from "../state";
-import { installRipple } from "../lib/motion";
 import { DesignSystem } from "./DesignSystem";
 import "../styles/base.css";
 import "../styles/blocks.css";
@@ -41,5 +40,4 @@ function Root() {
   );
 }
 
-installRipple();
 createRoot(document.getElementById("root")!).render(<StrictMode><Root /></StrictMode>);

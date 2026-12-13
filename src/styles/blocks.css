@@ -41,9 +41,8 @@
 
 /* ---------- Work tiles ---------- */
 .tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1.25rem;container-type:inline-size}
-.tile{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:32px;background:var(--p-bg);color:var(--p-ink);isolation:isolate;transition:transform .35s var(--ease),box-shadow .35s var(--ease)}
+.tile{position:relative;display:flex;flex-direction:column;min-width:0;overflow:hidden;border-radius:32px;background:var(--p-bg);color:var(--p-ink);isolation:isolate;transition:transform .25s var(--emph-in),box-shadow .25s var(--emph-in)}
 .tile::before{content:"";position:absolute;inset:0;z-index:-1;background-image:radial-gradient(rgba(255,255,255,.13) 1px,transparent 1.5px);background-size:18px 18px;-webkit-mask-image:linear-gradient(140deg,#000,transparent 65%);mask-image:linear-gradient(140deg,#000,transparent 65%)}
-.tile:hover{transform:translateY(-4px);box-shadow:var(--lift)}
 .tile:has(.tile-open:focus-visible){outline:3px solid var(--accent);outline-offset:3px}
 .tile .txt{display:flex;flex-direction:column;gap:.7rem;padding:1.75rem 1.75rem 1rem}
 .tile .kind{display:flex;align-items:center;gap:.5rem;color:var(--p-accent);font-size:.875rem;font-weight:600}
@@ -54,26 +53,21 @@
 .tile-open:focus-visible{outline:0}
 .tile-open span{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--p-bg);color:var(--p-ink)}
 .tile-open span .i{width:1rem;height:1rem;transition:transform .3s var(--ease)}
-.tile:hover .tile-open span .i{transform:rotate(45deg)}
 .tile.wide{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr);min-height:23rem}
 .tile.wide .txt{justify-content:center;padding:2.25rem}
 .art{position:relative;min-height:14rem;overflow:hidden;margin-top:auto;pointer-events:none}
 .tile.wide .art{margin:0;min-height:0}
-.art .win{position:absolute;left:4%;top:13%;width:112%;transform:rotate(-3deg);transition:transform .5s var(--ease)}
-.tile:hover .art .win{transform:rotate(-1deg) translate(-2%,-2%)}
+.art .win{position:absolute;left:4%;top:13%;width:112%;transform:rotate(-3deg);transition:transform .3s var(--emph-in)}
 .win{border-radius:14px;background:#e9ebf1;padding:26px 6px 6px;box-shadow:0 30px 50px -20px rgba(0,0,0,.6);position:relative}
 .win::before{content:"";position:absolute;left:14px;top:9px;width:8px;height:8px;border-radius:50%;background:#c3c7d4;box-shadow:14px 0 #c3c7d4,28px 0 #c3c7d4}
 .win img{display:block;width:100%;height:auto;border-radius:8px}
 .phone{position:relative;border:6px solid #1f1f1f;border-radius:26px;overflow:hidden;background:#f3f3f3;box-shadow:0 24px 44px -20px rgba(0,0,0,.65)}
 .phone img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
 .art-qc{height:15rem}
-.art-qc .phone{position:absolute;width:31%;max-width:9.5rem;aspect-ratio:9/19.5;top:1.5rem;left:50%;transform:translateX(-50%);transition:transform .5s var(--ease)}
+.art-qc .phone{position:absolute;width:31%;max-width:9.5rem;aspect-ratio:9/19.5;top:1.5rem;left:50%;transform:translateX(-50%);transition:transform .3s var(--emph-in)}
 .art-qc .phone:nth-child(1){transform:translateX(-148%) translateY(1.5rem) rotate(-9deg)}
 .art-qc .phone:nth-child(2){z-index:1}
 .art-qc .phone:nth-child(3){transform:translateX(48%) translateY(1.5rem) rotate(9deg)}
-.tile:hover .art-qc .phone:nth-child(1){transform:translateX(-160%) translateY(1rem) rotate(-12deg)}
-.tile:hover .art-qc .phone:nth-child(2){transform:translateX(-50%) translateY(-.5rem)}
-.tile:hover .art-qc .phone:nth-child(3){transform:translateX(60%) translateY(1rem) rotate(12deg)}
 @container (max-width:40rem){
   .tile.wide{display:flex;min-height:0}
   .tile.wide .txt{padding:1.5rem 1.5rem 1rem}
@@ -554,17 +548,6 @@ details[open]>summary::after{transform:rotate(225deg)}
 @media (prefers-reduced-motion:reduce){.orb-arm,.orb-chip{animation:none}.orb-pause{display:none}}
 .page .facts-2 .sub{margin-top:0}
 
-/* Section arrival, driven by the scroll itself where the browser supports it: the hairline draws
-   across and the heading settles. Elsewhere the head is simply there. */
-@supports (animation-timeline:view()){
-  @media (prefers-reduced-motion:no-preference){
-    .page .shead{border-top-color:transparent;position:relative}
-    .page .shead::before{content:"";position:absolute;left:0;right:0;top:-1px;height:1px;background:var(--line);transform-origin:left;animation:shLine linear both;animation-timeline:view();animation-range:entry 10% cover 30%}
-    .page .shead h2,.page .shead .slede{animation:shIn linear both;animation-timeline:view();animation-range:entry 20% cover 32%}
-  }
-}
-@keyframes shLine{from{scale:0 1}to{scale:1 1}}
-@keyframes shIn{from{opacity:0;translate:0 14px}to{opacity:1;translate:0 0}}
 
 /* ---------- Hero statement: one sentence with tinted, clickable phrases ---------- */
 .hero{--hl-grey:#e8e8e8;--hl-lav:#e4d9fb;--hl-pink:#fbdbe9;--hl-yel:#fff0b3}
@@ -587,3 +570,13 @@ details[open]>summary::after{transform:rotate(225deg)}
 .hl:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
 @container (max-width:46rem){.hero .statement{font-size:clamp(1.2rem,5.9cqi,2rem);max-width:none}}
 @media (prefers-reduced-motion:reduce){.hl{transition:filter .15s}.hero:not(.in) .hl{background-size:100% 100%}}
+
+/* Card lifts are for a mouse. On touch a tap would leave the card stuck in its hover state. */
+@media (hover:hover) and (pointer:fine){
+  .tile:hover{transform:translateY(-4px);box-shadow:var(--lift)}
+  .tile:hover .tile-open span .i{transform:rotate(45deg)}
+  .tile:hover .art .win{transform:rotate(-1deg) translate(-2%,-2%)}
+  .tile:hover .art-qc .phone:nth-child(1){transform:translateX(-160%) translateY(1rem) rotate(-12deg)}
+  .tile:hover .art-qc .phone:nth-child(2){transform:translateX(-50%) translateY(-.5rem)}
+  .tile:hover .art-qc .phone:nth-child(3){transform:translateX(60%) translateY(1rem) rotate(12deg)}
+}

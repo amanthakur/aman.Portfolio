@@ -377,26 +377,24 @@ function Icons() {
 function Motion() {
   const curves: [string, string, string, number][] = [
     ["--ease", L["--ease"], "The default. Fast start, long gentle stop: content entering, lifts, presses, the career pill.", 600],
-    ["--emph", L["--emph"], "Emphasised standard: sliding selection pills, ripple fade.", 500],
-    ["--emph-in", L["--emph-in"], "Emphasised decelerate: things arriving (new view, ripple ink, send button).", 420],
-    ["--emph-out", L["--emph-out"], "Emphasised accelerate: things leaving (outgoing view).", 220],
+    ["--emph", L["--emph"], "Strong ease-in-out for things travelling across the screen: the sliding selection pills.", 300],
+    ["--emph-in", L["--emph-in"], "Strong ease-out for things arriving: a new view, a tab panel, the send button, every press.", 260],
+    ["--emph-out", L["--emph-out"], "The same ease-out, shorter, for things leaving. Nothing in the interface eases in, so nothing waits to move.", 160],
     ["Glide", "cubic-bezier(.65,0,.25,1)", "Ease in and out for travel between two resting places: the double diamond window, the marker sweep.", 750],
     ["Draw", "cubic-bezier(.33,0,.15,1)", "Lines drawing themselves: the double diamond threads.", 1600],
     ["Overshoot", "cubic-bezier(.34,1.4,.64,1)", "A small spring for one tiny thing growing: the active AI spark.", 500]
   ];
   const patterns: [string, string, string, string][] = [
-    ["Press", "Every button, chip, tab and pill", "200 ms", "Scales to 0.96 while held, back on release"],
-    ["Ripple", "Buttons, chips, menu, view switch", "550 ms in, 450 ms out", "Ink at 16% grows from the pointer (--emph-in), fades (--emph)"],
+    ["Press", "Every button, chip, tab and pill", "160 ms", "Scales to 0.97 while held, back on release. The only press feedback: no ink, no glow"],
     ["Hover colour", "Chips, tags, menu items", "150–250 ms", "Background and border only; nothing moves"],
-    ["Sliding pill", "Menu, view switch, career index", "500 ms / 350 ms", "The selection travels to the new item instead of jumping"],
-    ["Shared axis", "Chat ↔ Full page", "220 ms out, 420 ms in", "Old view slides 30 px out, new one 30 px in from the side you chose (View Transitions)"],
-    ["Fade through", "New chat", "150 ms out, 320 ms in", "Fade out, then fade in from 98% scale"],
-    ["Answer stagger", "Each chat answer", "700 ms, 70 ms apart", "Pieces rise 14 px in reading order"],
+    ["Sliding pill", "Menu, view switch, career index", "300 ms", "The selection travels to the new item instead of jumping"],
+    ["Shared axis", "Chat ↔ Full page", "160 ms out, 280 ms in", "Old view slides 16 px out, new one 16 px in from the side you chose (View Transitions)"],
+    ["Fade through", "New chat", "120 ms out, 240 ms in", "Fade out, then fade in from 98% scale"],
+    ["Answer stagger", "Each chat answer", "320 ms, 45 ms apart", "Pieces rise 6 px in reading order"],
     ["Marker sweep", "Hero phrases", "700 ms, 120 ms apart", "Tints fill left to right once on load"],
-    ["Section arrival", "Full page section heads", "Scroll-linked", "Hairline draws across, title and lede rise 14 px as the head enters"],
     ["Panel entrance", "Career panel, brain detail, diamond detail", "400–450 ms", "Fades up 6–10 px; the career panel enters from the direction of travel"],
     ["Rise in order", "AI rule windows", "600–700 ms, 90 ms apart", "Once, the first time the panels are seen"],
-    ["Lift", "Work tiles", "350 ms; art 500 ms", "Tile rises 4 px with --lift; the window inside straightens"],
+    ["Lift", "Work tiles, with a mouse only", "250 ms; art 300 ms", "Tile rises 4 px with --lift; the window inside straightens. Touch screens get no hover state"],
     ["Draw", "Double diamond threads", "1.6 s, 45 ms apart", "Once, from the centre thread out"],
     ["Glide", "Double diamond window", "750 ms", "Highlight travels between steps"],
     ["Flow", "Double diamond signal", "2.4 s loop", "Points of light run along the lit threads"],
@@ -431,11 +429,11 @@ function Motion() {
       <Table head={["With prefers-reduced-motion", "What people get"]} rows={[
         ["Splash", "A plain fade instead of the wipe; the greeting appears without noise"],
         ["Views and answers", "Instant swaps; no stagger; scroll jumps instead of gliding"],
-        ["Press, ripple, pills", "No scale; a faint static ink; selection pills move instantly"],
+        ["Press and pills", "No scale; selection pills move instantly"],
         ["Canvases (dots, brain, journey)", "Drawn once in their final state"],
         ["Double diamond", "Threads drawn, no flow, no auto-play"],
         ["Orbit", "Still, with the Pause button hidden"],
-        ["Marker sweep, section arrival", "Tints and heads are simply there"]
+        ["Marker sweep", "Tints are simply there"]
       ]} />
     </Section>
   );
@@ -448,7 +446,7 @@ function MotionLab() {
   useIndicator(seg, pill, '[aria-pressed="true"]');
   return (
     <div className="ds-lab">
-      <Demo note="Press and hold: scale and ripple.">
+      <Demo note="Press and hold: it gives a little.">
         <div className="row"><button type="button" className="btn primary">Press me</button><button type="button" className="btn">Or me</button><button type="button" className="chip"><Icon name="spark" />A chip</button></div>
       </Demo>
       <Demo note="The pill travels; it never jumps.">
@@ -571,7 +569,7 @@ const COMPONENTS: Doc[] = [
     ),
     anatomy: ["Pill container, 999 px radius", "Optional leading icon, 18 px, 2 px stroke", "Label in Body 15 px semibold, sentence case"],
     specs: [["Height", "2.85 rem (45.6 px) minimum"], ["Padding", "0.4 rem 1.2 rem; 0.55 rem icon gap"], ["Primary", "--fill background, --fill-ink text"], ["Secondary", "--surface background, 1 px --control-line border"], ["Ghost", "No border or fill until hover"]],
-    states: [["Hover", "Secondary: border and text turn --accent. Primary: background deepens to --fill-hover. Ghost: --hover wash"], ["Pressed", "Scale 0.96 and a ripple"], ["Focus", "3 px --accent ring, 2 px offset"]],
+    states: [["Hover", "Secondary: border and text turn --accent. Primary: background deepens to --fill-hover. Ghost: --hover wash"], ["Pressed", "Scale 0.97"], ["Focus", "3 px --accent ring, 2 px offset"]],
     behaviour: ["A link that looks like a button stays an <a> (Download resume opens the PDF in a new tab).", "Buttons that ask a question in chat carry data-ask so tests and analytics can find them."],
     a11y: ["Label is the accessible name; icons are aria-hidden.", "45.6 px tall, above the 44 px touch minimum."],
     use: ["The one or two actions that end a section", "Open case study, Send message, Download resume"],
@@ -606,7 +604,7 @@ const COMPONENTS: Doc[] = [
       </Demo>
     ),
     specs: [["Height", "2.5 rem; 2.75 rem on touch"], ["Padding", "0 0.85 rem, 0.4 rem icon gap"], ["Text", "Body 13 px, --ink; icon 15 px, --ink-2"], ["Border", "1 px --line, --surface fill"]],
-    states: [["Hover", "--hover wash, border becomes --control-line"], ["Pressed", "Scale 0.96, ripple"]],
+    states: [["Hover", "--hover wash, border becomes --control-line"], ["Pressed", "Scale 0.97"]],
     behaviour: ["In the composer the row scrolls sideways and fades out at the right edge instead of wrapping.", "After each answer the chips change to the next likely questions."],
     use: ["Next questions under the composer", "Quick questions inside answers"], avoid: ["Filters or toggles; those are pressed buttons with aria-pressed"]
   },
@@ -774,7 +772,7 @@ function Modules() {
       id: "m-tile", name: "Work tile", what: "One case study as a card in the project’s own colours, with its product art.",
       demo: <Demo pad={false} probes={[{ label: "Tile", sel: ".tile", show: ["radius", "background", "color"] }, { label: "Open", sel: ".tile-open", show: ["height", "padding", "radius"] }]}><div className="ds-pad"><Tiles only="watchout" /></div></Demo>,
       specs: [["Tile", "32 px radius (26 px on phones), project theme colours, dotted texture fading from the top left"], ["Title", "Mono, clamp(1.5 rem, 4.6 cqi, 2.2 rem)"], ["Open button", "44 px pill in --p-ink with a 32 px arrow disc"], ["Wide tile", "Text and art side by side (0.85 : 1.15), at least 23 rem tall"]],
-      states: [["Hover", "Lifts 4 px with --lift; the window straightens; the arrow turns 45°"], ["Focus", "3 px --accent ring around the whole tile"]],
+      states: [["Hover", "With a mouse: lifts 4 px with --lift, the window straightens, the arrow turns 45°"], ["Focus", "3 px --accent ring around the whole tile"]],
       a11y: ["The whole tile is clickable through the button’s stretched hit area, so there is one tab stop, named “Open case study: Watch Out”."]
     },
     {

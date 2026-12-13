@@ -179,14 +179,14 @@ svg{flex:none}
 .answer{display:flex;flex-direction:column;gap:var(--space-l)}
 .answer h2:focus:not(:focus-visible){outline:0}
 .answer>p,.answer>h2+p{max-width:40rem}
-.enter{animation:enter .6s var(--ease) both}
-@keyframes enter{from{opacity:0;transform:translateY(14px)}}
+.enter{animation:enter .26s var(--emph-in) both}
+@keyframes enter{from{opacity:0;transform:translateY(6px)}}
 /* Answers arrive piece by piece, a few frames apart. */
-.answer.stagger>*{animation:enter .7s var(--ease) both;animation-delay:calc(var(--i,0) * 70ms)}
+.answer.stagger>*{animation:enter .32s var(--emph-in) both;animation-delay:calc(var(--i,0) * 45ms)}
 .scroll,.case{scroll-behavior:smooth}
-.btn,.chip,.nav-item,.send,.tile-open{transition:background .25s var(--ease),border-color .25s var(--ease),color .25s var(--ease),transform .35s var(--ease)}
-.btn:active,.chip:active,.send:not(:disabled):active,.tile-open:active,.seg button:active,.toggle button:active,.tablist button:active,.steps button:active,.chapters button:active,.film-nav button:active,.icon-btn:active,.socials a:active{transform:scale(.96)}
-.seg button,.toggle button,.tablist button,.steps button,.chapters button,.film-nav button,.icon-btn,.socials a,.next{transition-property:background-color,border-color,color,box-shadow,transform;transition-duration:.2s;transition-timing-function:var(--ease)}
+.btn,.chip,.nav-item,.send,.tile-open{transition:background-color .2s var(--ease),border-color .2s var(--ease),color .2s var(--ease),transform .16s var(--emph-in)}
+.btn:active,.chip:active,.send:not(:disabled):active,.tile-open:active,.seg button:active,.toggle button:active,.tablist button:active,.steps button:active,.chapters button:active,.film-nav button:active,.icon-btn:active,.socials a:active{transform:scale(.97)}
+.seg button,.toggle button,.tablist button,.steps button,.chapters button,.film-nav button,.icon-btn,.socials a,.next{transition-property:background-color,border-color,color,box-shadow,transform;transition-duration:.16s;transition-timing-function:var(--emph-in)}
 @media (prefers-reduced-motion:reduce){.answer.stagger>*{animation:none}.scroll,.case{scroll-behavior:auto}.btn:active,.chip:active,.send:active,.tile-open:active,.seg button:active,.toggle button:active,.tablist button:active,.steps button:active,.chapters button:active,.film-nav button:active,.icon-btn:active,.socials a:active{transform:none}}
 .thinking{display:flex;align-items:center;gap:.6rem;color:var(--ink-2);font-size:.9375rem}
 .dots{display:inline-flex;gap:4px}
@@ -238,34 +238,33 @@ svg{flex:none}
 .splash.leave{clip-path:inset(0 0 100% 0)}
 @media (prefers-reduced-motion:reduce){.splash,.splash-sub{transition:opacity .4s}.splash.leave{clip-path:none;opacity:0}}
 
-/* ---------- Material-style motion ---------- */
-:root{--emph:cubic-bezier(.2,0,0,1);--emph-in:cubic-bezier(.05,.7,.1,1);--emph-out:cubic-bezier(.3,0,.8,.15)}
+/* ---------- Motion ----------
+   Two curves. Things arriving or leaving use a strong ease-out, so the first frame already moves.
+   Things travelling across the screen (selection pills) use a strong ease-in-out. Nothing eases in. */
+:root{--emph:cubic-bezier(.77,0,.175,1);--emph-in:cubic-bezier(.23,1,.32,1);--emph-out:cubic-bezier(.23,1,.32,1)}
 :where(.btn,.chip,.nav-item,.seg button,.send,.toggle button,.tablist button,.chapters button,.icon-btn,.socials a,.next,.film-nav button){position:relative;overflow:hidden;isolation:isolate}
-.ripple{position:absolute;border-radius:50%;background:currentColor;opacity:.16;transform:scale(0);pointer-events:none;z-index:-1;animation:ripple .55s var(--emph-in) forwards}
-.ripple.out{opacity:0;transition:opacity .45s var(--emph)}
-@keyframes ripple{to{transform:scale(1)}}
 /* Sliding selection pills in the menu and the view switch */
 .side nav,.seg{position:relative;isolation:isolate}
 .sel-pill{position:absolute;left:0;top:0;z-index:-1;border-radius:12px;background:var(--selected);pointer-events:none;opacity:0}
-.pill-ready .sel-pill{transition:transform .5s var(--emph),width .5s var(--emph),height .5s var(--emph),opacity .2s}
+.pill-ready .sel-pill{transition:transform .3s var(--emph),width .3s var(--emph),height .3s var(--emph),opacity .15s}
 .side nav .nav-item[aria-current="true"]{background:none}
 .seg .sel-pill{border-radius:999px;background:var(--seg-on);box-shadow:var(--shadow)}
 .seg button[aria-pressed="true"]{background:none;box-shadow:none}
 /* Shared axis between chat and full page; fade through for a new chat */
 #scroll{view-transition-name:content}
 html[data-vt]::view-transition-old(root),html[data-vt]::view-transition-new(root){animation:none}
-html[data-vt="x"]::view-transition-old(content){animation:axis-out .22s var(--emph-out) both}
-html[data-vt="x"]::view-transition-new(content){animation:axis-in .42s var(--emph-in) .06s both}
-html[data-vt="fade"]::view-transition-old(content){animation:fade-out .15s var(--emph-out) both}
-html[data-vt="fade"]::view-transition-new(content){animation:fade-in .32s var(--emph-in) .1s both}
-@keyframes axis-out{to{opacity:0;transform:translateX(calc(var(--vt-dir,1) * -30px))}}
-@keyframes axis-in{from{opacity:0;transform:translateX(calc(var(--vt-dir,1) * 30px))}}
+html[data-vt="x"]::view-transition-old(content){animation:axis-out .16s var(--emph-out) both}
+html[data-vt="x"]::view-transition-new(content){animation:axis-in .28s var(--emph-in) .04s both}
+html[data-vt="fade"]::view-transition-old(content){animation:fade-out .12s var(--emph-out) both}
+html[data-vt="fade"]::view-transition-new(content){animation:fade-in .24s var(--emph-in) .06s both}
+@keyframes axis-out{to{opacity:0;transform:translateX(calc(var(--vt-dir,1) * -16px))}}
+@keyframes axis-in{from{opacity:0;transform:translateX(calc(var(--vt-dir,1) * 16px))}}
 @keyframes fade-out{to{opacity:0}}
 @keyframes fade-in{from{opacity:0;transform:scale(.98)}}
 /* The send button grows in when there is something to send */
-.send:not(:disabled){animation:fab-in .35s var(--emph-in)}
-@keyframes fab-in{from{transform:scale(.7)}}
-@media (prefers-reduced-motion:reduce){.ripple{animation:none;transform:scale(1);opacity:.1}.pill-ready .sel-pill{transition:none}.send:not(:disabled){animation:none}}
+.send:not(:disabled){animation:fab-in .2s var(--emph-in)}
+@keyframes fab-in{from{transform:scale(.9);opacity:.4}}
+@media (prefers-reduced-motion:reduce){.pill-ready .sel-pill{transition:none}.send:not(:disabled){animation:none}}
 
 /* Profile links show each brand's own mark, in the page's ink; the brand's colour arrives on hover. */
 .brand-mark{fill:currentColor;stroke:none}

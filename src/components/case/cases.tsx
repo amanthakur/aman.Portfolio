@@ -139,7 +139,7 @@ const tmlite = () => (
     <Sec id="overview"><Lead title="The 30-second version" /><Tldr items={TM.tldr} /></Sec>
     <Sec id="problem">
       <Lead title="A long process, passed between many hands" text="A transplant runs for months. Every step adds to what the next person needs to know." />
-      <ol className="journey js-draw" aria-label="The patient’s path">{TM.journey.map(([i, t], n) => (
+      <ol className="ppath js-draw" aria-label="The patient’s path">{TM.journey.map(([i, t], n) => (
         <li key={t} style={{ "--d": n } as CSSProperties}><span className="badge"><Icon name={i} /></span>{t}</li>
       ))}</ol>
       <div className="goal"><span><Icon name="target" />Design goal</span><p>One record that follows the patient through every step, with each person shown only the part of it they act on.</p></div>
