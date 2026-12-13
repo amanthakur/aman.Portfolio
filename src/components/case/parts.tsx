@@ -1,5 +1,5 @@
 /* Parts shared by the case study pages, and the interactive ones each case uses. */
-import { useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
+import { createContext, useContext, useRef, useState, type CSSProperties, type KeyboardEvent, type ReactNode } from "react";
 import { PROJECTS, QC, TM, WO } from "../../data/content";
 import { Icon } from "../../lib/icons";
 import { smooth } from "../../lib/motion";
@@ -13,9 +13,26 @@ export const Lead = ({ title, text }: { title: string; text?: string }) => (
   <div className="lead"><div><h2>{title}</h2>{text && <p>{text}</p>}</div></div>
 );
 
-export const Sec = ({ id, children }: { id: string; children: ReactNode }) => (
-  <section className="csec" id={`c-${id}`} tabIndex={-1}><div className="wrap">{children}</div></section>
-);
+/* The case's chapters, so each section can say where it sits in the story. */
+export const ChaptersCtx = createContext<readonly Chapter[]>([]);
+
+export function Sec({ id, children }: { id: string; children: ReactNode }) {
+  const chapters = useContext(ChaptersCtx);
+  const n = chapters.findIndex(([c]) => c === id);
+  return (
+    <section className="csec" id={`c-${id}`} tabIndex={-1}><div className="wrap">
+      {n >= 0 && (
+        <p className="chap">
+          <span className="sr-only">Section {n + 1} of {chapters.length}: </span>
+          <span className="chap-ticks" aria-hidden="true">{chapters.map(([c], k) => <i key={c} className={k < n ? "done" : k === n ? "now" : ""} />)}</span>
+          <span className="chap-n" aria-hidden="true">{n + 1} of {chapters.length}</span>
+          <b>{chapters[n][1]}</b>
+        </p>
+      )}
+      {children}
+    </div></section>
+  );
+}
 
 type Triple = readonly [string, string, string];
 export const MetaList = ({ items }: { items: readonly Triple[] }) => (
@@ -277,10 +294,18 @@ export function Research({ data }: { data: ResearchData }) {
 type Persona = {
   readonly name: string; readonly initials: string; readonly role: string; readonly moment: string; readonly quote: string; readonly about: string;
   readonly facts: readonly (readonly [string, string])[]; readonly goals: readonly string[]; readonly pains: readonly string[];
-  readonly answers?: readonly (readonly [string, string])[];
-  readonly needs?: readonly (readonly [string, string])[]; readonly metrics?: readonly string[];
+  readonly needs: readonly (readonly [string, string])[]; readonly metrics: readonly string[];
 };
-export function Personas({ list, theme, id }: { list: readonly Persona[]; theme: string; id: string }) {
+/* The four parts of a persona, read left to right as one story: what hurts, what would help,
+   what they are aiming for, and how they will know it worked. */
+const STORY = [
+  ["alert", "Pain points", "What gets in the way today", "pain"],
+  ["layers", "Needs from the {p}", "What would help", "need"],
+  ["target", "Goals", "What they want to achieve", "goal"],
+  ["flag", "How success is measured", "How they will know it worked", "win"]
+] as const;
+
+export function Personas({ list, theme, id, product = "portal" }: { list: readonly Persona[]; theme: string; id: string; product?: string }) {
   const [n, setN] = useState(0);
   const p = list[n];
   return (
@@ -309,13 +334,19 @@ export function Personas({ list, theme, id }: { list: readonly Persona[]; theme:
               <p className="p-about">{p.about}</p>
             </div>
           </div>
-          <div className={p.metrics ? "p-cols four" : "p-cols"}>
-            <div><h4>{p.needs ? "Goals" : "Wants to"}</h4><ul className="p-list">{p.goals.map(g => <li key={g}>{g}</li>)}</ul></div>
-            <div><h4>{p.needs ? "Pain points" : "Gets in the way"}</h4><ul className="p-list pains-l">{p.pains.map(g => <li key={g}>{g}</li>)}</ul></div>
-            <div className="p-gives"><h4>{p.needs ? "Needs from the portal" : `What the design gives ${p.name.split(" ").slice(0, p.name.startsWith("Dr.") ? 2 : 1).join(" ")}`}</h4>
-              <ul>{(p.needs ?? p.answers ?? []).map(([i, t]) => <li key={t}><Icon name={i} />{t}</li>)}</ul></div>
-            {p.metrics && <div><h4>How success is measured</h4><ul className="p-list metrics-l">{p.metrics.map(g => <li key={g}>{g}</li>)}</ul></div>}
-          </div>
+          <ol className="p-story" aria-label={`${p.name}: from pain points to success`}>
+            {STORY.map(([ic, title, q, k], n) => {
+              const items = k === "pain" ? p.pains : k === "goal" ? p.goals : k === "win" ? p.metrics : p.needs.map(([, t]) => t);
+              const icons = k === "need" ? p.needs.map(([i]) => i) : null;
+              return (
+                <li key={k} className={`ps ps-${k}`} style={{ "--d": n } as CSSProperties}>
+                  <div className="ps-head"><span className="ps-ic"><Icon name={ic} /></span><span><h4>{title.replace("{p}", product)}</h4><small>{q}</small></span></div>
+                  <ul>{items.map((t, i) => <li key={t}>{icons ? <Icon name={icons[i]} /> : <span className="ps-dot" aria-hidden="true" />}{t}</li>)}</ul>
+                  {n < 3 && <span className="ps-to" aria-hidden="true"><Icon name="right" /></span>}
+                </li>
+              );
+            })}
+          </ol>
         </div>
       </div>
     </div>

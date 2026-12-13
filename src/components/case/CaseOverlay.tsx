@@ -6,6 +6,7 @@ import { Icon } from "../../lib/icons";
 import { calm, smooth } from "../../lib/motion";
 import { useApp } from "../../state";
 import { CASES } from "./cases";
+import { ChaptersCtx } from "./parts";
 
 export const CaseOverlay = forwardRef<HTMLDivElement, { id: string | null; arrive: boolean }>(function CaseOverlay({ id, arrive }, ref) {
   const { closeCase, contact } = useApp();
@@ -65,7 +66,7 @@ export const CaseOverlay = forwardRef<HTMLDivElement, { id: string | null; arriv
           <button type="button" className="btn primary" data-case-contact={name} onClick={() => contact("About " + name)}><Icon name="mail" /><span>Contact</span></button>
           <div className="progress" aria-hidden="true" ref={progress} />
         </div>
-        <main key={id}>{data.render()}</main>
+        <main key={id}><ChaptersCtx.Provider value={data.chapters}>{data.render()}</ChaptersCtx.Provider></main>
       </>}
     </div>
   );

@@ -27,17 +27,17 @@ const watchout = () => (
         <Float k="wo_risk" cls="a" depth={-.16} /><Float k="wo_stat2" cls="b" depth={-.26} /><Float k="wo_stat3" cls="c" depth={-.1} />
       </div>
     </CaseHero>
-    <Sec id="overview"><Lead title="The 30-second version" /><Tldr items={WO.tldr} /></Sec>
+    <Sec id="overview"><Lead title="The project in 30 seconds" text="The problem, my part, what I designed and what it changes." /><Tldr items={WO.tldr} /></Sec>
     <Sec id="problem">
-      <Lead title="Too many alerts, too many tools" text="Security operations teams pivoted across SIEM, EDR, threat feeds and ticketing, with inconsistent data and no clear handoff path." />
+      <Lead title="Too many alerts, too many tools" text="Security operations teams pivoted across SIEM, EDR, threat feeds and ticketing, with inconsistent data and no clear handoff path. Switch between Before and With Watch Out to compare." />
       <ProblemMap />
       <ul className="pains">{WO.pains.map(([i, t]) => <li key={t}><Icon name={i} />{t}</li>)}</ul>
       <div className="goal"><span><Icon name="target" />Design goal</span><p>One portal that new analysts learn quickly. It puts the highest-risk issues first, lets analysts investigate without switching tools, and keeps evidence ready for audits.</p></div>
     </Sec>
-    <Sec id="research"><Lead title="UX research" text={WO.research.note} /><Research data={WO.research} /></Sec>
-    <Sec id="personas"><Lead title="Three people to design for" text={WO.personas.note} /><Personas list={WO.personas.list} theme="t-wo" id="wo" /></Sec>
+    <Sec id="research"><Lead title="UX research" text={`What I needed to learn, how I learned it, and what each finding changed. ${WO.research.note}.`} /><Research data={WO.research} /></Sec>
+    <Sec id="personas"><Lead title="Who it is for" text={`Pick a person to read their story, from what gets in their way to how they will know it worked. ${WO.personas.note}`} /><Personas list={WO.personas.list} theme="t-wo" id="wo" /></Sec>
     <Sec id="team">
-      <Lead title="Who was in the room" text="I led the design end to end, working between the people who run security and the people who build it." />
+      <Lead title="The team and my role" text="I led the design end to end. On the left, the people who run security; on the right, the people who built the product with me." />
       <div className="team">
         <div className="side-list from"><h4>Stakeholders</h4>{WO.stakeholders.map(([i, t]) => <div className="person" key={t}><Icon name={i} />{t}</div>)}</div>
         <div className="core"><div className="face"><Pic k="avatar" /></div><div><strong>Me</strong><br /><span className="small muted">Lead product designer</span></div></div>
@@ -46,7 +46,7 @@ const watchout = () => (
       <ChipsLine items={WO.tools} />
     </Sec>
     <Sec id="process">
-      <Lead title="Four phases, end to end" />
+      <Lead title="How the work was done" text="Four phases from research to design system, then the analyst’s loop, the menu structure and the main path through the product." />
       <div className="js-draw"><ol className="phases">{WO.phases.map(([i, t, a]) => (
         <li key={t}><span className="badge"><Icon name={i} /></span><h3>{t}</h3><ul>{a.map(x => <li key={x}>{x}</li>)}</ul></li>
       ))}</ol></div>
@@ -60,22 +60,22 @@ const watchout = () => (
         <div className="stack"><h3>Built around the analyst’s path</h3><p className="muted">I mapped the path from alert to report and wrote Jobs-to-be-Done statements for each analyst level.</p>
           <ul className="levels"><li><b>L1</b><span>Triage the queue</span></li><li><b>L2</b><span>Investigate incidents</span></li><li><b>L3</b><span>Hunt for threats</span></li></ul></div>
       </div>
-      <h3>Information architecture</h3>
+      <div className="sub-h"><h3>Information architecture</h3><p className="muted">How the portal’s menu is organised: five sections, each with the pages inside it.</p></div>
       <ul className="ia">{WO.ia.map(([i, t, a]) => <li key={t}><div className="head"><Icon name={i} />{t}</div>{a.map(x => <div className="leaf" key={x}>{x}</div>)}</li>)}</ul>
-      <h3>North-star flow</h3>
+      <div className="sub-h"><h3>North-star flow</h3><p className="muted">The main path an analyst follows, from the first alert to a closed case.</p></div>
       <ol className="flow">
         <li><Icon name="rows" /><h4>Triage board</h4><p className="small muted">A worklist sorted by risk, with bulk actions and SLA badges.</p></li><li className="arrow" aria-hidden="true"><Icon name="right" /></li>
         <li><Icon name="search" /><h4>Incident workspace</h4><p className="small muted">Entities, evidence, timeline and actions together.</p></li><li className="arrow" aria-hidden="true"><Icon name="right" /></li>
         <li><Icon name="doc" /><h4>Case management</h4><p className="small muted">An audit trail, attachments and approval gates.</p></li>
       </ol>
     </Sec>
-    <Sec id="challenges"><Lead title="Five hard problems" text="Pick one to see the challenge and how we answered it." /><ChallengeExplorer /></Sec>
+    <Sec id="challenges"><Lead title="Five design challenges" text="Pick a challenge on the left to see the problem and how the design answered it." /><ChallengeExplorer /></Sec>
     <Sec id="solution">
-      <Lead title="The product" text="Select a number on the screen to see why it is there." />
+      <Lead title="The product, screen by screen" text="Switch screens with the buttons, then select a number on the screen to see why that part is there. The full feature list follows." />
       <Showcase set="wo" label="Screen" />
       <Features items={WO.features} />
     </Sec>
-    <Sec id="outcome"><Lead title="What it gives the team" /><Outcomes items={WO.outcomes} /><Ending name="Watch Out" nextId="qclear" /></Sec>
+    <Sec id="outcome"><Lead title="Outcome" text="What changes for the security team with Watch Out." /><Outcomes items={WO.outcomes} /><Ending name="Watch Out" nextId="qclear" /></Sec>
   </>
 );
 
@@ -91,7 +91,7 @@ const qclear = () => (
         ))}
       </div>
     </CaseHero>
-    <Sec id="overview"><Lead title="The 30-second version" /><Tldr items={QC.tldr} /></Sec>
+    <Sec id="overview"><Lead title="The project in 30 seconds" text="The problem, my part, what I designed and where it got to." /><Tldr items={QC.tldr} /></Sec>
     <Sec id="problem">
       <Lead title="Safe entry, without giving up privacy" text="Covid-19 made health status part of walking through a door. The system had to work for both sides of that door." />
       <div className="bridge js-draw">
@@ -101,12 +101,12 @@ const qclear = () => (
       </div>
       <div className="goal"><span><Icon name="compass" />Design approach</span><p>Each screen handles one task, from registration to daily check-ins, with the same colours and controls throughout.</p></div>
     </Sec>
-    <Sec id="research"><Lead title="UX research" text={QC.research.note} /><Research data={QC.research} /></Sec>
-    <Sec id="personas"><Lead title="Three people to design for" text={QC.personas.note} /><Personas list={QC.personas.list} theme="t-qc" id="qc" /></Sec>
-    <Sec id="flow"><Lead title="From first open to protected" text="A short, guided sign-up that explains itself as it goes." /><Film /></Sec>
-    <Sec id="home"><Lead title="Everything important on one screen" text="Scroll the phone, or jump to a part of the dashboard." /><Tour /></Sec>
+    <Sec id="research"><Lead title="UX research" text={`What I needed to learn, how I learned it, and what each finding changed. ${QC.research.note}.`} /><Research data={QC.research} /></Sec>
+    <Sec id="personas"><Lead title="Who it is for" text={`Pick a person to read their story, from what gets in their way to how they will know it worked. ${QC.personas.note}`} /><Personas list={QC.personas.list} theme="t-qc" id="qc" product="app" /></Sec>
+    <Sec id="flow"><Lead title="Sign-up, step by step" text="Five screens from first open to a protected account. Use the arrows to move through them." /><Film /></Sec>
+    <Sec id="home"><Lead title="The home screen" text="Everything important on one screen. Scroll the phone, or pick a part from the list to jump to it." /><Tour /></Sec>
     <Sec id="privacy">
-      <Lead title="Privacy people can see" text="Two places where people decide what the app shares and what it tells them." />
+      <Lead title="Privacy people can see" text="Two screens where people decide what the app shares and what it tells them, and the two challenges behind them." />
       <div className="pair">
         <figure><figcaption><h3>Sharing is asked for, not assumed</h3><p className="muted small">The digital diary is shared only after an alert or a contact tracer’s call.</p></figcaption><div className="phone"><Pic k="qc_diary" alt="Share my diary screen explaining when to complete it." /></div></figure>
         <figure><figcaption><h3>Alerts you control</h3><p className="muted small">Each kind of notification has its own switch.</p></figcaption><div className="phone"><Pic k="qc_settings" alt="Notification settings with separate switches." /></div></figure>
@@ -116,9 +116,9 @@ const qclear = () => (
         <div className="card stack"><span className="badge"><Icon name="users" /></span><h3>Challenge: everyone</h3><p className="small muted">Anyone should be able to use it without training, including people who rarely use apps.</p></div>
       </div>
     </Sec>
-    <Sec id="solution"><Lead title="What’s in the app" /><Features items={QC.features} /></Sec>
+    <Sec id="solution"><Lead title="What’s in the app" text="The five features of Q-Clear, in one place." /><Features items={QC.features} /></Sec>
     <Sec id="outcome">
-      <Lead title="What it could change" text="Q-Clear reached a fully prototyped design. If built, it could give:" />
+      <Lead title="Outcome" text="Q-Clear reached a fully prototyped design. If built, it could give:" />
       <Outcomes items={[["building", "Safer operations", "Businesses can manage entry with more confidence."], ["pulse", "Peace of mind", "People can see and show their own status."], ["path", "Simpler tracing", "Verification and contact tracing take fewer steps."]]} />
       <Ending name="Q-Clear" nextId="tmlite" />
     </Sec>
@@ -136,7 +136,7 @@ const tmlite = () => (
         <Float k="tm_quick" cls="a" depth={-.16} /><Float k="tm_stats" cls="b" depth={-.24} /><Float k="tm_recent" cls="c" depth={-.1} />
       </div>
     </CaseHero>
-    <Sec id="overview"><Lead title="The 30-second version" /><Tldr items={TM.tldr} /></Sec>
+    <Sec id="overview"><Lead title="The project in 30 seconds" text="The problem, who it serves, what I designed and the idea behind it." /><Tldr items={TM.tldr} /></Sec>
     <Sec id="problem">
       <Lead title="A long process, passed between many hands" text="A transplant runs for months. Every step adds to what the next person needs to know." />
       <ol className="ppath js-draw" aria-label="The patient’s path">{TM.journey.map(([i, t], n) => (
@@ -144,20 +144,20 @@ const tmlite = () => (
       ))}</ol>
       <div className="goal"><span><Icon name="target" />Design goal</span><p>One record that follows the patient through every step, with each person shown only the part of it they act on.</p></div>
     </Sec>
-    <Sec id="research"><Lead title="UX research" text={TM.research.note} /><Research data={TM.research} /></Sec>
-    <Sec id="personas"><Lead title="Three people to design for" text={TM.personas.note} /><Personas list={TM.personas.list} theme="t-tm" id="tm" /></Sec>
+    <Sec id="research"><Lead title="UX research" text={`What I needed to learn, how I learned it, and what each finding changed. ${TM.research.note}.`} /><Research data={TM.research} /></Sec>
+    <Sec id="personas"><Lead title="Who it is for" text={`Pick a person to read their story, from what gets in their way to how they will know it worked. ${TM.personas.note}`} /><Personas list={TM.personas.list} theme="t-tm" id="tm" /></Sec>
     <Sec id="signup">
-      <Lead title="Trust before the first patient" text="Doctors sign in, or sign up and are verified in four steps. The steps below are redrawn from the Figma frames." />
+      <Lead title="Doctor sign-up and verification" text="Doctors sign in, or sign up and are verified in four steps before they see a patient. Pick a step to see its form, redrawn from the Figma frames." />
       <div className="signup">
         <figure className="login"><div className="win"><Pic k="tm_login" alt="TMS Lite sign-in page: a teal panel with an illustration of a doctor and a patient, and an email and password form with a Login button." /></div><figcaption className="small muted">Sign in. The tagline tells a new doctor what the portal is for.</figcaption></figure>
         <SignupStepper />
       </div>
     </Sec>
-    <Sec id="dashboard"><Lead title="The day on one screen" text="Select a number on the screen to see why it is there." /><Showcase set="tmd" label="Dashboard screen" /></Sec>
-    <Sec id="record"><Lead title="One patient, one record" text="Every tab shares the same patient banner, so nobody loses their place." /><Showcase set="tmr" label="Patient record tab" /></Sec>
-    <Sec id="solution"><Lead title="What’s in the portal" /><Features items={TM.features} /></Sec>
+    <Sec id="dashboard"><Lead title="The doctor’s dashboard" text="The day on one screen. Switch screens with the buttons, then select a number to see why that part is there." /><Showcase set="tmd" label="Dashboard screen" /></Sec>
+    <Sec id="record"><Lead title="The patient record" text="One record per patient. Pick a tab to see it; every tab shares the same patient banner, so nobody loses their place." /><Showcase set="tmr" label="Patient record tab" /></Sec>
+    <Sec id="solution"><Lead title="What’s in the portal" text="Every feature of TM-Lite, in one place." /><Features items={TM.features} /></Sec>
     <Sec id="outcome">
-      <Lead title="What it gives the team" /><Outcomes items={TM.outcomes} />
+      <Lead title="Outcome" text="What changes for doctors, nurses and patients, and what I would fix next." /><Outcomes items={TM.outcomes} />
       <h3 className="next-h">What I would change next</h3><Outcomes items={TM.next} quiet />
       <Ending name="TM-Lite" nextId="watchout" />
     </Sec>
