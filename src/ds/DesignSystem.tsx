@@ -948,8 +948,8 @@ function AiOrb() {
       <h3 className="ds-h3">Anatomy</h3>
       <Table head={["Layer", "What it is"]} rows={[
         ["Space", "A deep violet sphere, the same in light and dark, so the orb always reads as one object"],
-        ["Arms", "Three spiral arms of stars on a tilted disc. Inner stars turn faster than outer ones, as in a real galaxy"],
-        ["Halo stars and nebula", "Loose stars and two slow clouds, violet and aqua, that drift behind the arms"],
+        ["Arms", "Three spiral arms of soft stars on a gently tilted disc. Inner stars turn faster than outer ones, as in a real galaxy, and a lens curve carries them out to the glass so the sphere is full"],
+        ["Star field and nebulae", "A field of stars that turns slowly in 3D around a leaning axis, nearer stars larger and brighter, and three clouds (violet, aqua, pink) that drift through the whole sphere. Every star twinkles at its own pace"],
         ["Core", "A warm white centre. It is where the assistant’s activity shows: it breathes, brightens and pulses"],
         ["Glass", "A highlight up and to the left, a darker rim and a thin light edge, so the circle reads as a sphere"],
         ["Halo", "A soft glow outside the circle that follows the state: brighter while listening, pink while thinking, pulsing while answering"]
@@ -963,7 +963,7 @@ function AiOrb() {
         ["Use the orb only for the assistant, and only to show its state", "If it decorates, people stop reading it as a signal"],
         ["Always pair it with words: ‘Thinking…’, ‘Answering’", "Motion alone cannot carry meaning; screen readers hear the label, everyone else reads the line"],
         ["Show one orb per screen, at the size that fits the place", "Two orbs suggest two assistants"],
-        ["Ease between states, never jump", "A sudden change reads as an error; the orb blends each motion over about half a second"],
+        ["Ease between states, never jump", "A sudden change reads as an error. Every value eases out toward the new state over about half a second, at the same speed on any screen, and a new state can interrupt the old one mid-way"],
         ["Keep the sphere a perfect circle and the space dark in both themes", "It is an object with its own light, not a surface that follows the page"],
         ["With reduced motion, show a still galaxy and let the words carry the state", "The orb stays recognisable without moving"]
       ]} />

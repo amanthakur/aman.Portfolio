@@ -591,9 +591,9 @@ details[open]>summary::after{transform:rotate(225deg)}
 .aiorb canvas{display:block;border-radius:50%}
 .aiorb::before{content:"";position:absolute;inset:-14%;z-index:-1;border-radius:50%;
   background:radial-gradient(closest-side,rgba(150,110,255,.38),rgba(90,200,240,.16) 60%,transparent);
-  filter:blur(6px);opacity:.75;transition:opacity .5s var(--emph-in),transform .5s var(--emph-in)}
+  filter:blur(6px);opacity:.75;transition:opacity .45s cubic-bezier(.23,1,.32,1),transform .45s cubic-bezier(.23,1,.32,1)}
 .aiorb-listening::before{opacity:.95;transform:scale(1.04)}
 .aiorb-thinking::before{opacity:1;transform:scale(1.08);background:radial-gradient(closest-side,rgba(170,120,255,.5),rgba(255,140,200,.18) 60%,transparent)}
-.aiorb-speaking::before{opacity:1;animation:aiorbHalo 1s ease-in-out infinite}
-@keyframes aiorbHalo{50%{transform:scale(1.07)}}
+.aiorb-speaking::before{opacity:1;animation:aiorbHalo 1.01s cubic-bezier(.45,0,.55,1) infinite}
+@keyframes aiorbHalo{0%,100%{transform:scale(1)}50%{transform:scale(1.06)}}
 @media (prefers-reduced-motion:reduce){.aiorb::before{animation:none!important;transition:none}}
