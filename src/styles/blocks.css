@@ -585,3 +585,15 @@ details[open]>summary::after{transform:rotate(225deg)}
    the edge, the shadow gives the depth. Controls keep their borders, which show state. */
 .card,.story{border-color:transparent;box-shadow:var(--e1)}
 .tile{box-shadow:var(--e2)}
+
+/* AI orb: a perfect circle with a soft coloured halo that follows the state */
+.aiorb{position:relative;display:inline-block;flex:none;border-radius:50%;isolation:isolate}
+.aiorb canvas{display:block;border-radius:50%}
+.aiorb::before{content:"";position:absolute;inset:-14%;z-index:-1;border-radius:50%;
+  background:radial-gradient(closest-side,rgba(150,110,255,.38),rgba(90,200,240,.16) 60%,transparent);
+  filter:blur(6px);opacity:.75;transition:opacity .5s var(--emph-in),transform .5s var(--emph-in)}
+.aiorb-listening::before{opacity:.95;transform:scale(1.04)}
+.aiorb-thinking::before{opacity:1;transform:scale(1.08);background:radial-gradient(closest-side,rgba(170,120,255,.5),rgba(255,140,200,.18) 60%,transparent)}
+.aiorb-speaking::before{opacity:1;animation:aiorbHalo 1s ease-in-out infinite}
+@keyframes aiorbHalo{50%{transform:scale(1.07)}}
+@media (prefers-reduced-motion:reduce){.aiorb::before{animation:none!important;transition:none}}

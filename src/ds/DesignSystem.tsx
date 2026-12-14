@@ -3,6 +3,7 @@
    Every demo is the real component, styled by the site's own CSS. Token values are read from the
    stylesheets (see tokens.ts) and measurements are taken from the rendered page.
    ========================================================= */
+import { Orb, type OrbState } from "../components/orb";
 import { useEffect, useRef, useState, type CSSProperties, type ReactNode } from "react";
 import { CONFIG, PROJECTS } from "../data/content";
 import { IMG } from "../data/images";
@@ -29,6 +30,7 @@ const INDEX: [string, [string, string][]][] = [
   ["Foundations", [["colour", "Colour"], ["type", "Typography"], ["layout", "Spacing and layout"], ["shape", "Shape and elevation"], ["icons", "Icons"], ["motion", "Motion"], ["themes", "Light and dark"]]],
   ["Components", [["c-button", "Buttons"], ["c-iconbtn", "Icon and send buttons"], ["c-chip", "Chips"], ["c-hl", "Inline links"], ["c-nav", "Menu item"], ["c-seg", "Segmented control"], ["c-tabs", "Tabs"], ["c-composer", "Composer"], ["c-search", "Search and filters"], ["c-field", "Form fields"], ["c-tags", "Tags"], ["c-list", "Lists"], ["c-card", "Cards"], ["c-shead", "Section head"], ["c-note", "Notes and quotes"], ["c-status", "Status and feedback"], ["c-chat", "Conversation"]]],
   ["Modules", [["m-hero", "Hero statement"], ["m-tile", "Work tile"], ["m-career", "Career"], ["m-journey", "Journey"], ["m-ai", "AI rules panels"], ["m-dd", "Double diamond"], ["m-orbit", "AI tools orbit"], ["m-finder", "Skills finder"], ["m-brain", "Outside work brain"], ["m-story", "Story chart"], ["m-contact", "Contact"], ["m-field", "Dot field"]]],
+  ["Next version", [["ai-orb", "AI orb"]]],
   ["Guidelines", [["voice", "Voice and writing"], ["a11y", "Accessibility"], ["changelog", "Changelog"]]]
 ];
 const ALL_IDS = INDEX.flatMap(([, items]) => items.map(([id]) => id));
@@ -81,6 +83,7 @@ export function DesignSystem() {
         <Themes />
         <Components />
         <Modules />
+        <AiOrb />
         <Voice />
         <Access />
         <Changelog />
@@ -911,10 +914,68 @@ function Access() {
   );
 }
 
+/* =========================================================
+   Next version: the AI orb
+   ========================================================= */
+function AiOrb() {
+  const [state, setState] = useState<OrbState>("thinking");
+  const states: [OrbState, string, string, string][] = [
+    ["idle", "Ready", "Waiting for you. Nothing is happening on your behalf.", "Drifts: the arms turn once every 40 seconds or so; the core barely breathes"],
+    ["listening", "Listening", "Taking in what you type or say.", "The core and the whole galaxy breathe in and out, about once a second; the halo brightens"],
+    ["thinking", "Thinking", "Working on an answer or a task.", "Turns six times faster and the arms wind tighter, as if pulling the thought in; the halo warms to pink"],
+    ["speaking", "Answering", "Replying, or acting and reporting back.", "The core pulses with each beat and pushes the inner stars outward; the halo pulses with it"]
+  ];
+  const now = states.find(([k]) => k === state)!;
+  return (
+    <Section id="ai-orb" title="AI orb" note="the agent, in one glance" lede="A preview for version 2.0. The orb is the face of an AI assistant: a small galaxy inside a glass sphere. It shows what the assistant is doing right now, so people can watch it, wait for it or step in. Pick a state to see it move.">
+      <div className="ds-orb-stage">
+        <Orb size={260} state={state} />
+        <div className="ds-orb-states" role="group" aria-label="Orb state">
+          {states.map(([k, name]) => (
+            <button key={k} type="button" aria-pressed={k === state} onClick={() => setState(k)}>{name}</button>
+          ))}
+        </div>
+        <p className="ds-orb-status" aria-live="polite"><b>{now[1]}.</b> {now[2]}</p>
+      </div>
+
+      <h3 className="ds-h3">Sizes</h3>
+      <div className="ds-orb-sizes">
+        {([[24, "Inline status", "Beside a line of text, such as ‘Thinking…’"], [40, "Composer", "In the message field while the assistant works"], [72, "Message", "Beside each of the assistant’s answers"], [160, "Empty state", "Alone on a new conversation"]] as const).map(([px, name, use]) => (
+          <figure key={px}><Orb size={px} state="idle" label={`AI orb at ${px} pixels`} /><figcaption><b>{name}, {px} px</b><span>{use}</span></figcaption></figure>
+        ))}
+      </div>
+
+      <h3 className="ds-h3">Anatomy</h3>
+      <Table head={["Layer", "What it is"]} rows={[
+        ["Space", "A deep violet sphere, the same in light and dark, so the orb always reads as one object"],
+        ["Arms", "Three spiral arms of stars on a tilted disc. Inner stars turn faster than outer ones, as in a real galaxy"],
+        ["Halo stars and nebula", "Loose stars and two slow clouds, violet and aqua, that drift behind the arms"],
+        ["Core", "A warm white centre. It is where the assistant’s activity shows: it breathes, brightens and pulses"],
+        ["Glass", "A highlight up and to the left, a darker rim and a thin light edge, so the circle reads as a sphere"],
+        ["Halo", "A soft glow outside the circle that follows the state: brighter while listening, pink while thinking, pulsing while answering"]
+      ]} />
+
+      <h3 className="ds-h3">States</h3>
+      <Table head={["State", "What it tells people", "How it moves"]} rows={states.map(([, name, what, how]) => [name, what, how])} />
+
+      <h3 className="ds-h3">Rules for the orb</h3>
+      <Table head={["Do", "Because"]} rows={[
+        ["Use the orb only for the assistant, and only to show its state", "If it decorates, people stop reading it as a signal"],
+        ["Always pair it with words: ‘Thinking…’, ‘Answering’", "Motion alone cannot carry meaning; screen readers hear the label, everyone else reads the line"],
+        ["Show one orb per screen, at the size that fits the place", "Two orbs suggest two assistants"],
+        ["Ease between states, never jump", "A sudden change reads as an error; the orb blends each motion over about half a second"],
+        ["Keep the sphere a perfect circle and the space dark in both themes", "It is an object with its own light, not a surface that follows the page"],
+        ["With reduced motion, show a still galaxy and let the words carry the state", "The orb stays recognisable without moving"]
+      ]} />
+    </Section>
+  );
+}
+
 function Changelog() {
   return (
     <Section id="changelog" title="Changelog">
       <Table head={["Version", "Changes"]} rows={[
+        ["2.0 preview, December 2026", "The AI orb: a galaxy in a glass sphere that shows what the assistant is doing, with idle, listening, thinking and answering states. Elevation steps and the Neev name."],
         ["1.0, December 2026", "First published version: Microsoft Design colour palette, Geist Mono headings, the hero statement with inline links, the threads double diamond, the larger brain, and the Outside work section."]
       ]} />
     </Section>
