@@ -53,6 +53,7 @@
 .t-wo{--p-bg:#171920;--p-bg2:#252935;--p-ink:#fff;--p-ink2:#c2c7d6;--p-accent:#ff7a5c}
 .t-qc{--p-bg:#1d2a66;--p-bg2:#2a3a82;--p-ink:#fff;--p-ink2:#cbd3f6;--p-accent:#ffd86b}
 .t-tm{--p-bg:#063f3b;--p-bg2:#0c554f;--p-ink:#fff;--p-ink2:#c0e5de;--p-accent:#7fe3c3}
+.t-ck{--p-bg:#0f1140;--p-bg2:#1c1f5c;--p-ink:#fff;--p-ink2:#c9cbf0;--p-accent:#ff6f8f}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}

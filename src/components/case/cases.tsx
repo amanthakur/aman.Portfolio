@@ -1,9 +1,10 @@
 /* =========================================================
-   The three case studies. Words and data live in data/content.ts;
+   The four case studies. Words and data live in data/content.ts;
    this file arranges them into sections.
    ========================================================= */
 import type { CSSProperties, ReactNode } from "react";
-import { QC, TM, WO } from "../../data/content";
+import { CK, QC, TM, WO } from "../../data/content";
+import { BookingFlow, CkPhone } from "./cinkal";
 import { Icon } from "../../lib/icons";
 import { Pic } from "../ui";
 import {
@@ -159,7 +160,56 @@ const tmlite = () => (
     <Sec id="outcome">
       <Lead title="Outcome" text="What changes for doctors, nurses and patients, and what I would fix next." /><Outcomes items={TM.outcomes} />
       <h3 className="next-h">What I would change next</h3><Outcomes items={TM.next} quiet />
-      <Ending name="TM-Lite" nextId="watchout" />
+      <Ending name="TM-Lite" nextId="cinkal" />
+    </Sec>
+  </>
+);
+
+/* ---------- Cinkal ---------- */
+const cinkal = () => (
+  <>
+    <CaseHero theme="t-ck" kind={["play", "Celebrity video wishes app"]} title="Cinkal"
+      sum="Book a personal video wish from a Punjabi film star or creator, for yourself or as a gift, and pay in a few taps."
+      field="play" fieldLabel="Dots gather into a play button." meta={CK.meta}>
+      <div className="wrap stage stage-qc">
+        <CkPhone k="welcome" depth={.06} label="Cinkal welcome screen: the logo, the line Celebrity Wishes, Ab Haqeeqat Mein, and Login and Sign up." />
+        <CkPhone k="profile" depth={-.1} label="A star’s profile with Follow, tags, Active status, Book a video for Rs. 499 and top videos." />
+        <CkPhone k="pay" depth={.12} label="Payment options: card, net banking, wallet, UPI and EMI." />
+      </div>
+    </CaseHero>
+    <Sec id="overview"><Lead title="The project in 30 seconds" text="The problem, my part, what I designed and where it got to." /><Tldr items={CK.tldr} /></Sec>
+    <Sec id="problem">
+      <Lead title="A personal moment, without the guesswork" text="A video from a favourite star makes a gift no shop can sell. Asking for one meant messages that rarely got an answer, and no way to pay for it." />
+      <div className="bridge js-draw">
+        <div className="card"><Icon name="users" /><h3>Fans</h3><p className="muted">Want a wish for themselves or someone they love, and need to know it will arrive and what it costs.</p></div>
+        <div className="beacon" aria-hidden="true"><Icon name="play" /></div>
+        <div className="card"><Icon name="user" /><h3>Stars</h3><p className="muted">Want to say yes when they have time, with clear instructions, and be paid without sorting through messages.</p></div>
+      </div>
+      <div className="goal"><span><Icon name="target" />Design goal</span><p>From a star’s profile to a paid request in four screens, with the price, the person it is for and the star’s availability clear at every step.</p></div>
+    </Sec>
+    <Sec id="research"><Lead title="UX research" text={`What I needed to learn, how I learned it, and what each finding changed. ${CK.research.note}.`} /><Research data={CK.research} /></Sec>
+    <Sec id="personas"><Lead title="Who it is for" text={`Pick a person to read their story, from what gets in their way to how they will know it worked. ${CK.personas.note}`} /><Personas list={CK.personas.list} theme="t-ck" id="ck" product="app" /></Sec>
+    <Sec id="signin">
+      <Lead title="Sign up with a phone number" text="Most people sign in with their mobile, so it comes first. The code is checked automatically; email, Google and Facebook are there for everyone else." />
+      <div className="ck-pair">
+        <figure><CkPhone k="signup" label="Sign up screen: mobile number with the India code, Submit, then Email, Google and Facebook." /><figcaption><h3>Phone first</h3><p className="small muted">One field and one button. The alternatives sit below, not in the way.</p></figcaption></figure>
+        <figure><CkPhone k="otp" label="Mobile verification in progress, auto-verification in 56 seconds, a four-digit code and Submit." /><figcaption><h3>Verified for you</h3><p className="small muted">The app reads the code from the message and counts down while it waits, so most people never type it.</p></figcaption></figure>
+      </div>
+    </Sec>
+    <Sec id="flow"><Lead title="Book a wish, step by step" text="A working prototype of the booking, rebuilt from the Adobe XD frames. Tap the buttons on the phone, or pick a step; try ‘Others’ and the coupon WISH10." /><BookingFlow /></Sec>
+    <Sec id="states">
+      <Lead title="When a star is away" text="Stars are not always taking requests. Rather than hide them, the profile says so and offers the next best thing." />
+      <div className="ck-pair">
+        <figure><CkPhone k="profile" label="Profile of an active star: a green Active dot and pink booking buttons." /><figcaption><h3>Taking requests</h3><p className="small muted">A green dot and the two booking buttons, each with its price underneath.</p></figcaption></figure>
+        <figure><CkPhone k="away" label="Profile of a star who is away: the status reads In Active, a Notify Me button appears, and the booking buttons are greyed out." /><figcaption><h3>Away for now</h3><p className="small muted">Booking is paused, not removed, and Notify me lets fans hear when the star is back.</p></figcaption></figure>
+      </div>
+    </Sec>
+    <Sec id="solution"><Lead title="What’s in the app" text="Every part of the fan side of Cinkal, in one place." /><Features items={CK.features} /></Sec>
+    <Sec id="outcome">
+      <Lead title="Outcome" text="Cinkal reached a complete, clickable prototype in 2020. Looking at it again today, here is what holds up and what I would change." />
+      <Outcomes items={[["play", "Four screens to a wish", "Profile, request, checkout and payment, with nothing in between."], ["users", "Gifts made simple", "One question, for me or for someone else, shapes the whole form."], ["coins", "Payment people know", "Razorpay with UPI, wallets, cards, net banking and EMI."]]} />
+      <h3 className="next-h">What I would change next</h3><Outcomes items={CK.next} quiet />
+      <Ending name="Cinkal" nextId="watchout" />
     </Sec>
   </>
 );
@@ -167,5 +217,6 @@ const tmlite = () => (
 export const CASES: Record<string, CaseDef> = {
   watchout: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["research", "Research"], ["personas", "Personas"], ["team", "Team"], ["process", "Process"], ["challenges", "Challenges"], ["solution", "Solution"], ["outcome", "Outcome"]], render: watchout },
   qclear: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["research", "Research"], ["personas", "Personas"], ["flow", "Sign up"], ["home", "Dashboard"], ["privacy", "Privacy"], ["solution", "Solution"], ["outcome", "Outcome"]], render: qclear },
+  cinkal: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["research", "Research"], ["personas", "Personas"], ["signin", "Sign up"], ["flow", "Booking"], ["states", "Availability"], ["solution", "Solution"], ["outcome", "Outcome"]], render: cinkal },
   tmlite: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["research", "Research"], ["personas", "Personas"], ["signup", "Sign up"], ["dashboard", "Dashboard"], ["record", "Patient record"], ["solution", "Solution"], ["outcome", "Outcome"]], render: tmlite }
 };

@@ -25,7 +25,9 @@ export const PROJECTS = [
   { id: "qclear", theme: "t-qc", name: "Q-Clear", kind: ["qr", "Health passport app, 2 months"],
     blurb: "A digital health passport with QR check-ins that keeps personal health data private and in your control." },
   { id: "tmlite", theme: "t-tm", name: "TM-Lite", kind: ["pulse", "Organ transplant web portal"],
-    blurb: "One portal that takes doctors and patients through the transplant process, step by step." }
+    blurb: "One portal that takes doctors and patients through the transplant process, step by step." },
+  { id: "cinkal", theme: "t-ck", name: "Cinkal", kind: ["play", "Celebrity video wishes app, 2020"],
+    blurb: "Book a personal video wish from a Punjabi film star or creator, for yourself or as a gift, in a few taps." }
 ] as const;
 export const INDUSTRIES = [
   ["shield", "Cybersecurity"], ["pulse", "Health care"], ["coins", "FinTech"],
@@ -414,3 +416,83 @@ export const JOURNEY = [
   ["2024", "Health care, end to end", "Manager, UI/UX and lead product designer", "Acrannolife Genomics", "Freelance", "May 2024 – Jan 2026", "Designed and delivered an organ transplant management system for a Shark Tank–funded health care company, from doctor sign-up to the patient record.", ["Health care", "Design and React front end"], "tmlite"],
   ["2026", "Designing for AI", "Principal UX engineer", "OneCounsel Inc", "", "May 2026 – present", "Leading design and front-end work on AI products: the design system, design to code and accessibility.", ["AI products", "Design system", "Design to code"], ""]
 ] as const;
+
+/* ---------- Cinkal: personalised video wishes from stars (2020) ---------- */
+export const CK = {
+  meta: [["user", "Role", "UI/UX designer"], ["play", "Industry", "Entertainment"], ["phone", "Platform", "Mobile app"], ["clock", "Year", "2020, Adobe XD and InVision"]],
+  tldr: [
+    ["alert", "The problem", "Fans want a personal moment with a star, often as a gift. Asking for one meant messages to managers that rarely got an answer."],
+    ["user", "My part", "I designed the app’s flows and screens in Adobe XD and prototyped them in InVision: sign-up, star profiles, booking and payment."],
+    ["play", "What I designed", "A booking app where a fan picks a star, writes what the video should say, pays and gets the wish."],
+    ["flag", "Where it got to", "A complete, clickable prototype of the fan side of the app."]
+  ],
+  research: {
+    note: "The Behance project shows the screens, not a study, so this reads as the assumptions the design was built on",
+    questions: ["What would make a fan trust a new app with money for a star’s video?", "What does a fan need to know before they book?", "Who is the video really for?"],
+    methods: [
+      ["search", "Competitive review", "Celebrity video and fan booking apps of the time"],
+      ["coins", "Payment review", "How Indian checkouts handle UPI, wallets, cards and EMI"],
+      ["path", "Flow mapping", "From a star’s profile to a paid, confirmed request"],
+      ["play", "Prototype walkthroughs", "The InVision prototype, stepped through end to end"]
+    ],
+    insights: [
+      ["Most wishes are gifts: a birthday, an anniversary, a friend’s big day.", "The request starts with one question: is this for me, or for someone else? The form then asks only for the names that case needs."],
+      ["People hesitate to pay an app they have never used.", "The price is on the button before you tap it, checkout is secured by Razorpay, and the familiar Indian options are all there: card, net banking, wallets, UPI and EMI."],
+      ["Stars are not always taking requests.", "A star’s status is always visible. When they are away, booking is paused, not hidden, and ‘Notify me’ takes its place."],
+      ["Most people sign in with their phone number.", "Mobile number and a one-time code come first, with automatic verification; email, Google and Facebook are there for everyone else."]
+    ],
+    test: "Next step: test the booking flow with fans buying a gift, timed from a star’s profile to a paid request."
+  },
+  personas: {
+    note: "Proto-personas, drawn from the screens and the fans they were made for. Names and details are illustrative.",
+    list: [
+      { name: "Simran Kaur", initials: "SK", role: "College student, Ludhiana", moment: "Two days before her best friend’s birthday",
+        quote: "It has to feel real, and it has to arrive before her birthday.",
+        about: "She follows Punjabi film stars and YouTubers more closely than the news. Her best friend’s favourite actor is on Cinkal, and a video from him would beat any present she could afford.",
+        facts: [["Age", "21"], ["Phone use", "Instagram, YouTube, UPI for everything"], ["Budget", "A few hundred rupees for a gift"]],
+        goals: ["Book a wish for her friend in a few minutes", "Say exactly what the star should mention", "Pay with UPI, like everything else"],
+        pains: ["Messaging stars’ managers and never hearing back", "Not knowing if a star still takes requests", "Long forms on a small screen"],
+        needs: [["users", "‘For someone else’, with her name and her friend’s"], ["pen", "A box for instructions that says ‘be specific’"], ["coins", "UPI at checkout, and the price before she taps"]],
+        metrics: ["Booked in under five minutes", "The video names her friend and the inside joke", "No surprise costs at checkout"] },
+      { name: "Rohit Malhotra", initials: "RM", role: "Engineer working abroad", moment: "Late evening in Dubai, his parents’ anniversary next week",
+        quote: "I’m paying from far away for someone at home. Show me it worked.",
+        about: "He grew up on Punjabi cinema and wants his parents to get a wish from the actor they love. He pays from abroad and worries about cards, confirmations and whether anything actually happens.",
+        facts: [["Age", "34"], ["Lives", "Away from home, family in Punjab"], ["Pays with", "International card"]],
+        goals: ["Send a surprise to his parents from abroad", "Pay safely with a card", "Know the request went through"],
+        pains: ["Unclear payment pages that might fail halfway", "No confirmation after paying", "Errors that only say ‘invalid’"],
+        needs: [["lock", "A checkout that names who secures it"], ["phone", "Country code on the phone field"], ["check", "A clear ‘request received’ with what happens next"]],
+        metrics: ["Paid on the first try", "A confirmation he can trust", "His parents get the video on the day"] },
+      { name: "Jas Gill", initials: "JG", role: "Punjabi YouTuber and actor", moment: "Between two shoots, phone full of messages",
+        quote: "I love doing these, but not from my DMs at two in the morning.",
+        about: "He has a large, loyal following and gets asked for shout-outs every day. He wants to say yes to the ones he can do well, be paid fairly, and stop answering requests one message at a time.",
+        facts: [["Following", "Large, mostly on YouTube and TikTok"], ["Records", "On his phone, between shoots"], ["Offers", "Video wishes and other paid services"]],
+        goals: ["Take requests only when he has time", "Get clear instructions for each video", "Offer more than one kind of service"],
+        pains: ["Requests scattered across DMs", "Vague asks he cannot act on", "No simple way to pause when he is busy"],
+        needs: [["clock", "An active or away status fans can see"], ["doc", "Requests with names and instructions in one place"], ["layers", "Priced services beyond a video wish"]],
+        metrics: ["Fewer requests he has to turn down", "Every request has what he needs to record", "Steady paid requests without DMs"] }
+    ]
+  },
+  flow: [
+    ["profile", "Star profile", "Everything a fan needs before booking: who the star is, whether they are taking requests, and what a wish costs.", "Star profile with a play button, Follow, category tags, location, Active status, About, Book a video for Rs. 499 and Book other services."],
+    ["request", "Your request", "One question first: for you or for someone else. The form changes to ask only for the names that case needs.", "Request form with a For me or For others choice, name fields, instructions and a coupon code, and a Book now button."],
+    ["checkout", "Checkout", "The total at the top, the phone number and email to send the video to, and who secures the payment.", "Checkout for Rs. 699 with phone and email fields, secured by Razorpay, and a Proceed button."],
+    ["pay", "Pay", "Every way people in India pay, one tap each: card, net banking, wallets, UPI and EMI.", "Payment options: card, net banking, wallet, UPI and EMI, with a Proceed button."],
+    ["done", "Request sent", "A clear end: the request is in, and the fan knows the star’s team will be in touch.", "Request submitted successfully, with a check mark."]
+  ],
+  features: [
+    ["user", "Star profiles", "A video intro, tags, location, availability, a short bio and the star’s top videos."],
+    ["play", "Book a video", "A personal wish for you or someone else, with your own instructions."],
+    ["layers", "Other services", "Priced services beyond a wish, each with a special request box."],
+    ["tag", "Coupons", "A coupon field that checks the code as you type it."],
+    ["coins", "Payments", "Razorpay checkout with card, net banking, wallets, UPI and EMI."],
+    ["phone", "Phone-first sign-in", "Mobile and one-time code, verified automatically, plus email, Google and Facebook."],
+    ["bell", "Notify me", "When a star is away, fans can ask to hear when they are back."],
+    ["compass", "Explore and events", "Tabs to discover stars and live events alongside the home feed."]
+  ],
+  next: [
+    ["alert", "Errors in place, not in pop-ups", "‘Invalid email’ and ‘Invalid phone number’ open as alerts. They belong under the field, saying how to fix it."],
+    ["type", "Sentence case buttons", "BOOK NOW and PROCEED in capitals shout. ‘Book this wish for Rs. 499’ says what happens and what it costs."],
+    ["clock", "A clearer away state", "‘In Active’ reads as one word. ‘Not taking requests right now’ says it plainly, beside the Notify me button."],
+    ["doc", "Real service descriptions", "The services list still shows placeholder text; each service needs a line saying what the fan gets."]
+  ]
+} as const;

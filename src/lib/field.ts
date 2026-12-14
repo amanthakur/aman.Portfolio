@@ -7,6 +7,12 @@ import { isDarkAt } from "./theme";
 type Draw = (c: CanvasRenderingContext2D, s: number) => void;
 
 const FIELD_SHAPES: Record<string, Draw> = {
+  play(c, s) {
+    /* Cinkal's mark: a ring open at the top right, with a play triangle inside */
+    c.lineWidth = s * .13; c.lineCap = "round";
+    c.beginPath(); c.arc(s / 2, s / 2, s * .37, -Math.PI * .28, Math.PI * 1.62); c.stroke();
+    c.beginPath(); c.moveTo(s * .41, s * .33); c.lineTo(s * .69, s * .5); c.lineTo(s * .41, s * .67); c.closePath(); c.fill();
+  },
   letter(c, s) {
     c.font = `800 ${s * 1.28}px "Geist Mono", monospace`;
     c.textAlign = "center";
@@ -167,6 +173,7 @@ export function palette(name: string, at?: Element | null): string[] {
     wo: ["#ff7a5c", "#ff8f66", "#ffc46b", "#ffffff"],
     qc: ["#ffd86b", "#ffffff", "#ffd86b", "#aebcff"],
     tm: ["#7fe3c3", "#c8fff0", "#ffffff", "#7fe3c3"],
+    ck: ["#ff8a4c", "#f0315f", "#ffb14a", "#ffffff"],
     hello: dark ? ["#7f38b2", "#b29df9", "#d4c8fc", "#f5f5f5"] : ["#1a1a1a", "#6a2c97", "#b29df9", "#e27ab0"]
   };
   return palettes[name] ?? palettes.brand;

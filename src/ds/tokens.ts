@@ -61,7 +61,8 @@ export const DD = readVars(blocksCss, ".dd");
 export const PROJECT = {
   "Watch Out": readVars(baseCss, ".t-wo").light,
   "Q-Clear": readVars(baseCss, ".t-qc").light,
-  "TM-Lite": readVars(baseCss, ".t-tm").light
+  "TM-Lite": readVars(baseCss, ".t-tm").light,
+  Cinkal: readVars(baseCss, ".t-ck").light
 };
 export const AI_PANELS = {
   Source: readVars(blocksCss, ".ai-s-source").light,
