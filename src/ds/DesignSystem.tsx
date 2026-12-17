@@ -18,10 +18,11 @@ import {
 } from "../components/blocks";
 import { JourneyCard } from "../components/journey";
 import { ComponentDoc, Curve, Demo, Swatch, Table, useSpy, type Doc } from "./parts";
+import { Kit, KIT_INDEX } from "./kit/Kit";
 import { AI_PANELS, DD, HERO_TINTS, PROJECT, ROOT, contrast, ratio } from "./tokens";
 
 const L = ROOT.light, D = ROOT.dark;
-const VERSION = "1.0";
+const VERSION = "2.0";
 const UPDATED = "December 2026";
 
 /* ---------- Index ---------- */
@@ -30,6 +31,7 @@ const INDEX: [string, [string, string][]][] = [
   ["Foundations", [["colour", "Colour"], ["type", "Typography"], ["layout", "Spacing and layout"], ["shape", "Shape and elevation"], ["icons", "Icons"], ["motion", "Motion"], ["themes", "Light and dark"]]],
   ["Components", [["c-button", "Buttons"], ["c-iconbtn", "Icon and send buttons"], ["c-chip", "Chips"], ["c-hl", "Inline links"], ["c-nav", "Menu item"], ["c-seg", "Segmented control"], ["c-tabs", "Tabs"], ["c-composer", "Composer"], ["c-search", "Search and filters"], ["c-field", "Form fields"], ["c-tags", "Tags"], ["c-list", "Lists"], ["c-card", "Cards"], ["c-shead", "Section head"], ["c-note", "Notes and quotes"], ["c-status", "Status and feedback"], ["c-chat", "Conversation"]]],
   ["Modules", [["m-hero", "Hero statement"], ["m-tile", "Work tile"], ["m-career", "Career"], ["m-journey", "Journey"], ["m-ai", "AI rules panels"], ["m-dd", "Double diamond"], ["m-orbit", "AI tools orbit"], ["m-finder", "Skills finder"], ["m-brain", "Outside work brain"], ["m-story", "Story chart"], ["m-contact", "Contact"], ["m-field", "Dot field"]]],
+  ...KIT_INDEX,
   ["Next version", [["ai-orb", "AI orb"]]],
   ["Guidelines", [["voice", "Voice and writing"], ["a11y", "Accessibility"], ["changelog", "Changelog"]]]
 ];
@@ -83,6 +85,7 @@ export function DesignSystem() {
         <Themes />
         <Components />
         <Modules />
+        <Kit />
         <AiOrb />
         <Voice />
         <Access />
@@ -975,6 +978,7 @@ function Changelog() {
   return (
     <Section id="changelog" title="Changelog">
       <Table head={["Version", "Changes"]} rows={[
+        ["2.0, December 2026", "A full component library: 43 base components, 15 AI blocks, six charts, two answer cards and the AI chat template, all built on Neev tokens and checked for keyboard and screen reader use."],
         ["2.0 preview, December 2026", "The AI orb: a galaxy in a glass sphere that shows what the assistant is doing, with idle, listening, thinking and answering states. Elevation steps and the Neev name."],
         ["1.0, December 2026", "First published version: Microsoft Design colour palette, Geist Mono headings, the hero statement with inline links, the threads double diamond, the larger brain, and the Outside work section."]
       ]} />
