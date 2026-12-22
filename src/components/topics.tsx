@@ -25,7 +25,7 @@ export const TOPICS: Record<string, Topic> = {
     render: () => <><h2>Principal UX engineer, designing AI products</h2><About /></> },
   whatido: { q: "What do you do?", next: ["work", "approach", "skills"],
     render: () => <><h2>Three things, end to end</h2><p>I decide what to build with the team, design it with users, and help ship it. Today most of that work is on AI features.</p><WhatIDo /></> },
-  work: { q: "Show me your work", next: ["watchout", "qclear", "tmlite", "cinkal", "contact"],
+  work: { q: "Show me your work", next: ["watchout", "qclear", "tmlite", "cinkal", "neev"],
     render: () => <><h2>Security, health care and consumer apps</h2><Tiles /></> },
   watchout: { q: "Tell me about Watch Out", next: ["qclear", "work", "contact"],
     render: () => <><h2>Watch Out, a cybersecurity portal</h2><Tiles only="watchout" /></> },
@@ -33,8 +33,10 @@ export const TOPICS: Record<string, Topic> = {
     render: () => <><h2>Q-Clear, a personal health passport</h2><Tiles only="qclear" /></> },
   tmlite: { q: "Tell me about TM-Lite", next: ["cinkal", "watchout", "work"],
     render: () => <><h2>TM-Lite, an organ transplant system</h2><Tiles only="tmlite" /></> },
-  cinkal: { q: "Tell me about Cinkal", next: ["watchout", "qclear", "work"],
+  cinkal: { q: "Tell me about Cinkal", next: ["neev", "watchout", "work"],
     render: () => <><h2>Cinkal, video wishes from stars</h2><Tiles only="cinkal" /></> },
+  neev: { q: "Tell me about Neev", next: ["watchout", "skills", "contact"],
+    render: () => <><h2>Neev, my design system</h2><Tiles only="neev" /></> },
   role: { q: "", next: ["experience", "work", "contact"],
     render: ({ opts }) => <RoleAnswer org={opts?.key ?? ""} /> },
   industry: { q: "", next: ["work", "experience", "contact"],
@@ -146,7 +148,7 @@ function ToolAnswer({ name }: { name: string }) {
 export const CHIP: Record<string, [string, string]> = {
   about: ["user", "About you"], whatido: ["compass", "What you do"], work: ["work", "Selected work"], watchout: ["shield", "Watch Out"], qclear: ["qr", "Q-Clear"],
   experience: ["path", "Experience"], education: ["cap", "Education"], skills: ["sliders", "Skills and tools"], workshop: ["board", "Workshop"],
-  tmlite: ["pulse", "TM-Lite"], cinkal: ["play", "Cinkal"], hobbies: ["coffee", "Outside work"], lead: ["users", "Leading teams"], years: ["clock", "Years of experience"], location: ["pin", "Where you’re based"], social: ["link", "Profiles"],
+  tmlite: ["pulse", "TM-Lite"], cinkal: ["play", "Cinkal"], neev: ["layers", "Neev"], hobbies: ["coffee", "Outside work"], lead: ["users", "Leading teams"], years: ["clock", "Years of experience"], location: ["pin", "Where you’re based"], social: ["link", "Profiles"],
   why: ["check", "Why you?"], shaped: ["flag", "What shaped you?"], approach: ["target", "Your approach"], contact: ["mail", "Contact"], resume: ["download", "Resume"]
 };
 
@@ -157,5 +159,5 @@ export { matchQuestion } from "../lib/answer";
 
 /* Topics that map onto a menu item. */
 export const NAV_OF: Record<string, string> = {
-  watchout: "work", qclear: "work", tmlite: "work", cinkal: "work", education: "experience", role: "experience", industry: "experience", years: "experience", tool: "skills", lead: "about", why: "about", shaped: "about", approach: "about", whatido: "about"
+  watchout: "work", qclear: "work", tmlite: "work", cinkal: "work", neev: "work", education: "experience", role: "experience", industry: "experience", years: "experience", tool: "skills", lead: "about", why: "about", shaped: "about", approach: "about", whatido: "about"
 };

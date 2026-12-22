@@ -54,6 +54,7 @@
 .t-qc{--p-bg:#1d2a66;--p-bg2:#2a3a82;--p-ink:#fff;--p-ink2:#cbd3f6;--p-accent:#ffd86b}
 .t-tm{--p-bg:#063f3b;--p-bg2:#0c554f;--p-ink:#fff;--p-ink2:#c0e5de;--p-accent:#7fe3c3}
 .t-ck{--p-bg:#0f1140;--p-bg2:#1c1f5c;--p-ink:#fff;--p-ink2:#c9cbf0;--p-accent:#ff6f8f}
+.t-nv{--p-bg:#17151f;--p-bg2:#262234;--p-ink:#fff;--p-ink2:#cac6dc;--p-accent:#b6a2fa}
 
 *{box-sizing:border-box}
 [hidden]{display:none!important}

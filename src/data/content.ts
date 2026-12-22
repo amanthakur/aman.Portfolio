@@ -27,7 +27,9 @@ export const PROJECTS = [
   { id: "tmlite", theme: "t-tm", name: "TM-Lite", kind: ["pulse", "Organ transplant web portal"],
     blurb: "One portal that takes doctors and patients through the transplant process, step by step." },
   { id: "cinkal", theme: "t-ck", name: "Cinkal", kind: ["play", "Celebrity video wishes app, 2020"],
-    blurb: "Book a personal video wish from a Punjabi film star or creator, for yourself or as a gift, in a few taps." }
+    blurb: "Book a personal video wish from a Punjabi film star or creator, for yourself or as a gift, in a few taps." },
+  { id: "neev", theme: "t-nv", name: "Neev", kind: ["layers", "React design system, 2026"],
+    blurb: "A free design system for dashboards and AI products: 194 pages of components, each with a live demo, its code and accessibility notes." }
 ] as const;
 export const INDUSTRIES = [
   ["shield", "Cybersecurity"], ["pulse", "Health care"], ["coins", "FinTech"],
@@ -494,5 +496,80 @@ export const CK = {
     ["type", "Sentence case buttons", "BOOK NOW and PROCEED in capitals shout. ‘Book this wish for Rs. 499’ says what happens and what it costs."],
     ["clock", "A clearer away state", "‘In Active’ reads as one word. ‘Not taking requests right now’ says it plainly, beside the Notify me button."],
     ["doc", "Real service descriptions", "The services list still shows placeholder text; each service needs a line saying what the fan gets."]
+  ]
+} as const;
+
+export const NV = {
+  url: "https://amanthakur.github.io/Neev/",
+  repo: "https://github.com/amanthakur/Neev",
+  meta: [["user", "Role", "Designer and developer"], ["layers", "Type", "Design system, open source"], ["code", "Built with", "React 19 and plain CSS"], ["clock", "Year", "2026, MIT licence"]],
+  tldr: [
+    ["alert", "The problem", "Most component kits stop at forms and tables. AI products also need thinking traces, sources, approvals and agent runs, and teams rebuild them every time."],
+    ["user", "My part", "Everything: the tokens, every component and doc page, the brand, the four characters and the film."],
+    ["layers", "What I made", "A React design system with 13 foundation pages and 194 component pages in 12 groups, 61 of them for AI."],
+    ["flag", "Where it got to", "Public and free under the MIT licence. Install it from GitHub with one command."]
+  ],
+  groups: [["AI", 61], ["Forms and inputs", 33], ["Text and data", 24], ["Primitives", 16], ["Overlays", 12], ["Layout and structure", 10], ["Images and icons", 9], ["Navigation", 8], ["Labels", 7], ["Messages", 6], ["Status", 5], ["Loading", 3]],
+  research: {
+    note: "Neev is my own project, so this reads as what I checked and what each finding changed, not a formal study",
+    questions: ["What do teams building AI products need that common kits leave out?", "Why do teams stop using a design system they adopted?", "How do I keep it accessible as it grows?"],
+    methods: [
+      ["layers", "Component audit", "Every part of this portfolio’s own design system, which Neev grew out of"],
+      ["search", "Kit review", "Popular React kits, checked for AI patterns such as sources and approvals"],
+      ["check", "Accessibility testing", "axe on every component, then a keyboard-only walk through each one"],
+      ["work", "Building real screens", "Dashboard, AI chat, agent runs and voice agent screens, built only from Neev"]
+    ],
+    insights: [
+      ["Most kits stop at forms and tables. AI products also need thinking traces, sources, approvals and agent runs.", "AI became the largest group in Neev: 61 of its 194 pages."],
+      ["Teams drop a system they can’t restyle without fighting it.", "Styles are plain CSS in a cascade layer, so a team’s own CSS always wins."],
+      ["Accessibility slips when it is checked at the end.", "Every component is tested with axe, and text meets WCAG AA contrast in light and dark."],
+      ["A demo nobody can copy from is only a picture.", "Every page has a live demo, the code behind it and notes on accessibility."]
+    ],
+    test: "Next step: watch two teams install Neev and build their first screen, and time it."
+  },
+  personas: {
+    note: "Proto-personas for the people Neev is built for. Names and details are illustrative.",
+    list: [
+      { name: "Neha Arora", initials: "NA", role: "Front-end engineer at a startup", moment: "Monday, a dashboard due on Friday",
+        quote: "I need parts that already work with a keyboard, not a weekend of ARIA.",
+        about: "She is the only front-end engineer on a team of six. She can build anything, but not everything this week, and she has shipped a menu that trapped focus before.",
+        facts: [["Stack", "React, TypeScript, Vite"], ["Team", "Six people, no designer full time"], ["Worries about", "Accessibility bugs found by customers"]],
+        goals: ["Ship a dashboard with charts and a data table this week", "Change the colours to the brand without forking anything", "Trust that menus and dialogs work by keyboard"],
+        pains: ["Kits that need a theme provider to change one colour", "Components that pass a demo but fail a screen reader", "Copying code from docs that doesn’t match the demo"],
+        needs: [["code", "Code next to every live demo"], ["pen", "Plain CSS she can override"], ["check", "Accessibility notes on each page"]],
+        metrics: ["First screen built in a day", "No accessibility bugs reported after launch", "Brand colours changed in one file"] },
+      { name: "Karan Mehta", initials: "KM", role: "Product designer on an AI feature", moment: "Turning a chat prototype into a product",
+        quote: "The model is the easy part. Showing people what it did is the hard part.",
+        about: "He designed an assistant that searches documents and drafts replies. Now it has to show its sources, ask before it acts, and say when it isn’t sure, and none of that is in the kit his team uses.",
+        facts: [["Works in", "Figma, then reviews in the browser"], ["Product", "An assistant for support teams"], ["Asked for", "Sources, approvals, a stop button"]],
+        goals: ["Show what the AI is doing while it works", "Let people approve actions before they happen", "Keep AI screens consistent with the rest of the product"],
+        pains: ["Inventing a thinking trace from scratch for every feature", "Approval steps that look different on every screen", "Engineers rebuilding his specs by eye"],
+        needs: [["spark", "Ready AI patterns: thinking, sources, approvals"], ["layers", "The same tokens as the rest of the product"], ["play", "Full example screens to start from"]],
+        metrics: ["AI screens built from existing parts", "Every action that reaches people asks first", "Design and build match on the first review"] },
+      { name: "Fatima Sheikh", initials: "FS", role: "Solo founder", moment: "Evenings, building an AI tool for clinics",
+        quote: "I can’t afford a design team, but my customers still expect it to look right.",
+        about: "She writes the code herself and has no designer. She wants something that looks finished, works in dark mode, and doesn’t cost money or lock her in.",
+        facts: [["Budget", "Free tools only, for now"], ["Users", "Small clinics, often on old laptops"], ["Needs to", "Look trustworthy on day one"]],
+        goals: ["Look professional without a designer", "Support light and dark from the start", "Keep the licence simple"],
+        pains: ["Paid kits she can’t justify yet", "Themes that break in dark mode", "Motion that makes some users feel unwell"],
+        needs: [["coins", "Free, under the MIT licence"], ["moon", "Light and dark that both pass contrast"], ["pause", "Motion that stops for people who ask for less"]],
+        metrics: ["A working screen in an evening", "No contrast failures in either theme", "No licence questions from customers"] }
+    ]
+  },
+  features: [
+    ["pen", "Written from scratch", "Menus, tabs, the data table and the charts are built in-house, with no other component library underneath."],
+    ["code", "Plain CSS you can change", "Styles sit in a cascade layer, so your own CSS always wins."],
+    ["moon", "Light and dark", "Text meets WCAG AA contrast in both themes."],
+    ["check", "Tested with axe", "Every component, plus a keyboard-only walk through each one."],
+    ["pause", "Motion that stops", "Animation stops for people who ask for less."],
+    ["doc", "Docs you can copy from", "A live demo, the code and accessibility notes on every page."],
+    ["spark", "AI patterns", "Chat, agents, voice, approvals, sources and thinking traces."],
+    ["work", "Full example screens", "Dashboard, finance, AI chat, agent runs, voice agent, settings, billing and sign-in."]
+  ],
+  next: [
+    ["tag", "Version numbers and a changelog", "The site shows no version yet. Teams need to know what changed before they update."],
+    ["pen", "A Figma library from the same tokens", "So designers and engineers start from the same colours, type and spacing."],
+    ["users", "Tested with real teams", "Watch teams install it and build a first screen, then fix what slows them down."],
+    ["globe", "Right-to-left layouts", "Check every component in Arabic and Urdu before calling it done."]
   ]
 } as const;

@@ -1,5 +1,6 @@
 /* The building blocks shared by chat answers and the full page. */
 import { CkPhone } from "./case/cinkal";
+import { NvCrew } from "./case/neev";
 import { useEffect, useId, useRef, useState, type CSSProperties, type FormEvent, type KeyboardEvent as ReactKeyboardEvent, type PointerEvent, type ReactNode } from "react";
 import {
   AI_RULES, AI_TOOLS, CONFIG, EDUCATION, HOBBIES, HOW_I_WORK, INDUSTRIES, ORGS, PROJECTS, ROLES, SKILLS, TOOLS, WHAT_I_DO, WORKSHOP_GAINS
@@ -55,6 +56,7 @@ export function Hero({ level = 1 }: { level?: 1 | 2 }) {
 
 /* ---------- Work tiles ---------- */
 function TileArt({ id }: { id: string }) {
+  if (id === "neev") return <div className="art art-nv"><NvCrew small /></div>;
   if (id === "cinkal") return <div className="art art-qc">{(["welcome", "profile", "pay"] as const).map(k => <CkPhone key={k} k={k} />)}</div>;
   if (id === "qclear") return <div className="art art-qc">{["qc_start", "qc_home", "qc_verify"].map(k => <div className="phone" key={k}><Pic k={k} /></div>)}</div>;
   return <div className="art"><div className="win"><Pic k={id === "watchout" ? "wo_dash" : "tm_dash"} /></div></div>;

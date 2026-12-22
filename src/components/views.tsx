@@ -13,7 +13,7 @@ function Welcome() {
   return (
     <div id="welcome">
       <Hero level={1} />
-      <div className="shead"><h2>Selected work</h2><p className="slede">Four products I designed, in security, public health, transplant care and entertainment.</p></div>
+      <div className="shead"><h2>Selected work</h2><p className="slede">Four products I designed, in security, public health, transplant care and entertainment, and Neev, the design system I build them on.</p></div>
       <Tiles level={3} />
       <div className="glance"><h3>Industries I’ve designed for</h3><Industries /></div>
     </div>
@@ -75,7 +75,7 @@ export function PageView({ hidden }: { hidden: boolean }) {
     <div className="col page" id="pageView" hidden={hidden}>
       <>
         <section id="p-top"><Hero level={1} /></section>
-        <Block id="work" title="Selected work" lede="Four products I designed, in security, public health, transplant care and entertainment."><Tiles level={3} /></Block>
+        <Block id="work" title="Selected work" lede="Four products I designed, in security, public health, transplant care and entertainment, and Neev, the design system I build them on."><Tiles level={3} /></Block>
         <Block id="about" title="About me" lede="Who I am, the rules I hold AI features to, and the process I follow from question to release."><About /></Block>
         <Block id="experience" title="Experience" lede="Nine roles, from my first internship in 2013 to leading design for AI products today.">
           <JourneyCard /><Timeline />

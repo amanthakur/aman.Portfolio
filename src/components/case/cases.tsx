@@ -1,10 +1,11 @@
 /* =========================================================
-   The four case studies. Words and data live in data/content.ts;
+   The five case studies. Words and data live in data/content.ts;
    this file arranges them into sections.
    ========================================================= */
 import type { CSSProperties, ReactNode } from "react";
-import { CK, QC, TM, WO } from "../../data/content";
+import { CK, NV, QC, TM, WO } from "../../data/content";
 import { BookingFlow, CkPhone } from "./cinkal";
+import { NvBrand, NvCharacters, NvCrew, NvFilm, NvGroups, NvInstall } from "./neev";
 import { Icon } from "../../lib/icons";
 import { Pic } from "../ui";
 import {
@@ -209,7 +210,47 @@ const cinkal = () => (
       <Lead title="Outcome" text="Cinkal reached a complete, clickable prototype in 2020. Looking at it again today, here is what holds up and what I would change." />
       <Outcomes items={[["play", "Four screens to a wish", "Profile, request, checkout and payment, with nothing in between."], ["users", "Gifts made simple", "One question, for me or for someone else, shapes the whole form."], ["coins", "Payment people know", "Razorpay with UPI, wallets, cards, net banking and EMI."]]} />
       <h3 className="next-h">What I would change next</h3><Outcomes items={CK.next} quiet />
-      <Ending name="Cinkal" nextId="watchout" />
+      <Ending name="Cinkal" nextId="neev" />
+    </Sec>
+  </>
+);
+
+/* ---------- Neev ---------- */
+const neev = () => (
+  <>
+    <CaseHero theme="t-nv" kind={["layers", "React design system"]} title="Neev"
+      sum="A free React design system for dashboards and AI products. The name is Hindi for foundation."
+      field="door" fieldLabel="Dots gather into the Neev mark, an arch with a doorway." meta={NV.meta}>
+      <div className="wrap stage stage-nv"><NvCrew /></div>
+    </CaseHero>
+    <Sec id="overview"><Lead title="The project in 30 seconds" text="The problem, my part, what I made and where it got to." /><Tldr items={NV.tldr} /></Sec>
+    <Sec id="problem">
+      <Lead title="The parts AI products need, missing from the kit" text="Neev grew out of the design system behind this portfolio. Building AI screens, I kept making the same things by hand: a trace of what the assistant is thinking, the sources it used, a step that asks before it acts." />
+      <div className="bridge js-draw">
+        <div className="card"><Icon name="code" /><h3>Engineers</h3><p className="muted">Need parts that already work by keyboard and screen reader, and that they can restyle without a fight.</p></div>
+        <div className="beacon" aria-hidden="true"><Icon name="layers" /></div>
+        <div className="card"><Icon name="spark" /><h3>AI product teams</h3><p className="muted">Need patterns that show what the AI did and let people stop it, built the same way on every screen.</p></div>
+      </div>
+      <div className="goal"><span><Icon name="target" />Design goal</span><p>One foundation for both: every component with a live demo, its code and accessibility notes, in light and dark, with the AI patterns built in.</p></div>
+    </Sec>
+    <Sec id="research"><Lead title="UX research" text={`What I needed to learn, how I learned it, and what each finding changed. ${NV.research.note}.`} /><Research data={NV.research} /></Sec>
+    <Sec id="personas"><Lead title="Who it is for" text={`Pick a person to read their story, from what gets in their way to how they will know it worked. ${NV.personas.note}`} /><Personas list={NV.personas.list} theme="t-nv" id="nv" product="system" /></Sec>
+    <Sec id="brand">
+      <Lead title="A doorway for a name" text="Neev means foundation, so the mark is the first thing you build on: an arch with a lit doorway. Every brand file is drawn from the same four shapes." />
+      <NvBrand />
+      <h3 className="next-h">Four characters, one doorway</h3>
+      <p className="muted nvc-p">The characters carry the brand where a logo would be too stiff: empty states, the docs, the film. They share one body and one lit door; only the roof and the colour change.</p>
+      <NvCharacters />
+    </Sec>
+    <Sec id="film"><Lead title="The film" text="Eighteen seconds to say what Neev is without a word: four houses, four doorways, one foundation. It waits for you to press play, because it has music." /><NvFilm /></Sec>
+    <Sec id="scope"><Lead title="What’s inside" text="194 component pages in 12 groups, plus 13 foundation pages for tokens, colour, type, spacing, motion, accessibility and writing." /><NvGroups /></Sec>
+    <Sec id="solution"><Lead title="How it is made" text="The decisions that make it usable by a team that didn’t write it." /><Features items={NV.features} /></Sec>
+    <Sec id="install"><Lead title="Use it" text="Install it from GitHub, import the styles once, and use the components." /><NvInstall /></Sec>
+    <Sec id="outcome">
+      <Lead title="Outcome" text="Neev is public and free. Here is what it does today, and what I would do next." />
+      <Outcomes items={[["layers", "194 pages, 12 groups", "Each with a live demo, its code and accessibility notes."], ["spark", "61 AI pages", "Chat, agents, voice, approvals, sources and thinking traces."], ["check", "AA in both themes", "Text meets WCAG AA contrast in light and dark; every component is tested with axe."]]} />
+      <h3 className="next-h">What I would do next</h3><Outcomes items={NV.next} quiet />
+      <Ending name="Neev" nextId="watchout" />
     </Sec>
   </>
 );
@@ -218,5 +259,6 @@ export const CASES: Record<string, CaseDef> = {
   watchout: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["research", "Research"], ["personas", "Personas"], ["team", "Team"], ["process", "Process"], ["challenges", "Challenges"], ["solution", "Solution"], ["outcome", "Outcome"]], render: watchout },
   qclear: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["research", "Research"], ["personas", "Personas"], ["flow", "Sign up"], ["home", "Dashboard"], ["privacy", "Privacy"], ["solution", "Solution"], ["outcome", "Outcome"]], render: qclear },
   cinkal: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["research", "Research"], ["personas", "Personas"], ["signin", "Sign up"], ["flow", "Booking"], ["states", "Availability"], ["solution", "Solution"], ["outcome", "Outcome"]], render: cinkal },
+  neev: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["research", "Research"], ["personas", "Personas"], ["brand", "Brand"], ["film", "Film"], ["scope", "Inside"], ["solution", "How it is made"], ["install", "Use it"], ["outcome", "Outcome"]], render: neev },
   tmlite: { chapters: [["overview", "Overview"], ["problem", "Problem"], ["research", "Research"], ["personas", "Personas"], ["signup", "Sign up"], ["dashboard", "Dashboard"], ["record", "Patient record"], ["solution", "Solution"], ["outcome", "Outcome"]], render: tmlite }
 };

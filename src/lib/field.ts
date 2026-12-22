@@ -7,6 +7,16 @@ import { isDarkAt } from "./theme";
 type Draw = (c: CanvasRenderingContext2D, s: number) => void;
 
 const FIELD_SHAPES: Record<string, Draw> = {
+  door(c, s) {
+    /* Neev's mark: an arch with a doorway cut out and two round eyes. Drawn in the mark's own units (120 by 132). */
+    const k = s * .78 / 132;
+    c.save(); c.translate(s / 2, s / 2 + 66 * k); c.scale(k, k);
+    const p = new Path2D("M-60 0V-72A60 60 0 0 1 60 -72V0H17V-23A17 17 0 0 0 -17 -23V0Z");
+    p.moveTo(5.45, -82); p.arc(-24.45, -82, 19, 0, Math.PI * 2);
+    p.moveTo(54.45, -82); p.arc(24.45, -82, 19, 0, Math.PI * 2);
+    c.fill(p, "evenodd");
+    c.restore();
+  },
   play(c, s) {
     /* Cinkal's mark: a ring open at the top right, with a play triangle inside */
     c.lineWidth = s * .13; c.lineCap = "round";
@@ -174,6 +184,7 @@ export function palette(name: string, at?: Element | null): string[] {
     qc: ["#ffd86b", "#ffffff", "#ffd86b", "#aebcff"],
     tm: ["#7fe3c3", "#c8fff0", "#ffffff", "#7fe3c3"],
     ck: ["#ff8a4c", "#f0315f", "#ffb14a", "#ffffff"],
+    nv: ["#ffffff", "#b6a2fa", "#d9cffc", "#ffffff"],
     hello: dark ? ["#7f38b2", "#b29df9", "#d4c8fc", "#f5f5f5"] : ["#1a1a1a", "#6a2c97", "#b29df9", "#e27ab0"]
   };
   return palettes[name] ?? palettes.brand;
