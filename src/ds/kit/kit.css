@@ -628,7 +628,7 @@ a.nv-cite:hover{background:var(--accent-soft);color:var(--accent)}
 .nv-auth{gap:var(--space-m);max-width:22rem}
 .nv-auth h4{margin:0;font-size:1.25rem;letter-spacing:-.03em}
 .nv-auth>.nv-small{margin:-12px 0 0}
-.nv-auth-mark{width:40px;height:40px;font-size:1.25rem}
+.nv-auth-mark{width:40px;height:40px}
 .nv-auth .btn{width:100%}
 
 /* Settings */
@@ -732,7 +732,7 @@ a.nv-cite:hover{background:var(--accent-soft);color:var(--accent)}
 .nv-app[data-panel="false"]{grid-template-columns:var(--side) minmax(0,1fr) 0}
 .nv-app-side{display:flex;flex-direction:column;gap:var(--space-s);min-width:0;padding:var(--space-m) var(--space-s);background:var(--side-bg)}
 .nv-app-brand{display:flex;align-items:center;gap:10px;padding:0 4px 0 6px;min-height:36px}
-.nv-app-brand .ds-mark{width:28px;height:28px;font-size:.95rem}
+.nv-app-brand .ds-logo{width:28px;height:28px}
 .nv-app-brand b{flex:1;font:600 1rem var(--mono);letter-spacing:-.03em}
 .nv-app-hide{display:none}
 .nv-app-new{display:flex;align-items:center;gap:10px;min-height:40px;padding:0 10px;border:0;border-radius:12px;background:var(--surface);box-shadow:var(--e1);color:var(--ink);font:inherit;font-size:.9375rem;font-weight:600}

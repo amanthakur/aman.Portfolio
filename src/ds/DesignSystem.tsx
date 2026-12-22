@@ -19,6 +19,7 @@ import {
 import { JourneyCard } from "../components/journey";
 import { ComponentDoc, Curve, Demo, Swatch, Table, useSpy, type Doc } from "./parts";
 import { Kit, KIT_INDEX } from "./kit/Kit";
+import { NvBrand, NvCharacters } from "../components/case/neev";
 import { AI_PANELS, DD, HERO_TINTS, PROJECT, ROOT, contrast, ratio } from "./tokens";
 
 const L = ROOT.light, D = ROOT.dark;
@@ -28,7 +29,7 @@ const UPDATED = "December 2026";
 /* ---------- Index ---------- */
 const INDEX: [string, [string, string][]][] = [
   ["Start", [["overview", "Overview"], ["principles", "Principles"]]],
-  ["Foundations", [["colour", "Colour"], ["type", "Typography"], ["layout", "Spacing and layout"], ["shape", "Shape and elevation"], ["icons", "Icons"], ["motion", "Motion"], ["themes", "Light and dark"]]],
+  ["Foundations", [["brand", "Logo and characters"], ["colour", "Colour"], ["type", "Typography"], ["layout", "Spacing and layout"], ["shape", "Shape and elevation"], ["icons", "Icons"], ["motion", "Motion"], ["themes", "Light and dark"]]],
   ["Components", [["c-button", "Buttons"], ["c-iconbtn", "Icon and send buttons"], ["c-chip", "Chips"], ["c-hl", "Inline links"], ["c-nav", "Menu item"], ["c-seg", "Segmented control"], ["c-tabs", "Tabs"], ["c-composer", "Composer"], ["c-search", "Search and filters"], ["c-field", "Form fields"], ["c-tags", "Tags"], ["c-list", "Lists"], ["c-card", "Cards"], ["c-shead", "Section head"], ["c-note", "Notes and quotes"], ["c-status", "Status and feedback"], ["c-chat", "Conversation"]]],
   ["Modules", [["m-hero", "Hero statement"], ["m-tile", "Work tile"], ["m-career", "Career"], ["m-journey", "Journey"], ["m-ai", "AI rules panels"], ["m-dd", "Double diamond"], ["m-orbit", "AI tools orbit"], ["m-finder", "Skills finder"], ["m-brain", "Outside work brain"], ["m-story", "Story chart"], ["m-contact", "Contact"], ["m-field", "Dot field"]]],
   ...KIT_INDEX,
@@ -52,7 +53,7 @@ export function DesignSystem() {
       <a className="skip" href="#overview">Skip to content</a>
       <aside className={menu ? "ds-side open" : "ds-side"} aria-label="Design system contents">
         <a className="ds-brand" href="#overview">
-          <span className="ds-mark" aria-hidden="true">n</span>
+          <img className="ds-logo" src="/neev/app-icon.svg" alt="" width="36" height="36" />
           <span><strong><span className="neev-ink">Neev</span> Design System</strong><span>Version {VERSION}</span></span>
         </a>
         <nav>
@@ -76,6 +77,7 @@ export function DesignSystem() {
       <main className="ds-main">
         <Overview />
         <Principles />
+        <Brand />
         <Colour />
         <Type />
         <Layout />
@@ -139,8 +141,8 @@ function Overview() {
         <p className="note ds-sign">Aman</p>
       </div>
       <figure className="ds-cover-art">
-        <div className="ds-cover-field"><DotField shape="letter" tone="brand" label="Scattered dots gather into a lowercase letter a, the portfolio’s mark." /></div>
-        <figcaption className="note">the mark is made of the same dots as the site</figcaption>
+        <div className="ds-cover-field"><DotField shape="door" tone="brand" label="Scattered dots gather into the Neev mark, an arch with a doorway." /></div>
+        <figcaption className="note">the mark, in the site’s own dots</figcaption>
       </figure>
       <div className="ds-read">
         <div><h3>What it covers</h3><p>A portfolio you can ask questions, as a chat or as one long page, in light and dark, from a 320 px phone to a wide desktop.</p></div>
@@ -173,6 +175,41 @@ function Principles() {
 /* =========================================================
    Foundations
    ========================================================= */
+/* =========================================================
+   Logo and characters
+   ========================================================= */
+function Brand() {
+  return (
+    <Section id="brand" title="Logo and characters" note="a doorway for a name"
+      lede="Neev means foundation, so the mark is the first thing you build on: an arch with a lit doorway. Its eyes are the two e’s of the wordmark, so the logo and the name are made of the same parts.">
+      <NvBrand />
+      <h3 className="ds-h3">Using the logo</h3>
+      <Table head={["Rule", "Why"]} rows={[
+        ["Black on light, white on dark", "Use mark-black.svg on light backgrounds and mark-white.svg on dark ones. The door stays lavender in both."],
+        ["The app icon is the only boxed version", "Use the rounded square for app icons, profile pictures and the corner of this page; everywhere else the mark stands on its own."],
+        ["Small sizes use the favicon", "Below 32 px the e’s lose their crossbars, so use favicon.svg, which draws them as plain dots."],
+        ["Keep the parts", "Don’t stretch it, outline it, add a shadow or recolour the door. The door is the one bit of colour, and it means the way in."],
+        ["Wordmark in lower case only", "“neev” as drawn. In running text, write Neev with a capital N."]
+      ]} />
+      <h3 className="ds-h3">Brand colours</h3>
+      <ul className="ds-brandsw">
+        {([["Ink", "#121214", "The mark, the app icon, the round character"], ["Paper", "#ffffff", "Eyes, and the mark on dark backgrounds"], ["Door", "#b6a2fa", "The lit doorway. The only colour in the logo"], ["Orange", "#ee802f", "The pointed character"], ["Pink", "#e54167", "The cusped character"], ["Teal", "#00837e", "The stepped character"]] as const).map(([n, hex, use]) => (
+          <li key={n}><span style={{ background: hex }} /><b>{n}</b><code>{hex}</code><small>{use}</small></li>
+        ))}
+      </ul>
+      <h3 className="ds-h3">Four characters, one doorway</h3>
+      <p className="ds-p">The characters carry the brand where a logo would be too stiff: empty states, loading screens, the docs and the film. They share one body, two eyes and a lit door; only the roof and the colour change. Each stands on the light from its own doorway.</p>
+      <NvCharacters />
+      <Table head={["Rule", "Why"]} rows={[
+        ["One character per screen", "A crowd turns a friendly moment into decoration. The film is the one place all four meet."],
+        ["For moments, not controls", "Use them on empty states, loading and errors. Never as a button, an icon or a status, where their meaning would have to be learned."],
+        ["Change the roof and colour, keep the rest", "A new character keeps the body, the eyes and the door, so it is still recognisably Neev."],
+        ["Always with words", "A character sits beside a line that says what happened and what to do next. Screen readers get that line, and the picture is marked as decoration."]
+      ]} />
+    </Section>
+  );
+}
+
 function Colour() {
   const core: [string, string, [string, string]?][] = [
     ["--bg", "Page background. The ground everything sits on."],

@@ -311,7 +311,7 @@ function AuthCard() {
   const [show, setShow] = useState(false);
   return (
     <form className="nv-card nv-auth" onSubmit={e => e.preventDefault()} aria-labelledby="nv-auth-t">
-      <span className="ds-mark nv-auth-mark" aria-hidden="true">n</span>
+      <img className="ds-logo nv-auth-mark" src="/neev/app-icon.svg" alt="" width="40" height="40" />
       <h4 id="nv-auth-t">Sign in to Neev</h4>
       <p className="nv-small">Sample screen. Nothing you type here is sent.</p>
       <button type="button" className="nv-soc"><Icon name="github" />Continue with GitHub</button>

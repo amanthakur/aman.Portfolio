@@ -120,7 +120,7 @@ export function AiChat() {
     <div className="nv-app" data-side={side} data-panel={panel && !!last}>
       <aside className="nv-app-side" aria-label="Conversations">
         <div className="nv-app-brand">
-          <span className="ds-mark" aria-hidden="true">n</span><b>Neev</b>
+          <img className="ds-logo" src="/neev/app-icon.svg" alt="" width="28" height="28" /><b>Neev</b>
           <button type="button" className="nv-iconbtn nv-app-hide" aria-label="Close sidebar" onClick={() => setSide(false)}><K n="side" /></button>
         </div>
         <button type="button" className="nv-app-new" onClick={newChat}><Icon name="pen" />New chat<kbd>⌘ ⇧ O</kbd></button>
